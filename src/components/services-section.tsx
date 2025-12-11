@@ -23,7 +23,7 @@ export function ServicesSection() {
         }} />
       </div>
 
-      <div className="container mx-auto px-4 md:px-6 relative z-10 py-12 md:py-16">
+      <div className="container mx-auto px-4 md:px-6 relative z-10">
         {/* Section Header */}
         <motion.div
           initial={{ opacity: 0, y: 30 }}
@@ -32,10 +32,10 @@ export function ServicesSection() {
           transition={{ duration: 0.8 }}
           className="text-center mb-8"
         >
-          <h2 className="font-headline text-4xl md:text-6xl font-bold text-primary mb-4">
+          <h2 className="font-headline text-4xl md:text-6xl font-bold text-primary">
             Ministry Services
           </h2>
-          <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
+          <p className="text-xl text-muted-foreground max-w-2xl mx-auto mt-2">
             Available for worship leading, speaking engagements, and special performances
           </p>
           <div className="w-24 h-1 bg-accent mx-auto mt-6" />
@@ -54,7 +54,8 @@ export function ServicesSection() {
                 viewport={{ once: true }}
                 transition={{ duration: 0.6, delay: idx * 0.2 }}
                 whileHover={{ y: -10 }}
-                className="group relative"
+                className="group relative animate-float"
+                style={{ animationDelay: `${idx * 250}ms`, animationDuration: '4s' }}
               >
                 <div className="relative p-8 bg-gradient-to-br from-card to-card/50 rounded-3xl border border-border hover:border-primary/50 transition-all shadow-lg hover:shadow-2xl overflow-hidden h-full">
                   {/* Background Gradient */}
