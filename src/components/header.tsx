@@ -44,18 +44,7 @@ export function Header() {
           : 'bg-transparent'
       )}
     >
-      <div className="container mx-auto flex h-20 items-center justify-between px-4 md:px-6">
-        <Link
-          href="#hero"
-          className={cn(
-            'text-2xl font-bold tracking-tight font-headline transition-colors hover:text-accent',
-            isScrolled ? 'text-primary' : 'text-white'
-          )}
-          style={{ textShadow: isScrolled ? 'none' : '1px 1px 4px rgba(0,0,0,0.5)'}}
-        >
-          Eva Nyangasi
-        </Link>
-
+      <div className="container mx-auto flex h-20 items-center justify-center px-4 md:px-6">
         <nav className="hidden md:flex items-center gap-6">
           {navItems.map((item) => (
             <Link
@@ -70,11 +59,9 @@ export function Header() {
               {item.label}
             </Link>
           ))}
-          <ThemeToggle />
         </nav>
 
         <div className="flex md:hidden items-center gap-2">
-          <ThemeToggle />
           <Button
             variant="ghost"
             size="icon"
