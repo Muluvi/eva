@@ -1,7 +1,7 @@
 'use client';
 
 import { motion } from 'framer-motion';
-import { Instagram, Facebook, Youtube, ExternalLink } from 'lucide-react';
+import { ExternalLink } from 'lucide-react';
 import { artistData } from '@/lib/data';
 import Image from 'next/image';
 
@@ -112,8 +112,6 @@ export function ConnectSection() {
           </h3>
           <div className="flex flex-wrap justify-center gap-6">
             {artistData.socialMedia.map((social, idx) => {
-              const Icon = social.icon === 'instagram' ? Instagram :
-                          social.icon === 'facebook' ? Facebook : Youtube;
 
               return (
                 <motion.a
@@ -128,9 +126,9 @@ export function ConnectSection() {
                   transition={{ duration: 0.5, delay: idx * 0.1 }}
                   whileHover={{ scale: 1.1, rotate: 5 }}
                   whileTap={{ scale: 0.95 }}
-                  className="group relative p-5 bg-card rounded-full border border-border hover:border-primary transition-all shadow-lg hover:shadow-xl"
+                  className="group relative p-3 bg-card rounded-full border border-border hover:border-primary transition-all shadow-lg hover:shadow-xl"
                 >
-                  <Icon className="w-8 h-8 text-foreground/80 group-hover:text-primary transition-colors" />
+                   <Image src={social.logo} alt={`${social.name} logo`} width={32} height={32} className="object-contain" />
 
                   {/* Hover Glow Effect */}
                   <div className="absolute inset-0 bg-primary/10 rounded-full blur-xl opacity-0 group-hover:opacity-100 transition-opacity -z-10" />
