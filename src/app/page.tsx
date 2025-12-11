@@ -14,18 +14,6 @@ export default function Home() {
     <main className="min-h-screen bg-black">
       <HeroSection />
       <SingleVideoSection videoId="VjxyMDtmWgg" showHeadline={true} />
-      <BiographySection />
-      <DiscographySection />
-      <SingleVideoSection videoId="wmtenin689Y" />
-      <ParallaxImageSection imageId="parallax-1" />
-      <ServicesSection />
-      <SingleVideoSection videoId="fFGvWgeHDzk" />
-      <ParallaxImageSection imageId="parallax-2" />
-      <SingleVideoSection videoId="gcBIZUwD1lI" />
-      <ConnectSection />
-      <ContactSection />
-      <Footer />
-      <FloatingBookingButton />
     </main>
   );
 }
