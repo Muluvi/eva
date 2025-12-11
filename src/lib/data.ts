@@ -3,6 +3,9 @@ export const artistData = {
     tagline: "A Resonating Symphony of Resilience, Faith, and Musical Excellence",
     images: {
       profileId: "bio-pic",
+      additional: [
+        "contact-bg"
+      ]
     },
     biography: {
         short: "Eva Nyangasi is a profoundly anointed gospel singer, songwriter, and worship leader whose music resonates with the spirit of praise and worship.",
@@ -34,20 +37,21 @@ export const artistData = {
         }
     ],
     streamingPlatforms: [
-      { name: 'Spotify', url: '#', icon: 'spotify', color: '#1DB954' },
-      { name: 'Apple Music', url: '#', icon: 'apple', color: '#FA233B' },
-      { name: 'YouTube', url: '#', icon: 'youtube', color: '#FF0000' },
+      { name: 'Spotify', url: '#', icon: 'spotify', logo: '/logos/spotify.svg', color: '#1DB954' },
+      { name: 'Apple Music', url: '#', icon: 'apple', logo: '/logos/apple-music.svg', color: '#FA233B' },
+      { name: 'YouTube', url: '#', icon: 'youtube', logo: '/logos/youtube.svg', color: '#FF0000' },
     ],
     socialMedia: [
-        { name: 'Instagram', url: '#', icon: 'instagram' },
-        { name: 'Facebook', url: '#', icon: 'facebook' },
-        { name: 'YouTube', url: '#', icon: 'youtube' },
+        { name: 'Instagram', url: '#', icon: 'instagram', logo: '/logos/instagram.svg' },
+        { name: 'Facebook', url: '#', icon: 'facebook', logo: '/logos/facebook.svg' },
+        { name: 'YouTube', url: '#', icon: 'youtube', logo: '/logos/youtube.svg' },
     ],
     discography: [
       {
         id: 'album-1',
         title: 'New Dawn',
         year: '2023',
+        coverArt: 'https://picsum.photos/seed/album1/500/500',
         tracklist: [
           "Morning of Grace",
           "Heaven's Gate",
@@ -63,6 +67,7 @@ export const artistData = {
         id: 'album-2',
         title: 'Grace',
         year: '2021',
+        coverArt: 'https://picsum.photos/seed/album2/500/500',
         tracklist: [
           "Amazing Grace",
           "Oceans (Where Feet May Fail)",
@@ -78,6 +83,7 @@ export const artistData = {
         id: 'album-3',
         title: 'Higher',
         year: '2019',
+        coverArt: 'https://picsum.photos/seed/album3/500/500',
         tracklist: [
           "Lift Me Up",
           "Soar",
@@ -93,6 +99,7 @@ export const artistData = {
         id: 'album-4',
         title: 'The Journey',
         year: '2017',
+        coverArt: 'https://picsum.photos/seed/album4/500/500',
         tracklist: [
           "The Path",
           "Steps of Faith",
@@ -109,11 +116,13 @@ export const artistData = {
         {
             id: 'dQw4w9WgXcQ', // Rick Astley - Never Gonna Give You Up
             title: 'Unfailing Love - Live Performance',
+            thumbnail: 'https://img.youtube.com/vi/dQw4w9WgXcQ/maxresdefault.jpg',
             thumbnailId: 'video-1'
         },
         {
             id: '3JZ_D3ELwOQ', // A-ha - Take on Me
             title: 'Grace Upon Grace - Official Music Video',
+            thumbnail: 'https://img.youtube.com/vi/3JZ_D3ELwOQ/maxresdefault.jpg',
             thumbnailId: 'video-2'
         }
     ],
@@ -133,7 +142,13 @@ export const artistData = {
           title: "Special Performances",
           description: "Providing anointed musical performances for conferences, weddings, and other special events."
         }
-    ]
+    ],
+    contact: {
+      booking: 'booking@evanyangasi.com',
+      press: 'press@evanyangasi.com',
+      email: 'info@evanyangasi.com',
+      phone: '+254 700 000 000',
+    }
 };
 
 export const socialLinks = artistData.socialMedia;

@@ -1,139 +1,147 @@
-"use client";
+'use client';
 
-import { zodResolver } from "@hookform/resolvers/zod";
-import { useForm } from "react-hook-form";
-import { z } from "zod";
-import { motion } from "framer-motion";
-import { Mail, Phone, MapPin, Facebook, Instagram, Youtube } from "lucide-react";
-import Link from "next/link";
-import { Button } from "@/components/ui/button";
-import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
-import { Input } from "@/components/ui/input";
-import { Textarea } from "@/components/ui/textarea";
-import { useToast } from "@/hooks/use-toast";
-import { socialLinks } from "@/lib/data";
-import { submitContactForm } from "@/lib/actions";
-
-const formSchema = z.object({
-  name: z.string().min(2, { message: "Name must be at least 2 characters." }),
-  email: z.string().email({ message: "Please enter a valid email address." }),
-  subject: z.string().min(5, { message: "Subject must be at least 5 characters." }),
-  message: z.string().min(10, { message: "Message must be at least 10 characters." }),
-});
-
-type FormData = z.infer<typeof formSchema>;
-
-const iconMap: { [key: string]: React.ElementType } = {
-    instagram: Instagram,
-    facebook: Facebook,
-    youtube: Youtube,
-};
+import { motion } from 'framer-motion';
+import { Mail, Phone, Send } from 'lucide-react';
+import { artistData } from '@/lib/data';
+import Image from 'next/image';
+import { getPlaceholderImage } from '@/lib/placeholder-images';
 
 export function ContactSection() {
-  const { toast } = useToast();
-
-  const form = useForm<FormData>({
-    resolver: zodResolver(formSchema),
-    defaultValues: {
-      name: "",
-      email: "",
-      subject: "",
-      message: "",
-    },
-  });
-
-  async function onSubmit(data: FormData) {
-    const result = await submitContactForm(data);
-    if (result.success) {
-        toast({
-            title: "Message Sent!",
-            description: result.message,
-        });
-        form.reset();
-    } else {
-        toast({
-            title: "Error",
-            description: result.message,
-            variant: "destructive",
-        });
-    }
-  }
+    const contactImage = getPlaceholderImage('contact-bg');
 
   return (
-    <section id="contact" className="py-20 lg:py-32 bg-secondary/30">
-      <div className="container mx-auto px-4 md:px-6">
-        <div className="text-center mb-12">
-            <h2 className="text-3xl md:text-4xl font-headline font-bold text-primary">Get In Touch</h2>
-            <p className="mt-2 text-lg text-muted-foreground">For bookings, interviews, or collaborations.</p>
+    <section id="contact" className="relative py-20 md:py-32 overflow-hidden">
+      {/* Background Image */}
+      {contactImage && (
+        <div className="absolute inset-0">
+            <Image
+            src={contactImage.imageUrl}
+            alt={contactImage.description}
+            data-ai-hint={contactImage.imageHint}
+            fill
+            className="object-cover"
+            quality={90}
+            />
+            <div className="absolute inset-0 bg-gradient-to-b from-black/90 via-black/80 to-black/90" />
+            <div className="absolute inset-0 bg-gradient-to-r from-primary/20 via-transparent to-accent/20" />
         </div>
-        <div className="grid md:grid-cols-2 gap-12 max-w-4xl mx-auto">
-            <motion.div 
-                className="space-y-8"
-                initial={{ opacity: 0, x: -50 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.7 }}
-            >
-                <Form {...form}>
-                    <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
-                        <FormField control={form.control} name="name" render={({ field }) => (
-                            <FormItem><FormLabel>Full Name</FormLabel><FormControl><Input placeholder="Your Name" {...field} /></FormControl><FormMessage /></FormItem>
-                        )}/>
-                        <FormField control={form.control} name="email" render={({ field }) => (
-                            <FormItem><FormLabel>Email Address</FormLabel><FormControl><Input placeholder="your.email@example.com" {...field} /></FormControl><FormMessage /></FormItem>
-                        )}/>
-                        <FormField control={form.control} name="subject" render={({ field }) => (
-                            <FormItem><FormLabel>Subject</FormLabel><FormControl><Input placeholder="Booking Inquiry" {...field} /></FormControl><FormMessage /></FormItem>
-                        )}/>
-                        <FormField control={form.control} name="message" render={({ field }) => (
-                            <FormItem><FormLabel>Message</FormLabel><FormControl><Textarea placeholder="Tell us more about your event..." className="min-h-[120px]" {...field} /></FormControl><FormMessage /></FormItem>
-                        )}/>
-                        <Button type="submit" size="lg" className="w-full bg-primary hover:bg-primary/90" disabled={form.formState.isSubmitting}>
-                            {form.formState.isSubmitting ? "Sending..." : "Send Message"}
-                        </Button>
-                    </form>
-                </Form>
-            </motion.div>
-            <motion.div
-                className="space-y-8"
-                initial={{ opacity: 0, x: 50 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.7 }}
-            >
-                <div>
-                    <h3 className="text-xl font-bold font-headline mb-4">Contact Information</h3>
-                    <div className="space-y-4 text-foreground/80">
-                        <div className="flex items-start gap-4">
-                            <Mail className="h-5 w-5 text-accent mt-1 shrink-0" />
-                            <a href="mailto:booking@evanyangasi.com" className="hover:text-accent transition-colors">booking@evanyangasi.com</a>
-                        </div>
-                        <div className="flex items-start gap-4">
-                            <Phone className="h-5 w-5 text-accent mt-1 shrink-0" />
-                            <span>+1 (234) 567-890</span>
-                        </div>
-                        <div className="flex items-start gap-4">
-                            <MapPin className="h-5 w-5 text-accent mt-1 shrink-0" />
-                            <span>Nairobi, Kenya</span>
-                        </div>
-                    </div>
-                </div>
-                 <div>
-                    <h3 className="text-xl font-bold font-headline pt-6 mb-4">Follow Me</h3>
-                    <div className="flex gap-4">
-                        {socialLinks.map(link => {
-                            const Icon = iconMap[link.icon];
-                            return (
-                                <Link href={link.url} key={link.name} target="_blank" rel="noopener noreferrer" aria-label={link.name}>
-                                    <Button variant="outline" size="icon" className="h-12 w-12 hover:bg-accent hover:text-accent-foreground transition-colors">
-                                        <Icon className="h-6 w-6" />
-                                    </Button>
-                                </Link>
-                            );
-                        })}
-                    </div>
-                </div>
-            </motion.div>
+      )}
+
+      <div className="container mx-auto px-4 md:px-6 relative z-10">
+        {/* Section Header */}
+        <motion.div
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.8 }}
+          className="text-center mb-16"
+        >
+          <h2 className="font-headline text-4xl md:text-6xl font-bold text-white mb-4">
+            Get In Touch
+          </h2>
+          <p className="text-xl text-white/80 max-w-2xl mx-auto">
+            Let's connect for bookings, press inquiries, or general questions
+          </p>
+          <div className="w-24 h-1 bg-accent mx-auto mt-6" />
+        </motion.div>
+
+        {/* Contact Cards */}
+        <div className="grid md:grid-cols-3 gap-6 lg:gap-8 max-w-6xl mx-auto mb-16">
+          {/* Booking */}
+          <motion.a
+            href={`mailto:${artistData.contact.booking}`}
+            initial={{ opacity: 0, y: 50 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6 }}
+            whileHover={{ y: -10, scale: 1.02 }}
+            className="group relative p-8 bg-white/10 backdrop-blur-md rounded-3xl border border-white/20 hover:border-accent/50 transition-all shadow-2xl"
+          >
+            <div className="absolute inset-0 bg-gradient-to-br from-accent/10 to-transparent rounded-3xl opacity-0 group-hover:opacity-100 transition-opacity" />
+            
+            <div className="relative z-10 space-y-4">
+              <div className="w-16 h-16 bg-accent/20 backdrop-blur-sm rounded-2xl flex items-center justify-center group-hover:bg-accent/30 group-hover:scale-110 transition-all">
+                <Mail className="w-8 h-8 text-accent" />
+              </div>
+              
+              <div>
+                <h3 className="font-bold text-xl text-white mb-2">
+                  Booking Inquiries
+                </h3>
+                <p className="text-white/70 text-sm mb-4">
+                  Book Eva for your event, conference, or service
+                </p>
+                <p className="text-accent font-medium break-all">
+                  {artistData.contact.booking}
+                </p>
+              </div>
+            </div>
+          </motion.a>
+
+          {/* Press */}
+          <motion.a
+            href={`mailto:${artistData.contact.press}`}
+            initial={{ opacity: 0, y: 50 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6, delay: 0.1 }}
+            whileHover={{ y: -10, scale: 1.02 }}
+            className="group relative p-8 bg-white/10 backdrop-blur-md rounded-3xl border border-white/20 hover:border-accent/50 transition-all shadow-2xl"
+          >
+            <div className="absolute inset-0 bg-gradient-to-br from-accent/10 to-transparent rounded-3xl opacity-0 group-hover:opacity-100 transition-opacity" />
+            
+            <div className="relative z-10 space-y-4">
+              <div className="w-16 h-16 bg-accent/20 backdrop-blur-sm rounded-2xl flex items-center justify-center group-hover:bg-accent/30 group-hover:scale-110 transition-all">
+                <Send className="w-8 h-8 text-accent" />
+              </div>
+              
+              <div>
+                <h3 className="font-bold text-xl text-white mb-2">
+                  Press & Media
+                </h3>
+                <p className="text-white/70 text-sm mb-4">
+                  Media inquiries, interviews, and press materials
+                </p>
+                <p className="text-accent font-medium break-all">
+                  {artistData.contact.press}
+                </p>
+              </div>
+            </div>
+          </motion.a>
+
+          {/* General */}
+          <motion.a
+            href={`tel:${artistData.contact.phone}`}
+            initial={{ opacity: 0, y: 50 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6, delay: 0.2 }}
+            whileHover={{ y: -10, scale: 1.02 }}
+            className="group relative p-8 bg-white/10 backdrop-blur-md rounded-3xl border border-white/20 hover:border-accent/50 transition-all shadow-2xl"
+          >
+            <div className="absolute inset-0 bg-gradient-to-br from-accent/10 to-transparent rounded-3xl opacity-0 group-hover:opacity-100 transition-opacity" />
+            
+            <div className="relative z-10 space-y-4">
+              <div className="w-16 h-16 bg-accent/20 backdrop-blur-sm rounded-2xl flex items-center justify-center group-hover:bg-accent/30 group-hover:scale-110 transition-all">
+                <Phone className="w-8 h-8 text-accent" />
+              </div>
+              
+              <div>
+                <h3 className="font-bold text-xl text-white mb-2">
+                  General Inquiries
+                </h3>
+                <p className="text-white/70 text-sm mb-4">
+                  Questions, collaborations, and general messages
+                </p>
+                <p className="text-accent font-medium break-all">
+                  {artistData.contact.email}
+                </p>
+                <p className="text-white/70 text-sm mt-2">
+                  {artistData.contact.phone}
+                </p>
+              </div>
+            </div>
+          </motion.a>
         </div>
       </div>
     </section>
