@@ -4,13 +4,6 @@ import { motion } from 'framer-motion';
 import { Instagram, Facebook, Youtube, ExternalLink } from 'lucide-react';
 import { artistData } from '@/lib/data';
 import Image from 'next/image';
-import { SpotifyLogo, AppleMusicLogo } from './icons';
-
-const platformIcons: { [key: string]: React.ElementType } = {
-  Spotify: SpotifyLogo,
-  'Apple Music': AppleMusicLogo,
-};
-
 
 export function ConnectSection() {
   return (
@@ -60,7 +53,6 @@ export function ConnectSection() {
           </h3>
           <div className="grid md:grid-cols-3 gap-6 max-w-5xl mx-auto">
             {artistData.streamingPlatforms.map((platform, idx) => {
-                const Icon = platformIcons[platform.name];
                 return (
               <motion.a
                 key={platform.name}
@@ -82,8 +74,14 @@ export function ConnectSection() {
                 
                 <div className="relative z-10 flex flex-col items-center text-center space-y-4">
                   {/* Logo */}
-                  <div className="h-16 flex items-center justify-center">
-                    {Icon ? <Icon className="h-12 text-foreground/90" /> : <p>{platform.name}</p>}
+                  <div className="h-16 w-32 relative">
+                    <Image 
+                      src={platform.logo} 
+                      alt={`${platform.name} logo`} 
+                      fill
+                      className="object-contain"
+                      sizes="128px"
+                    />
                   </div>
                   
                   {/* Platform Name */}

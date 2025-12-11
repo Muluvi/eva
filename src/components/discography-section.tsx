@@ -9,14 +9,7 @@ import { Button } from '@/components/ui/button';
 import { Separator } from '@/components/ui/separator';
 import { artistData } from '@/lib/data';
 import { getPlaceholderImage } from '@/lib/placeholder-images';
-import { SpotifyIcon, AppleMusicIcon } from '@/components/icons';
-import { Youtube, X, Play, Music2, ExternalLink } from 'lucide-react';
-
-const iconMap: { [key: string]: React.ElementType } = {
-    spotify: SpotifyIcon,
-    apple: AppleMusicIcon,
-    youtube: Youtube,
-};
+import { X, Play, Music2 } from 'lucide-react';
 
 type Album = (typeof artistData.discography)[0];
 
@@ -138,12 +131,18 @@ export function DiscographySection() {
                                         <h3 className="font-semibold text-lg mb-4 text-center">Listen On</h3>
                                         <div className="flex justify-center gap-4">
                                             {artistData.streamingPlatforms.map(platform => {
-                                                const Icon = iconMap[platform.icon];
-                                                if (!Icon) return null;
                                                 return (
                                                     <Link href={platform.url} key={platform.name} target="_blank" rel="noopener noreferrer">
                                                         <Button variant="outline" size="icon" className="h-14 w-14 rounded-full hover:bg-accent hover:text-accent-foreground transition-colors group">
-                                                            <Icon className="h-7 w-7" />
+                                                             <div className="w-7 h-7 relative">
+                                                                <Image 
+                                                                    src={platform.iconLogo}
+                                                                    alt={`${platform.name} icon`}
+                                                                    fill
+                                                                    className="object-contain"
+                                                                    sizes="28px"
+                                                                />
+                                                             </div>
                                                             <span className="sr-only">{platform.name}</span>
                                                         </Button>
                                                     </Link>
