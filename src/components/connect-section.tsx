@@ -1,3 +1,4 @@
+
 'use client';
 
 import { motion } from 'framer-motion';
@@ -7,7 +8,7 @@ import Image from 'next/image';
 
 export function ConnectSection() {
   return (
-    <section id="connect" className="py-20 md:py-32 bg-secondary/20 relative overflow-hidden">
+    <section id="connect" className="py-12 md:py-16 bg-secondary/20 relative overflow-hidden">
       {/* Animated Background */}
       <div className="absolute inset-0 overflow-hidden">
         <motion.div

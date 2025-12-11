@@ -19,7 +19,7 @@ export function DiscographySection() {
     const MotionCard = motion.div;
 
     return (
-        <section id="discography" className="py-20 md:py-32 bg-secondary/30 relative overflow-hidden">
+        <section id="discography" className="py-12 md:py-16 bg-secondary/30 relative overflow-hidden">
             <div className="absolute top-1/4 right-0 w-96 h-96 bg-primary/5 rounded-full blur-3xl" />
             <div className="absolute bottom-1/4 left-0 w-96 h-96 bg-accent/5 rounded-full blur-3xl" />
             

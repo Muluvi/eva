@@ -1,3 +1,4 @@
+
 'use client';
 
 import { motion } from 'framer-motion';
@@ -10,7 +11,7 @@ export function ContactSection() {
     const contactImage = getPlaceholderImage('contact-bg');
 
   return (
-    <section id="contact" className="relative py-20 md:py-32 overflow-hidden">
+    <section id="contact" className="relative py-12 md:py-16 overflow-hidden">
       {/* Background Image */}
       {contactImage && (
         <div className="absolute inset-0">

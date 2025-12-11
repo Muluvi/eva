@@ -23,7 +23,7 @@ export function SingleVideoSection({ videoId }: SingleVideoSectionProps) {
   if (!thumbnail) return null;
 
   return (
-    <section id="videos" className="py-20 md:py-32 bg-background/5 relative overflow-hidden">
+    <section id="videos" className="py-12 md:py-16 bg-background/5 relative overflow-hidden">
       <div className="container mx-auto px-4 md:px-6 relative z-10">
         <motion.div
           initial={{ opacity: 0, y: 50 }}
