@@ -12,7 +12,7 @@ import { ScrollProgress } from '@/components/scroll-progress';
 
 export default function Home() {
   return (
-    <main className="min-h-screen bg-background">
+    <main className="min-h-screen bg-black">
       <HeroSection />
       <BiographySection />
       <DiscographySection />
