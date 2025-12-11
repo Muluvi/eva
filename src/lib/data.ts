@@ -104,9 +104,19 @@ export const artistData = {
           "Journey to the Father"
         ],
       },
+    ],
+    videos: [
+        {
+            id: 'dQw4w9WgXcQ', // Rick Astley - Never Gonna Give You Up
+            title: 'Unfailing Love - Live Performance',
+            thumbnailId: 'video-1'
+        },
+        {
+            id: '3JZ_D3ELwOQ', // A-ha - Take on Me
+            title: 'Grace Upon Grace - Official Music Video',
+            thumbnailId: 'video-2'
+        }
     ]
 };
 
-export const discography = artistData.discography;
-export const streamingPlatforms = artistData.streamingPlatforms;
 export const socialLinks = artistData.socialMedia;

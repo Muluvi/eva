@@ -39,14 +39,26 @@
     {
       "id": "album-4",
       "description": "Album cover for 'The Journey'",
-      "imageUrl": "https://images.unsplash.com/photo-1716523561666-32d82678ba67?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxwYXRoJTIwcm9hZHxlbnwwfHx8fDE3NjU0ODI5NTR8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1716523561666-32d82678ba67?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxwYXRoJTIwcm9hZHxlbnwwfHx8fDE3NjU0ODI5NTR8MA&ixlibrb-4.1.0&q=80&w=1080",
       "imageHint": "path road"
     },
     {
       "id": "bio-pic",
       "description": "Eva Nyangasi professional portrait",
-      "imageUrl": "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxwcm9mZXNzaW9uYWwlMjBwb3J0cmFpdHxlbnwwfHx8fDE3NjU0NTE2ODl8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxwcm9mZXNzaW9uYWwlMjBwb3J0cmFpdHxlbnwwfHx8fDE3NjU0NTE2ODl8MA&ixlib-rb-4.1.0&q=80&w=1080",
       "imageHint": "professional portrait"
+    },
+    {
+      "id": "video-1",
+      "description": "Video thumbnail for Unfailing Love",
+      "imageUrl": "https://images.unsplash.com/photo-1516223234255-325756ea4573?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxyb2NreSUyMGJlYWNofGVufDB8fHx8MTc2NTQ4Mjk1M3ww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "rocky beach"
+    },
+    {
+      "id": "video-2",
+      "description": "Video thumbnail for Grace Upon Grace",
+      "imageUrl": "https://images.unsplash.com/photo-1500332363231-525916053303?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxwZW5jaWwlMjBza2V0Y2h8ZW58MHx8fHwxNzY1NDgyOTU0fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "pencil sketch"
     }
   ]
 }
