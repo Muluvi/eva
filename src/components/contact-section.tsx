@@ -86,7 +86,7 @@ export function ContactSection() {
                             <FormItem><FormLabel>Subject</FormLabel><FormControl><Input placeholder="Booking Inquiry" {...field} /></FormControl><FormMessage /></FormItem>
                         )}/>
                         <FormField control={form.control} name="message" render={({ field }) => (
-                            <FormItem><FormLabel>Message</FormLabel><FormControl><Textarea placeholder="Tell us more about your event..." className="min-h-[120px]" {...field} /></FormControl><FormMessage /></FormMessage>
+                            <FormItem><FormLabel>Message</FormLabel><FormControl><Textarea placeholder="Tell us more about your event..." className="min-h-[120px]" {...field} /></FormControl><FormMessage /></FormItem>
                         )}/>
                         <Button type="submit" size="lg" className="w-full bg-primary hover:bg-primary/90" disabled={form.formState.isSubmitting}>
                             {form.formState.isSubmitting ? "Sending..." : "Send Message"}
