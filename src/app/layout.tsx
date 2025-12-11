@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import './globals.css';
 import { ThemeProvider } from '@/components/theme-provider';
 import { Toaster } from '@/components/ui/toaster';
+import { ScrollProgress } from '@/components/scroll-progress';
 
 export const metadata: Metadata = {
   title: 'Eva Nyangasi | Gospel Artist & Worship Leader',
@@ -27,6 +28,7 @@ export default function RootLayout({
           enableSystem
           disableTransitionOnChange
         >
+          <ScrollProgress />
           {children}
           <Toaster />
         </ThemeProvider>

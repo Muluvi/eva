@@ -1,11 +1,14 @@
+
 "use client"
 
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
+import { motion } from 'framer-motion';
 import { ThemeToggle } from './theme-toggle';
 import { Button } from './ui/button';
 import { Menu, X } from 'lucide-react';
 import { cn } from '@/lib/utils';
+import { useScrollProgress } from '@/hooks/use-scroll-progress';
 
 const navLinks = [
     { href: '#biography', label: 'Biography' },
@@ -14,27 +17,19 @@ const navLinks = [
 ];
 
 export function Header() {
-    const [isScrolled, setIsScrolled] = useState(false);
+    const { isScrolled } = useScrollProgress();
     const [isMenuOpen, setIsMenuOpen] = useState(false);
     const [isMounted, setIsMounted] = useState(false);
 
     useEffect(() => {
         setIsMounted(true);
     }, []);
-
-    useEffect(() => {
-        if (!isMounted) return;
-
-        const handleScroll = () => {
-            setIsScrolled(window.scrollY > 10);
-        };
-        window.addEventListener('scroll', handleScroll);
-        handleScroll(); // Initial check
-
-        return () => window.removeEventListener('scroll', handleScroll);
-    }, [isMounted]);
-
-    const showHeaderBg = isMounted && (isScrolled || isMenuOpen);
+    
+    if (!isMounted) {
+        return null;
+    }
+    
+    const showHeaderBg = isScrolled || isMenuOpen;
 
     return (
         <header className={cn(
@@ -61,7 +56,7 @@ export function Header() {
                     </Button>
                 </div>
             </div>
-            {isMenuOpen && isMounted && (
+            {isMenuOpen && (
                 <div className="md:hidden">
                     <nav className="flex flex-col items-center gap-4 px-4 pb-4">
                         {navLinks.map(link => (
