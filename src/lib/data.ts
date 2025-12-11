@@ -1,6 +1,38 @@
 
 export const artistData = {
     tagline: "A Resonating Symphony of Resilience, Faith, and Musical Excellence",
+    images: {
+      profileId: "bio-pic",
+    },
+    biography: {
+        short: "Eva Nyangasi is a profoundly anointed gospel singer, songwriter, and worship leader whose music resonates with the spirit of praise and worship.",
+        journey: "Hailing from a deep-rooted Christian family, Eva's musical journey began at a tender age in her local church choir. It was there that her unique vocal gift was discovered and nurtured, setting her on a path to touch lives through her ministry.",
+        music: "With a voice that is both powerful and soothing, Eva has a remarkable ability to lead congregations into a deep, intimate experience with God. Her lyrics are drawn from scriptural truths and personal testimonies, creating songs that are not only melodious but also rich in meaning and spiritual depth.",
+        quote: "My mission is to spread the message of hope, love, and salvation through music, inspiring all to seek a closer relationship with Jesus Christ.",
+        testimony: "Over the years, Eva has released several critically acclaimed albums and singles, earning her a dedicated following across the globe. Her commitment to her calling is evident in every performance, whether in a small church gathering or on a grand international stage. Eva's life and music are a testament to the enduring power of faith and the grace of God."
+    },
+    achievements: [
+        {
+            icon: "Award",
+            title: "Multiple Awards",
+            description: "Recipient of several gospel music awards for vocal performance and songwriting."
+        },
+        {
+            icon: "Music",
+            title: "Global Tours",
+            description: "Headlined worship concerts and tours across Africa, Europe, and North America."
+        },
+        {
+            icon: "Heart",
+            title: "Community Outreach",
+            description: "Actively involved in charity work and community development through her foundation."
+        },
+        {
+            icon: "GraduationCap",
+            title: "Music Educator",
+            description: "Mentors young artists and leads worship workshops to nurture the next generation of talent."
+        }
+    ]
 };
 
 export const discography = [
