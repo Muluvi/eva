@@ -1,17 +1,16 @@
+
 "use client";
 
 import React, { useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
-import { motion } from 'framer-motion';
-import { Card, CardContent } from '@/components/ui/card';
+import { motion, AnimatePresence } from 'framer-motion';
 import { Button } from '@/components/ui/button';
-import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from '@/components/ui/dialog';
 import { Separator } from '@/components/ui/separator';
-import { discography, streamingPlatforms } from '@/lib/data';
+import { artistData } from '@/lib/data';
 import { getPlaceholderImage } from '@/lib/placeholder-images';
 import { SpotifyIcon, AppleMusicIcon } from '@/components/icons';
-import { Youtube } from 'lucide-react';
+import { Youtube, X, Play, Music2, ExternalLink } from 'lucide-react';
 
 const iconMap: { [key: string]: React.ElementType } = {
     spotify: SpotifyIcon,
@@ -19,108 +18,144 @@ const iconMap: { [key: string]: React.ElementType } = {
     youtube: Youtube,
 };
 
-type Album = (typeof discography)[0];
+type Album = (typeof artistData.discography)[0];
 
 export function DiscographySection() {
     const [selectedAlbum, setSelectedAlbum] = useState<Album | null>(null);
 
-    const MotionCard = motion(Card);
+    const MotionCard = motion.div;
 
     return (
-        <section id="discography" className="py-20 lg:py-32 bg-background">
-            <div className="container mx-auto px-4 md:px-6">
-                <div className="text-center mb-12">
-                    <h2 className="text-3xl md:text-4xl font-headline font-bold text-primary">Discography</h2>
-                    <p className="mt-2 text-lg text-muted-foreground">Explore the sounds of worship and praise.</p>
-                </div>
+        <section id="discography" className="py-20 md:py-32 bg-secondary/30 relative overflow-hidden">
+            <div className="absolute top-1/4 right-0 w-96 h-96 bg-primary/5 rounded-full blur-3xl" />
+            <div className="absolute bottom-1/4 left-0 w-96 h-96 bg-accent/5 rounded-full blur-3xl" />
+            
+            <div className="container mx-auto px-4 md:px-6 relative z-10">
+                <motion.div
+                    initial={{ opacity: 0, y: 30 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true }}
+                    transition={{ duration: 0.8 }}
+                    className="text-center mb-16"
+                >
+                    <h2 className="font-headline text-4xl md:text-6xl font-bold text-primary mb-4">
+                        Discography
+                    </h2>
+                    <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
+                        A collection of worship and testimony through music
+                    </p>
+                    <div className="w-24 h-1 bg-accent mx-auto mt-6" />
+                </motion.div>
 
                 <div className="grid grid-cols-2 md:grid-cols-4 gap-6 md:gap-8">
-                    {discography.map((album, index) => {
+                    {artistData.discography.map((album, index) => {
                         const image = getPlaceholderImage(album.id);
                         if (!image) return null;
                         
                         return (
                             <MotionCard
                                 key={album.id}
-                                className="overflow-hidden cursor-pointer group rounded-lg shadow-md hover:shadow-xl transition-shadow duration-300"
+                                className="overflow-hidden cursor-pointer group rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-300 bg-card"
                                 onClick={() => setSelectedAlbum(album)}
-                                initial={{ opacity: 0, y: 20 }}
+                                initial={{ opacity: 0, y: 50 }}
                                 whileInView={{ opacity: 1, y: 0 }}
                                 viewport={{ once: true }}
                                 transition={{ duration: 0.5, delay: index * 0.1 }}
+                                layoutId={`album-card-${album.id}`}
                             >
-                                <CardContent className="p-0">
-                                    <div className="relative aspect-square">
-                                        <Image
-                                            src={image.imageUrl}
-                                            alt={image.description}
-                                            data-ai-hint={image.imageHint}
-                                            fill
-                                            className="object-cover transition-transform duration-300 group-hover:scale-105"
-                                            sizes="(max-width: 768px) 50vw, 25vw"
-                                        />
-                                        <div className="absolute inset-0 bg-black/10 group-hover:bg-black/30 transition-colors" />
+                                <div className="relative aspect-square">
+                                    <Image
+                                        src={image.imageUrl}
+                                        alt={image.description}
+                                        data-ai-hint={image.imageHint}
+                                        fill
+                                        className="object-cover transition-transform duration-500 group-hover:scale-110"
+                                        sizes="(max-width: 768px) 50vw, 25vw"
+                                    />
+                                    <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent flex items-end p-4">
+                                        <div className="text-white">
+                                            <h3 className="font-semibold font-headline text-xl drop-shadow-md">{album.title}</h3>
+                                            <p className="text-sm opacity-80">{album.year}</p>
+                                        </div>
                                     </div>
-                                    <div className="p-4 bg-card">
-                                        <h3 className="font-semibold font-headline text-lg">{album.title}</h3>
-                                        <p className="text-sm text-muted-foreground">{album.year}</p>
+                                    <div className="absolute top-3 right-3 bg-white/10 backdrop-blur-sm p-2 rounded-full opacity-0 group-hover:opacity-100 transition-opacity translate-y-2 group-hover:translate-y-0">
+                                        <Play className="w-5 h-5 text-white" />
                                     </div>
-                                </CardContent>
+                                </div>
                             </MotionCard>
                         )
                     })}
                 </div>
 
-                <Dialog open={!!selectedAlbum} onOpenChange={(isOpen) => !isOpen && setSelectedAlbum(null)}>
-                    <DialogContent className="sm:max-w-[625px] p-0">
-                        {selectedAlbum && (
-                             <>
-                                <DialogHeader className="p-6 pb-0">
-                                    <DialogTitle className="font-headline text-2xl">{selectedAlbum.title}</DialogTitle>
-                                    <DialogDescription>
-                                        Released in {selectedAlbum.year}
-                                    </DialogDescription>
-                                </DialogHeader>
-                                <div className="grid gap-6 p-6">
-                                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 items-start">
-                                        <div className="relative aspect-square rounded-md overflow-hidden sm:col-span-1">
-                                            <Image 
-                                                src={getPlaceholderImage(selectedAlbum.id)?.imageUrl || ''} 
-                                                alt={getPlaceholderImage(selectedAlbum.id)?.description || ''}
-                                                data-ai-hint={getPlaceholderImage(selectedAlbum.id)?.imageHint}
-                                                fill 
-                                                className="object-cover"
-                                            />
-                                        </div>
-                                        <div className="sm:col-span-2">
-                                            <h4 className="font-semibold mb-2">Tracklist</h4>
-                                            <ol className="text-sm text-muted-foreground space-y-1.5 max-h-48 overflow-y-auto pr-2">
-                                                {selectedAlbum.tracklist.map(track => <li key={track} className="truncate">{track}</li>)}
-                                            </ol>
-                                        </div>
-                                    </div>
-                                    <Separator className="my-2" />
-                                    <div>
-                                        <h4 className="font-semibold mb-4 text-center">Listen On</h4>
+                <AnimatePresence>
+                    {selectedAlbum && (
+                        <motion.div 
+                            className="fixed inset-0 bg-black/80 backdrop-blur-lg z-50 flex items-center justify-center p-4"
+                            initial={{ opacity: 0 }}
+                            animate={{ opacity: 1 }}
+                            exit={{ opacity: 0 }}
+                        >
+                            <motion.div 
+                                className="relative bg-card rounded-2xl shadow-2xl w-full max-w-4xl max-h-[90vh] grid lg:grid-cols-2 overflow-hidden"
+                                layoutId={`album-card-${selectedAlbum.id}`}
+                            >
+                                <button onClick={() => setSelectedAlbum(null)} className="absolute top-4 right-4 text-muted-foreground hover:text-foreground z-20">
+                                    <X className="w-6 h-6"/>
+                                </button>
+
+                                {/* Left: Album Art */}
+                                <div className="relative aspect-square lg:aspect-auto">
+                                    <Image 
+                                        src={getPlaceholderImage(selectedAlbum.id)?.imageUrl || ''} 
+                                        alt={getPlaceholderImage(selectedAlbum.id)?.description || ''}
+                                        data-ai-hint={getPlaceholderImage(selectedAlbum.id)?.imageHint}
+                                        fill 
+                                        className="object-cover"
+                                    />
+                                     <div className="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent" />
+                                </div>
+                                
+                                {/* Right: Details */}
+                                <div className="p-8 lg:p-12 flex flex-col overflow-y-auto">
+                                    <motion.div initial={{opacity:0, y:20}} animate={{opacity:1, y:0, transition:{delay:0.2, duration: 0.5}}}>
+                                        <p className="text-sm text-accent font-semibold">{selectedAlbum.year}</p>
+                                        <h2 className="font-headline text-4xl lg:text-5xl font-bold text-primary my-2">{selectedAlbum.title}</h2>
+                                    
+                                        <Separator className="my-6" />
+
+                                        <h3 className="font-semibold text-lg flex items-center gap-2 mb-4"><Music2 className="w-5 h-5 text-primary"/> Tracklist</h3>
+                                        <ol className="text-muted-foreground space-y-2.5 max-h-60 overflow-y-auto pr-4 custom-scrollbar">
+                                            {selectedAlbum.tracklist.map((track, i) => 
+                                                <li key={track} className="flex items-baseline gap-3">
+                                                    <span className="text-xs text-primary font-mono">{String(i+1).padStart(2,'0')}</span>
+                                                    <span className="truncate">{track}</span>
+                                                </li>
+                                            )}
+                                        </ol>
+                                        
+                                        <Separator className="my-6" />
+
+                                        <h3 className="font-semibold text-lg mb-4 text-center">Listen On</h3>
                                         <div className="flex justify-center gap-4">
-                                            {streamingPlatforms.map(platform => {
+                                            {artistData.streamingPlatforms.map(platform => {
                                                 const Icon = iconMap[platform.icon];
+                                                if (!Icon) return null;
                                                 return (
                                                     <Link href={platform.url} key={platform.name} target="_blank" rel="noopener noreferrer">
-                                                        <Button variant="outline" size="icon" className="h-12 w-12 hover:bg-accent hover:text-accent-foreground transition-colors">
-                                                            <Icon className="h-6 w-6" />
+                                                        <Button variant="outline" size="icon" className="h-14 w-14 rounded-full hover:bg-accent hover:text-accent-foreground transition-colors group">
+                                                            <Icon className="h-7 w-7" />
                                                             <span className="sr-only">{platform.name}</span>
                                                         </Button>
                                                     </Link>
                                                 )
                                             })}
                                         </div>
-                                    </div>
+                                    </motion.div>
                                 </div>
-                             </>
-                        )}
-                    </DialogContent>
-                </Dialog>
+                            </motion.div>
+                        </motion.div>
+                    )}
+                </AnimatePresence>
             </div>
         </section>
     );

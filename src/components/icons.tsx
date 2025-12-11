@@ -1,3 +1,4 @@
+
 import React from 'react';
 
 export const SpotifyIcon = (props: React.SVGProps<SVGSVGElement>) => (
