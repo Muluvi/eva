@@ -1,3 +1,4 @@
+
 "use client";
 
 import { motion } from 'framer-motion';
@@ -25,27 +26,6 @@ export function SingleVideoSection({ videoId, showHeadline = false }: SingleVide
   return (
     <section id="videos" className="py-20 md:py-32 bg-background/5 relative overflow-hidden">
       <div className="container mx-auto px-4 md:px-6 relative z-10">
-        {showHeadline && (
-            <motion.div
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.8 }}
-                className="text-center mb-16"
-            >
-                <div className="inline-flex items-center justify-center w-16 h-16 bg-primary/20 rounded-full mb-6">
-                    <Youtube className="w-8 h-8 text-primary" />
-                </div>
-                <h2 className="font-headline text-4xl md:text-6xl font-bold text-primary mb-4">
-                    Official Videos
-                </h2>
-                <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
-                    Experience the worship through visuals
-                </p>
-                <div className="w-24 h-1 bg-accent mx-auto mt-6" />
-            </motion.div>
-        )}
-
         <motion.div
           initial={{ opacity: 0, y: 50 }}
           whileInView={{ opacity: 1, y: 0 }}
