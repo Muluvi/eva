@@ -1,3 +1,52 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "hero-1",
+      "description": "Eva Nyangasi singing on stage",
+      "imageUrl": "https://images.unsplash.com/photo-1563681543778-002ee8f3cd8a?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxzaW5nZXIlMjBzdGFnZXxlbnwwfHx8fDE3NjU0MDE5MTJ8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "singer stage"
+    },
+    {
+      "id": "hero-2",
+      "description": "Eva Nyangasi portrait",
+      "imageUrl": "https://images.unsplash.com/photo-1445794544025-638c95e994f1?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxnb3NwZWwlMjBzaW5nZXJ8ZW58MHx8fHwxNzY1NDgyOTU0fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "gospel singer"
+    },
+    {
+      "id": "hero-3",
+      "description": "Eva Nyangasi with a microphone",
+      "imageUrl": "https://images.unsplash.com/photo-1683626087787-1fb878dd6d31?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxzaW5nZXIlMjBtaWNyb3Bob25lfGVufDB8fHx8MTc2NTQ4Mjk1M3ww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "singer microphone"
+    },
+    {
+      "id": "album-1",
+      "description": "Album cover for 'New Dawn'",
+      "imageUrl": "https://images.unsplash.com/photo-1605721911519-3dfeb3be25e7?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxhYnN0cmFjdCUyMGFydHxlbnwwfHx8fDE3NjU0NzAzMzd8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "abstract art"
+    },
+    {
+      "id": "album-2",
+      "description": "Album cover for 'Grace'",
+      "imageUrl": "https://images.unsplash.com/photo-1490682143684-14369e18dce8?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxuYXR1cmUlMjBzdW5yaXNlfGVufDB8fHx8MTc2NTQxOTkyMXww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "nature sunrise"
+    },
+    {
+      "id": "album-3",
+      "description": "Album cover for 'Higher'",
+      "imageUrl": "https://images.unsplash.com/photo-1543150683-e70dc42467fc?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxtb3VudGFpbiUyMHNreXxlbnwwfHx8fDE3NjU0ODI5NTR8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "mountain sky"
+    },
+    {
+      "id": "album-4",
+      "description": "Album cover for 'The Journey'",
+      "imageUrl": "https://images.unsplash.com/photo-1716523561666-32d82678ba67?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxwYXRoJTIwcm9hZHxlbnwwfHx8fDE3NjU0ODI5NTR8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "path road"
+    },
+    {
+      "id": "bio-pic",
+      "description": "Eva Nyangasi professional portrait",
+      "imageUrl": "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxwcm9mZXNzaW9uYWwlMjBwb3J0cmFpdHxlbnwwfHx8fDE3NjU0NTE2ODl8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "professional portrait"
+    }
+  ]
 }

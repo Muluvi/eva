@@ -7,4 +7,16 @@ export type ImagePlaceholder = {
   imageHint: string;
 };
 
-export const PlaceHolderImages: ImagePlaceholder[] = data.placeholderImages;
+export const placeholderImages: ImagePlaceholder[] = data.placeholderImages;
+
+export const getPlaceholderImage = (id: string): ImagePlaceholder | undefined => {
+  return placeholderImages.find(img => img.id === id);
+};
+
+export const getHeroImages = (): ImagePlaceholder[] => {
+  return placeholderImages.filter(img => img.id.startsWith('hero-'));
+};
+
+export const getAlbumImages = (): ImagePlaceholder[] => {
+  return placeholderImages.filter(img => img.id.startsWith('album-'));
+};
