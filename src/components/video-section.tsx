@@ -11,10 +11,9 @@ import { getPlaceholderImage } from '@/lib/placeholder-images';
 
 type SingleVideoSectionProps = {
   videoId: 'VjxyMDtmWgg' | 'wmtenin689Y' | 'fFGvWgeHDzk' | 'gcBIZUwD1lI';
-  showHeadline?: boolean;
 };
 
-export function SingleVideoSection({ videoId, showHeadline = false }: SingleVideoSectionProps) {
+export function SingleVideoSection({ videoId }: SingleVideoSectionProps) {
   const [playingVideo, setPlayingVideo] = useState<string | null>(null);
   const video = artistData.videos.find(v => v.id === videoId);
 

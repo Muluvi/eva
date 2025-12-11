@@ -161,6 +161,3 @@ export const artistData = {
 };
 
 export const socialLinks = artistData.socialMedia;
-
-
-
