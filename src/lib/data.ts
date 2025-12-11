@@ -115,16 +115,24 @@ export const artistData = {
     ],
     videos: [
         {
-            id: 'dQw4w9WgXcQ', // Rick Astley - Never Gonna Give You Up
-            title: 'Unfailing Love - Live Performance',
-            thumbnail: 'https://img.youtube.com/vi/dQw4w9WgXcQ/maxresdefault.jpg',
+            id: 'VjxyMDtmWgg',
+            title: 'MUNGU YU MWEMA (Official Video)',
             thumbnailId: 'video-1'
         },
         {
-            id: '3JZ_D3ELwOQ', // A-ha - Take on Me
-            title: 'Grace Upon Grace - Official Music Video',
-            thumbnail: 'https://img.youtube.com/vi/3JZ_D3ELwOQ/maxresdefault.jpg',
+            id: 'wmtenin689Y',
+            title: 'BEAUTY FOR ASHES (Official Video)',
             thumbnailId: 'video-2'
+        },
+        {
+            id: 'fFGvWgeHDzk',
+            title: 'UMENIZUNGUKA (Official Video)',
+            thumbnailId: 'video-3'
+        },
+        {
+            id: 'gcBIZUwD1lI',
+            title: 'YESU WE (Official Video)',
+            thumbnailId: 'video-4'
         }
     ],
     services: [
@@ -153,5 +161,6 @@ export const artistData = {
 };
 
 export const socialLinks = artistData.socialMedia;
+
 
 

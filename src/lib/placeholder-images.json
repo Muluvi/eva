@@ -33,7 +33,7 @@
     {
       "id": "album-3",
       "description": "Album cover for 'Higher'",
-      "imageUrl": "https://images.unsplash.com/photo-1543150683-e70dc42467fc?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxtb3VudGFpbiUyMHNreXxlbnwwfHx8fDE3NjU0ODI5NTR8MA&ixlib-rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1543150683-e70dc42467fc?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxtb3VudGFpbiUyMHNreXxlbnwwfHx8fDE3NjU0ODI5NTR8MA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "mountain sky"
     },
     {
@@ -50,20 +50,32 @@
     },
     {
       "id": "video-1",
-      "description": "Video thumbnail for Unfailing Love",
-      "imageUrl": "https://res.cloudinary.com/da5j0zjok/image/upload/v1765477764/WhatsApp_Image_2025-12-06_at_7.03.34_PM_z2hshq.jpg",
-      "imageHint": "rocky beach"
+      "description": "Video thumbnail for MUNGU YU MWEMA",
+      "imageUrl": "https://img.youtube.com/vi/VjxyMDtmWgg/maxresdefault.jpg",
+      "imageHint": "gospel music"
     },
     {
       "id": "video-2",
-      "description": "Video thumbnail for Grace Upon Grace",
-      "imageUrl": "https://res.cloudinary.com/da5j0zjok/image/upload/v1765477763/WhatsApp_Image_2025-12-06_at_7.03.33_PM_ywxqev.jpg",
-      "imageHint": "pencil sketch"
+      "description": "Video thumbnail for BEAUTY FOR ASHES",
+      "imageUrl": "https://img.youtube.com/vi/wmtenin689Y/maxresdefault.jpg",
+      "imageHint": "worship video"
+    },
+    {
+      "id": "video-3",
+      "description": "Video thumbnail for UMENIZUNGUKA",
+      "imageUrl": "https://img.youtube.com/vi/fFGvWgeHDzk/maxresdefault.jpg",
+      "imageHint": "live performance"
+    },
+    {
+      "id": "video-4",
+      "description": "Video thumbnail for YESU WE",
+      "imageUrl": "https://img.youtube.com/vi/gcBIZUwD1lI/maxresdefault.jpg",
+      "imageHint": "praise song"
     },
     {
       "id": "contact-bg",
       "description": "Abstract background for contact section",
-      "imageUrl": "https://images.unsplash.com/photo-1531297484001-80022131f5a1?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxhYnN0cmFjdCUyMGRhcmslMjBiYWNrZ3JvdW5kfGVufDB8fHx8MTc2NTQ4Mjk1NHww&ixlib-rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1531297484001-80022131f5a1?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxhYnN0cmFjdCUyMGRhcmslMjBiYWNrZ3JvdW5kfGVufDB8fHx8MTc2NTQ4Mjk1NHww&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "abstract dark"
     }
   ]
