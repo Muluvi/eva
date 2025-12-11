@@ -1,31 +1,31 @@
-import type {Metadata} from 'next';
+import type { Metadata } from 'next';
 import './globals.css';
-import { Toaster } from "@/components/ui/toaster";
-import { ThemeProvider } from "@/components/theme-provider";
+import { ThemeProvider } from '@/components/theme-provider';
+import { Toaster } from '@/components/ui/toaster';
 
 export const metadata: Metadata = {
-  title: 'Eva Nyangasi EPK',
-  description: 'The official Electronic Press Kit for gospel artist Eva Nyangasi.',
+  title: 'Eva Nyangasi | Gospel Artist & Worship Leader',
+  description: 'A Resonating Symphony of Resilience, Faith, and Musical Excellence',
+  openGraph: {
+    title: 'Eva Nyangasi | Gospel Artist',
+    description: 'Professional Electronic Press Kit for Eva Nyangasi',
+    images: ['https://res.cloudinary.com/da5j0zjok/image/upload/v1765477763/WhatsApp_Image_2025-12-06_at_7.03.33_PM_ywxqev.jpg'],
+  },
 };
 
 export default function RootLayout({
   children,
-}: Readonly<{
+}: {
   children: React.ReactNode;
-}>) {
+}) {
   return (
     <html lang="en" suppressHydrationWarning>
-      <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet" />
-      </head>
-      <body className="font-body antialiased">
+      <body className="antialiased">
         <ThemeProvider
-            attribute="class"
-            defaultTheme="system"
-            enableSystem
-            disableTransitionOnChange
+          attribute="class"
+          defaultTheme="dark"
+          enableSystem
+          disableTransitionOnChange
         >
           {children}
           <Toaster />
