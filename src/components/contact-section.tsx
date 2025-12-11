@@ -1,7 +1,7 @@
 'use client';
 
 import { motion } from 'framer-motion';
-import { Mail, Phone, Send } from 'lucide-react';
+import { Mail, Phone, Send, MapPin } from 'lucide-react';
 import { artistData } from '@/lib/data';
 import Image from 'next/image';
 import { getPlaceholderImage } from '@/lib/placeholder-images';
@@ -143,6 +143,20 @@ export function ContactSection() {
             </div>
           </motion.a>
         </div>
+        
+        {/* Location Info */}
+        <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.8, delay: 0.4 }}
+            className="text-center"
+        >
+            <div className="inline-flex items-center gap-3 px-6 py-3 bg-white/10 backdrop-blur-md rounded-full border border-white/20">
+                <MapPin className="w-5 h-5 text-accent" />
+                <span className="text-white font-medium">Based in Nairobi, Kenya</span>
+            </div>
+        </motion.div>
       </div>
     </section>
   );
