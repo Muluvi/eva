@@ -1,4 +1,3 @@
-import { Header } from '@/components/header';
 import { HeroSection } from '@/components/hero-section';
 import { BiographySection } from '@/components/biography-section';
 import { DiscographySection } from '@/components/discography-section';
@@ -8,6 +7,7 @@ import { ConnectSection } from '@/components/connect-section';
 import { ContactSection } from '@/components/contact-section';
 import { Footer } from '@/components/footer';
 import { FloatingBookingButton } from '@/components/floating-booking-button';
+import { Header } from '@/components/header';
 import { ScrollProgress } from '@/components/scroll-progress';
 
 export default function Home() {
