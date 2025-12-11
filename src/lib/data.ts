@@ -1,3 +1,8 @@
+
+export const artistData = {
+    tagline: "A Resonating Symphony of Resilience, Faith, and Musical Excellence",
+};
+
 export const discography = [
   {
     id: 'album-1',
