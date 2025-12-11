@@ -116,22 +116,22 @@ export const artistData = {
     videos: [
         {
             id: 'VjxyMDtmWgg',
-            title: 'MUNGU YU MWEMA (Official Video)',
+            title: 'MUNGU YU MWEMA',
             thumbnailId: 'video-1'
         },
         {
             id: 'wmtenin689Y',
-            title: 'BEAUTY FOR ASHES (Official Video)',
+            title: 'BEAUTY FOR ASHES',
             thumbnailId: 'video-2'
         },
         {
             id: 'fFGvWgeHDzk',
-            title: 'UMENIZUNGUKA (Official Video)',
+            title: 'UMENIZUNGUKA',
             thumbnailId: 'video-3'
         },
         {
             id: 'gcBIZUwD1lI',
-            title: 'YESU WE (Official Video)',
+            title: 'YESU WE',
             thumbnailId: 'video-4'
         }
     ],

@@ -79,15 +79,6 @@ export function SingleVideoSection({ videoId }: SingleVideoSectionProps) {
             <h3 className="text-lg font-bold font-headline text-foreground group-hover:text-primary transition-colors">
               {video.title}
             </h3>
-            <Link
-              href={`https://youtube.com/watch?v=${video.id}`}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-primary transition-colors"
-              onClick={(e) => e.stopPropagation()}
-            >
-              Watch on YouTube <ExternalLink className="w-4 h-4" />
-            </Link>
           </div>
         </motion.div>
       </div>
