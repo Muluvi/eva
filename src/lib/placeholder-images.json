@@ -3,19 +3,19 @@
     {
       "id": "hero-1",
       "description": "Eva Nyangasi singing on stage",
-      "imageUrl": "https://images.unsplash.com/photo-1563681543778-002ee8f3cd8a?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxzaW5nZXIlMjBzdGFnZXxlbnwwfHx8fDE3NjU0MDE5MTJ8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://res.cloudinary.com/da5j0zjok/image/upload/v1765477763/WhatsApp_Image_2025-12-06_at_7.03.33_PM_1_wz6ojc.jpg",
       "imageHint": "singer stage"
     },
     {
       "id": "hero-2",
       "description": "Eva Nyangasi portrait",
-      "imageUrl": "https://images.unsplash.com/photo-1445794544025-638c95e994f1?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxnb3NwZWwlMjBzaW5nZXJ8ZW58MHx8fHwxNzY1NDgyOTU0fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://res.cloudinary.com/da5j0zjok/image/upload/v1765477762/WhatsApp_Image_2025-12-06_at_7.03.32_PM_2_emnlsc.jpg",
       "imageHint": "gospel singer"
     },
     {
       "id": "hero-3",
       "description": "Eva Nyangasi with a microphone",
-      "imageUrl": "https://images.unsplash.com/photo-1683626087787-1fb878dd6d31?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxzaW5nZXIlMjBtaWNyb3Bob25lfGVufDB8fHx8MTc2NTQ4Mjk1M3ww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://res.cloudinary.com/da5j0zjok/image/upload/v1765477763/WhatsApp_Image_2025-12-06_at_7.03.34_PM_1_wb12ky.jpg",
       "imageHint": "singer microphone"
     },
     {
@@ -33,7 +33,7 @@
     {
       "id": "album-3",
       "description": "Album cover for 'Higher'",
-      "imageUrl": "https://images.unsplash.com/photo-1543150683-e70dc42467fc?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxtb3VudGFpbiUyMHNreXxlbnwwfHx8fDE3NjU0ODI5NTR8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1543150683-e70dc42467fc?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxtb3VudGFpbiUyMHNreXxlbnwwfHx8fDE3NjU0ODI5NTR8MA&ixlib-rb-4.1.0&q=80&w=1080",
       "imageHint": "mountain sky"
     },
     {
@@ -45,25 +45,25 @@
     {
       "id": "bio-pic",
       "description": "Eva Nyangasi professional portrait",
-      "imageUrl": "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxwcm9mZXNzaW9uYWwlMjBwb3J0cmFpdHxlbnwwfHx8fDE3NjU0NTE2ODl8MA&ixlib-rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://res.cloudinary.com/da5j0zjok/image/upload/v1765477763/WhatsApp_Image_2025-12-06_at_7.03.32_PM_eqvpoc.jpg",
       "imageHint": "professional portrait"
     },
     {
       "id": "video-1",
       "description": "Video thumbnail for Unfailing Love",
-      "imageUrl": "https://images.unsplash.com/photo-1516223234255-325756ea4573?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxyb2NreSUyMGJlYWNofGVufDB8fHx8MTc2NTQ4Mjk1M3ww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://res.cloudinary.com/da5j0zjok/image/upload/v1765477764/WhatsApp_Image_2025-12-06_at_7.03.34_PM_z2hshq.jpg",
       "imageHint": "rocky beach"
     },
     {
       "id": "video-2",
       "description": "Video thumbnail for Grace Upon Grace",
-      "imageUrl": "https://images.unsplash.com/photo-1500332363231-525916053303?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxwZW5jaWwlMjBza2V0Y2h8ZW58MHx8fHwxNzY1NDgyOTU0fDA&ixlib-rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://res.cloudinary.com/da5j0zjok/image/upload/v1765477763/WhatsApp_Image_2025-12-06_at_7.03.33_PM_ywxqev.jpg",
       "imageHint": "pencil sketch"
     },
     {
       "id": "contact-bg",
       "description": "Abstract background for contact section",
-      "imageUrl": "https://images.unsplash.com/photo-1531297484001-80022131f5a1?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxhYnN0cmFjdCUyMGRhcmslMjBiYWNrZ3JvdW5kfGVufDB8fHx8MTc2NTQ4Mjk1NHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1531297484001-80022131f5a1?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxhYnN0cmFjdCUyMGRhcmslMjBiYWNrZ3JvdW5kfGVufDB8fHx8MTc2NTQ4Mjk1NHww&ixlib-rb-4.1.0&q=80&w=1080",
       "imageHint": "abstract dark"
     }
   ]

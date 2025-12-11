@@ -7,23 +7,23 @@ import { ServicesSection } from '@/components/services-section';
 import { ConnectSection } from '@/components/connect-section';
 import { ContactSection } from '@/components/contact-section';
 import { Footer } from '@/components/footer';
-import { BookingButton } from '@/components/booking-button';
+import { FloatingBookingButton } from '@/components/floating-booking-button';
+import { ScrollProgress } from '@/components/scroll-progress';
 
 export default function Home() {
   return (
-    <div className="flex min-h-screen flex-col bg-background">
+    <main className="min-h-screen bg-background">
+      <ScrollProgress />
       <Header />
-      <main className="flex-1">
-        <HeroSection />
-        <BiographySection />
-        <DiscographySection />
-        <VideoSection />
-        <ServicesSection />
-        <ConnectSection />
-        <ContactSection />
-      </main>
+      <HeroSection />
+      <BiographySection />
+      <DiscographySection />
+      <VideoSection />
+      <ServicesSection />
+      <ConnectSection />
+      <ContactSection />
       <Footer />
-      <BookingButton />
-    </div>
+      <FloatingBookingButton />
+    </main>
   );
 }
