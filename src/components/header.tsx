@@ -16,8 +16,10 @@ const navLinks = [
 export function Header() {
     const [isScrolled, setIsScrolled] = useState(false);
     const [isMenuOpen, setIsMenuOpen] = useState(false);
+    const [isMounted, setIsMounted] = useState(false);
 
     useEffect(() => {
+        setIsMounted(true);
         const handleScroll = () => {
             setIsScrolled(window.scrollY > 10);
         };
@@ -27,10 +29,12 @@ export function Header() {
         return () => window.removeEventListener('scroll', handleScroll);
     }, []);
 
+    const showHeaderBg = isMounted && (isScrolled || isMenuOpen);
+
     return (
         <header className={cn(
             "fixed top-0 left-0 right-0 z-50 transition-all duration-300",
-            isScrolled || isMenuOpen ? "bg-background/80 backdrop-blur-sm shadow-md" : "bg-transparent",
+            showHeaderBg ? "bg-background/80 backdrop-blur-sm shadow-md" : "bg-transparent",
         )}>
             <div className="container mx-auto flex h-20 items-center justify-between px-4 md:px-6">
                 <Link href="#hero" className="text-2xl font-bold tracking-tight text-primary font-headline transition-colors hover:text-accent">

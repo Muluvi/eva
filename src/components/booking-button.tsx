@@ -8,10 +8,11 @@ import { Button } from './ui/button';
 
 export function BookingButton() {
     const [isVisible, setIsVisible] = useState(false);
+    const [isMounted, setIsMounted] = useState(false);
 
     useEffect(() => {
+        setIsMounted(true);
         const toggleVisibility = () => {
-            // Show button when scrolled past 80% of the hero section
             if (window.scrollY > window.innerHeight * 0.8) {
                 setIsVisible(true);
             } else {
@@ -20,12 +21,13 @@ export function BookingButton() {
         };
 
         window.addEventListener('scroll', toggleVisibility);
+        toggleVisibility();
         return () => window.removeEventListener('scroll', toggleVisibility);
     }, []);
 
     return (
         <AnimatePresence>
-            {isVisible && (
+            {isMounted && isVisible && (
                 <motion.div
                     initial={{ opacity: 0, y: 50 }}
                     animate={{ opacity: 1, y: 0 }}
