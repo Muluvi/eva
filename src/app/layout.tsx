@@ -3,6 +3,14 @@ import './globals.css';
 import { ThemeProvider } from '@/components/theme-provider';
 import { Toaster } from '@/components/ui/toaster';
 import { ScrollProgress } from '@/components/scroll-progress';
+import { Alegreya } from 'next/font/google';
+
+const alegreya = Alegreya({
+  subsets: ['latin'],
+  weight: ['400', '700', '800'],
+  variable: '--font-alegreya',
+});
+
 
 export const metadata: Metadata = {
   title: 'Eva Nyangasi | Gospel Artist & Worship Leader',
@@ -21,7 +29,7 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en" suppressHydrationWarning>
-      <body className="antialiased">
+      <body className={`antialiased ${alegreya.variable}`}>
         <ThemeProvider
           attribute="class"
           defaultTheme="dark"
