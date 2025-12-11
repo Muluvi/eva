@@ -13,8 +13,8 @@ export default function Home() {
   return (
     <main className="min-h-screen bg-black">
       <HeroSection />
-      <BiographySection />
       <SingleVideoSection videoId="VjxyMDtmWgg" showHeadline={true} />
+      <BiographySection />
       <DiscographySection />
       <SingleVideoSection videoId="wmtenin689Y" />
       <ParallaxImageSection imageId="parallax-1" />
