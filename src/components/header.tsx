@@ -20,14 +20,19 @@ export function Header() {
 
     useEffect(() => {
         setIsMounted(true);
+    }, []);
+
+    useEffect(() => {
+        if (!isMounted) return;
+
         const handleScroll = () => {
             setIsScrolled(window.scrollY > 10);
         };
         window.addEventListener('scroll', handleScroll);
-        
-        handleScroll();
+        handleScroll(); // Initial check
+
         return () => window.removeEventListener('scroll', handleScroll);
-    }, []);
+    }, [isMounted]);
 
     const showHeaderBg = isMounted && (isScrolled || isMenuOpen);
 
