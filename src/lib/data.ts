@@ -32,6 +32,16 @@ export const artistData = {
             title: "Music Educator",
             description: "Mentors young artists and leads worship workshops to nurture the next generation of talent."
         }
+    ],
+    streamingPlatforms: [
+      { name: 'Spotify', url: '#', icon: 'spotify', color: '#1DB954' },
+      { name: 'Apple Music', url: '#', icon: 'apple', color: '#FA233B' },
+      { name: 'YouTube', url: '#', icon: 'youtube', color: '#FF0000' },
+    ],
+    socialMedia: [
+        { name: 'Instagram', url: '#', icon: 'instagram' },
+        { name: 'Facebook', url: '#', icon: 'facebook' },
+        { name: 'YouTube', url: '#', icon: 'youtube' },
     ]
 };
 
@@ -98,14 +108,5 @@ export const discography = [
   },
 ];
 
-export const streamingPlatforms = [
-  { name: 'Spotify', url: '#', icon: 'spotify' },
-  { name: 'Apple Music', url: '#', icon: 'apple' },
-  { name: 'YouTube', url: '#', icon: 'youtube' },
-];
-
-export const socialLinks = [
-    { name: 'Instagram', url: '#', icon: 'instagram' },
-    { name: 'Facebook', url: '#', icon: 'facebook' },
-    { name: 'YouTube', url: '#', icon: 'youtube' },
-];
+export const streamingPlatforms = artistData.streamingPlatforms;
+export const socialLinks = artistData.socialMedia;
