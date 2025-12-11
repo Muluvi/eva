@@ -7,8 +7,7 @@ import { ConnectSection } from '@/components/connect-section';
 import { ContactSection } from '@/components/contact-section';
 import { Footer } from '@/components/footer';
 import { FloatingBookingButton } from '@/components/floating-booking-button';
-import { Header } from '@/components/header';
-import { ScrollProgress } from '@/components/scroll-progress';
+import { ParallaxImageSection } from '@/components/parallax-image-section';
 
 export default function Home() {
   return (
@@ -16,8 +15,10 @@ export default function Home() {
       <HeroSection />
       <BiographySection />
       <DiscographySection />
+      <ParallaxImageSection imageId="parallax-1" />
       <VideoSection />
       <ServicesSection />
+      <ParallaxImageSection imageId="parallax-2" />
       <ConnectSection />
       <ContactSection />
       <Footer />
