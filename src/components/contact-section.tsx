@@ -11,7 +11,7 @@ export function ContactSection() {
     const contactImage = getPlaceholderImage('contact-bg');
 
   return (
-    <section id="contact" className="relative py-12 md:py-16 overflow-hidden">
+    <section id="contact" className="relative overflow-hidden">
       {/* Background Image */}
       {contactImage && (
         <div className="absolute inset-0">
@@ -28,14 +28,14 @@ export function ContactSection() {
         </div>
       )}
 
-      <div className="container mx-auto px-4 md:px-6 relative z-10">
+      <div className="container mx-auto px-4 md:px-6 relative z-10 py-12 md:py-16">
         {/* Section Header */}
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.8 }}
-          className="text-center mb-16"
+          className="text-center mb-8"
         >
           <h2 className="font-headline text-4xl md:text-6xl font-bold text-white mb-4">
             Get In Touch
@@ -47,7 +47,7 @@ export function ContactSection() {
         </motion.div>
 
         {/* Contact Cards */}
-        <div className="grid md:grid-cols-3 gap-6 lg:gap-8 max-w-6xl mx-auto mb-16">
+        <div className="grid md:grid-cols-3 gap-6 lg:gap-8 max-w-6xl mx-auto mb-12">
           {/* Booking */}
           <motion.a
             href={`mailto:${artistData.contact.booking}`}

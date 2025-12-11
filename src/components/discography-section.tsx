@@ -19,17 +19,17 @@ export function DiscographySection() {
     const MotionCard = motion.div;
 
     return (
-        <section id="discography" className="py-12 md:py-16 bg-secondary/30 relative overflow-hidden">
+        <section id="discography" className="bg-secondary/30 relative overflow-hidden">
             <div className="absolute top-1/4 right-0 w-96 h-96 bg-primary/5 rounded-full blur-3xl" />
             <div className="absolute bottom-1/4 left-0 w-96 h-96 bg-accent/5 rounded-full blur-3xl" />
             
-            <div className="container mx-auto px-4 md:px-6 relative z-10">
+            <div className="container mx-auto px-4 md:px-6 relative z-10 py-12 md:py-16">
                 <motion.div
                     initial={{ opacity: 0, y: 30 }}
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true }}
                     transition={{ duration: 0.8 }}
-                    className="text-center mb-16"
+                    className="text-center mb-8"
                 >
                     <h2 className="font-headline text-4xl md:text-6xl font-bold text-primary mb-4">
                         Discography

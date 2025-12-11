@@ -2,11 +2,10 @@
 "use client";
 
 import { motion } from 'framer-motion';
-import { Play, Youtube, ExternalLink } from 'lucide-react';
+import { Play, Youtube } from 'lucide-react';
 import { useState } from 'react';
 import { artistData } from '@/lib/data';
 import Image from 'next/image';
-import Link from 'next/link';
 import { getPlaceholderImage } from '@/lib/placeholder-images';
 
 type SingleVideoSectionProps = {
@@ -23,8 +22,8 @@ export function SingleVideoSection({ videoId }: SingleVideoSectionProps) {
   if (!thumbnail) return null;
 
   return (
-    <section id="videos" className="py-12 md:py-16 bg-background/5 relative overflow-hidden">
-      <div className="container mx-auto px-4 md:px-6 relative z-10">
+    <section id="videos" className="bg-background/5 relative overflow-hidden">
+      <div className="container mx-auto px-4 md:px-6 relative z-10 py-12 md:py-16">
         <motion.div
           initial={{ opacity: 0, y: 50 }}
           whileInView={{ opacity: 1, y: 0 }}
