@@ -116,6 +116,23 @@ export const artistData = {
             title: 'Grace Upon Grace - Official Music Video',
             thumbnailId: 'video-2'
         }
+    ],
+    services: [
+        {
+          icon: "Mic2",
+          title: "Worship Leading",
+          description: "Leading congregations into a deep, intimate experience with God through music and praise."
+        },
+        {
+          icon: "MessageSquare",
+          title: "Speaking Engagements",
+          description: "Sharing powerful testimonies and scriptural truths to inspire, encourage, and uplift audiences."
+        },
+        {
+          icon: "Music2",
+          title: "Special Performances",
+          description: "Providing anointed musical performances for conferences, weddings, and other special events."
+        }
     ]
 };
 

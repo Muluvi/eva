@@ -3,6 +3,7 @@ import { HeroSection } from '@/components/hero-section';
 import { BiographySection } from '@/components/biography-section';
 import { DiscographySection } from '@/components/discography-section';
 import { VideoSection } from '@/components/video-section';
+import { ServicesSection } from '@/components/services-section';
 import { ConnectSection } from '@/components/connect-section';
 import { ContactSection } from '@/components/contact-section';
 import { Footer } from '@/components/footer';
@@ -17,6 +18,7 @@ export default function Home() {
         <BiographySection />
         <DiscographySection />
         <VideoSection />
+        <ServicesSection />
         <ConnectSection />
         <ContactSection />
       </main>

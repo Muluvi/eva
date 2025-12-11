@@ -22,6 +22,7 @@ export function Header() {
     { href: '#biography', label: 'Biography' },
     { href: '#discography', label: 'Music' },
     { href: '#videos', label: 'Videos' },
+    { href: '#services', label: 'Services' },
     { href: '#connect', label: 'Connect' },
     { href: '#contact', label: 'Contact' },
   ];
