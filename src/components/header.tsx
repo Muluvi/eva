@@ -24,7 +24,7 @@ export function Header() {
             setIsScrolled(window.scrollY > 10);
         };
         window.addEventListener('scroll', handleScroll);
-        // Set initial state
+        
         handleScroll();
         return () => window.removeEventListener('scroll', handleScroll);
     }, []);
@@ -56,7 +56,7 @@ export function Header() {
                     </Button>
                 </div>
             </div>
-            {isMenuOpen && (
+            {isMenuOpen && isMounted && (
                 <div className="md:hidden">
                     <nav className="flex flex-col items-center gap-4 px-4 pb-4">
                         {navLinks.map(link => (

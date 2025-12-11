@@ -25,9 +25,13 @@ export function BookingButton() {
         return () => window.removeEventListener('scroll', toggleVisibility);
     }, []);
 
+    if (!isMounted) {
+        return null;
+    }
+
     return (
         <AnimatePresence>
-            {isMounted && isVisible && (
+            {isVisible && (
                 <motion.div
                     initial={{ opacity: 0, y: 50 }}
                     animate={{ opacity: 1, y: 0 }}
