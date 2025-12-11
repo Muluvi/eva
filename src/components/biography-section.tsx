@@ -50,66 +50,16 @@ export function BiographySection() {
         </motion.div>
 
         {/* Main Content Grid */}
-        <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-start mb-20">
-          {/* Left Column - Text Content */}
-          <motion.div
-            variants={containerVariants}
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true, margin: '-100px' }}
-            className="space-y-8"
-          >
-            {/* Short Bio */}
-            <motion.div variants={itemVariants}>
-              <p className="text-lg md:text-xl text-muted-foreground leading-relaxed">
-                {artistData.biography.short}
-              </p>
-            </motion.div>
-
-            {/* The Journey */}
-            <motion.div variants={itemVariants} className="space-y-4">
-              <h3 className="font-headline text-2xl md:text-3xl font-bold text-foreground flex items-center gap-3">
-                <Music className="w-8 h-8 text-primary" />
-                The Journey
-              </h3>
-              <p className="text-muted-foreground leading-relaxed">
-                {artistData.biography.journey}
-              </p>
-            </motion.div>
-
-            {/* The Music */}
-            <motion.div variants={itemVariants} className="space-y-4">
-              <h3 className="font-headline text-2xl md:text-3xl font-bold text-foreground flex items-center gap-3">
-                <Award className="w-8 h-8 text-primary" />
-                The Music
-              </h3>
-              <p className="text-muted-foreground leading-relaxed">
-                {artistData.biography.music}
-              </p>
-            </motion.div>
-
-            {/* Quote */}
-            <motion.div
-              variants={itemVariants}
-              className="relative p-8 bg-gradient-to-br from-primary/10 to-accent/10 rounded-3xl border border-primary/20"
-            >
-              <Quote className="absolute top-4 left-4 w-12 h-12 text-primary/30" />
-              <p className="text-lg md:text-xl font-medium text-foreground italic pl-8 leading-relaxed">
-                "{artistData.biography.quote}"
-              </p>
-            </motion.div>
-          </motion.div>
-
-          {/* Right Column - Image & Visual Elements */}
+        <div className="grid lg:grid-cols-5 gap-12 lg:gap-16 items-center mb-20">
+          {/* Left Column - Image */}
           {profileImage && (
             <motion.div
                 initial={{ opacity: 0, scale: 0.95 }}
                 whileInView={{ opacity: 1, scale: 1 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.8 }}
-                className="relative"
+                className="relative lg:col-span-2"
             >
-                {/* Main Profile Image */}
                 <div className="relative aspect-[3/4] rounded-3xl overflow-hidden shadow-2xl">
                 <Image
                     src={profileImage.imageUrl}
@@ -121,38 +71,44 @@ export function BiographySection() {
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/30 to-transparent" />
                 </div>
-
-                {/* Floating Decorative Elements */}
-                <motion.div
-                className="absolute -top-6 -right-6 w-32 h-32 bg-primary/20 rounded-full blur-2xl"
-                animate={{ scale: [1, 1.2, 1], opacity: [0.5, 0.8, 0.5] }}
-                transition={{ duration: 4, repeat: Infinity }}
-                />
-                <motion.div
-                className="absolute -bottom-6 -left-6 w-32 h-32 bg-accent/20 rounded-full blur-2xl"
-                animate={{ scale: [1, 1.2, 1], opacity: [0.5, 0.8, 0.5] }}
-                transition={{ duration: 4, repeat: Infinity, delay: 2 }}
-                />
             </motion.div>
           )}
-        </div>
 
-        {/* The Testimony */}
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: '-100px' }}
-          transition={{ duration: 0.8 }}
-          className="space-y-6 mb-20"
-        >
-          <h3 className="font-headline text-2xl md:text-3xl font-bold text-foreground flex items-center gap-3">
-            <Heart className="w-8 h-8 text-primary" />
-            The Testimony
-          </h3>
-          <p className="text-lg text-muted-foreground leading-relaxed max-w-4xl">
-            {artistData.biography.testimony}
-          </p>
-        </motion.div>
+          {/* Right Column - Text Content */}
+          <motion.div
+            variants={containerVariants}
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, margin: '-100px' }}
+            className="space-y-6 lg:col-span-3"
+          >
+            <motion.div variants={itemVariants}>
+              <p className="text-lg md:text-xl text-muted-foreground leading-relaxed">
+                {artistData.biography.short}
+              </p>
+            </motion.div>
+
+            <motion.div variants={itemVariants} className="space-y-4">
+              <h3 className="font-headline text-2xl font-bold text-foreground flex items-center gap-3">
+                <Music className="w-7 h-7 text-primary" />
+                The Journey
+              </h3>
+              <p className="text-sm text-muted-foreground leading-relaxed">
+                {artistData.biography.journey}
+              </p>
+            </motion.div>
+            
+            <motion.div
+              variants={itemVariants}
+              className="relative p-6 bg-gradient-to-br from-primary/10 to-accent/10 rounded-2xl border border-primary/20"
+            >
+              <Quote className="absolute top-3 left-3 w-8 h-8 text-primary/30" />
+              <p className="text-md font-medium text-foreground italic pl-6 leading-relaxed">
+                "{artistData.biography.quote}"
+              </p>
+            </motion.div>
+          </motion.div>
+        </div>
 
         {/* Achievements Grid */}
         <motion.div

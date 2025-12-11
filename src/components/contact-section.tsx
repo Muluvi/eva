@@ -23,8 +23,8 @@ export function ContactSection() {
             className="object-cover"
             quality={90}
             />
-            <div className="absolute inset-0 bg-gradient-to-b from-black/90 via-black/80 to-black/90" />
-            <div className="absolute inset-0 bg-gradient-to-r from-primary/20 via-transparent to-accent/20" />
+            <div className="absolute inset-0 bg-gradient-to-b from-black/80 via-black/70 to-black/80" />
+            <div className="absolute inset-0 bg-gradient-to-r from-primary/30 via-transparent to-accent/30 opacity-50" />
         </div>
       )}
 

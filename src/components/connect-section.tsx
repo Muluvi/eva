@@ -52,7 +52,7 @@ export function ConnectSection() {
           <h3 className="text-2xl font-bold font-headline text-foreground text-center mb-8">
             Stream My Music
           </h3>
-          <div className="grid md:grid-cols-3 gap-6 max-w-5xl mx-auto">
+          <div className="flex flex-wrap justify-center items-center gap-8 max-w-5xl mx-auto">
             {artistData.streamingPlatforms.map((platform, idx) => {
                 return (
               <motion.a
@@ -60,42 +60,22 @@ export function ConnectSection() {
                 href={platform.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
+                initial={{ opacity: 0, scale: 0.8 }}
+                whileInView={{ opacity: 1, scale: 1 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.6, delay: idx * 0.1 }}
-                whileHover={{ y: -10, scale: 1.05 }}
-                className="group relative p-8 bg-card rounded-3xl border border-border hover:border-primary/50 transition-all shadow-lg hover:shadow-2xl overflow-hidden"
-                style={{ 
-                  background: `linear-gradient(135deg, ${platform.color}1A 0%, hsl(var(--card)) 70%)`
-                }}
+                whileHover={{ scale: 1.1 }}
+                className="group relative"
               >
-                {/* Hover Gradient Overlay */}
-                <div className="absolute inset-0 bg-gradient-to-br from-primary/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
-                
-                <div className="relative z-10 flex flex-col items-center text-center space-y-4">
-                  {/* Logo */}
-                  <div className="h-16 w-32 relative">
+                  <div className="h-24 w-48 relative">
                     <Image 
                       src={platform.logo} 
                       alt={`${platform.name} logo`} 
                       fill
-                      className="object-contain"
-                      sizes="128px"
+                      className="object-contain transition-transform group-hover:scale-105"
+                      sizes="192px"
                     />
                   </div>
-                  
-                  {/* Platform Name */}
-                  <p className="text-center font-semibold text-foreground text-lg">
-                    Listen on {platform.name}
-                  </p>
-                  
-                  {/* External Link Icon */}
-                  <div className="flex items-center gap-2 text-sm text-muted-foreground group-hover:text-primary transition-colors">
-                    <span>Play Music</span>
-                    <ExternalLink className="w-4 h-4" />
-                  </div>
-                </div>
               </motion.a>
             )})}
           </div>
@@ -127,9 +107,9 @@ export function ConnectSection() {
                   transition={{ duration: 0.5, delay: idx * 0.1 }}
                   whileHover={{ scale: 1.1, rotate: 5 }}
                   whileTap={{ scale: 0.95 }}
-                  className="group relative p-3 bg-card rounded-full border border-border hover:border-primary transition-all shadow-lg hover:shadow-xl"
+                  className="group relative p-4 bg-card rounded-full border border-border hover:border-primary transition-all shadow-lg hover:shadow-xl"
                 >
-                   <Image src={social.logo} alt={`${social.name} logo`} width={32} height={32} className="object-contain" />
+                   <Image src={social.logo} alt={`${social.name} logo`} width={40} height={40} className="object-contain" />
 
                   {/* Hover Glow Effect */}
                   <div className="absolute inset-0 bg-primary/10 rounded-full blur-xl opacity-0 group-hover:opacity-100 transition-opacity -z-10" />
