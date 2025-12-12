@@ -2,7 +2,6 @@
 'use client';
 
 import { motion } from 'framer-motion';
-import { ExternalLink } from 'lucide-react';
 import { artistData } from '@/lib/data';
 import Image from 'next/image';
 
@@ -107,9 +106,11 @@ export function ConnectSection() {
                   transition={{ duration: 0.5, delay: idx * 0.1 }}
                   whileHover={{ scale: 1.1, rotate: 5 }}
                   whileTap={{ scale: 0.95 }}
-                  className="group relative p-4 bg-card rounded-full border border-border hover:border-primary transition-all shadow-lg hover:shadow-xl"
+                  className="group relative p-4 bg-card rounded-full border border-border hover:border-primary transition-all shadow-lg hover:shadow-xl h-14 w-14"
                 >
-                   <Image src={social.logo} alt={`${social.name} logo`} width={40} height={40} className="object-contain" />
+                   <div className="relative h-full w-full">
+                    <Image src={social.logo} alt={`${social.name} logo`} fill sizes="40px" className="object-contain p-1" />
+                  </div>
 
                   {/* Hover Glow Effect */}
                   <div className="absolute inset-0 bg-primary/10 rounded-full blur-xl opacity-0 group-hover:opacity-100 transition-opacity -z-10" />
