@@ -7,8 +7,8 @@ import { ServicesSection } from '@/components/services-section';
 import { ConnectSection } from '@/components/connect-section';
 import { ContactSection } from '@/components/contact-section';
 import { Footer } from '@/components/footer';
-import { FloatingBookingButton } from '@/components/floating-booking-button';
 import { Header } from '@/components/header';
+import { ParallaxSection } from '@/components/parallax-section';
 
 export default function Home() {
   return (
@@ -17,15 +17,15 @@ export default function Home() {
       <HeroSection />
       <SingleVideoSection videoId="VjxyMDtmWgg" />
       <BiographySection />
+      <ParallaxSection imageId="parallax-1" />
       <DiscographySection />
       <SingleVideoSection videoId="wmtenin689Y" />
       <ServicesSection />
-      <SingleVideoSection videoId="fFGvWgeHDzk" />
+      <ParallaxSection imageId="parallax-2" />
       <ConnectSection />
-      <SingleVideoSection videoId="gcBIZUwD1lI" />
+      <SingleVideoSection videoId="fFGvWgeHDzk" />
       <ContactSection />
       <Footer />
-      {/* <FloatingBookingButton /> */}
     </main>
   );
 }
