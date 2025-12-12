@@ -64,7 +64,7 @@ export function ConnectSection() {
                 whileInView={{ opacity: 1, scale: 1 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.6, delay: idx * 0.1 }}
-                whileHover={{ scale: 1.1 }}
+                whileHover={{ scale: 1.05 }}
                 className="group relative"
               >
                   <div className="h-24 w-48 relative">
@@ -73,6 +73,7 @@ export function ConnectSection() {
                       alt={`${platform.name} logo`} 
                       fill
                       className="object-contain transition-transform group-hover:scale-105"
+                      style={{ filter: 'drop-shadow(0px 4px 6px rgba(0,0,0,0.1))' }}
                       sizes="192px"
                     />
                   </div>
@@ -105,11 +106,11 @@ export function ConnectSection() {
                   whileInView={{ opacity: 1, scale: 1 }}
                   viewport={{ once: true }}
                   transition={{ duration: 0.5, delay: idx * 0.1 }}
-                  whileHover={{ scale: 1.1, rotate: 5 }}
+                  whileHover={{ scale: 1.1, y: -5 }}
                   whileTap={{ scale: 0.95 }}
-                  className="group relative p-4 bg-card rounded-full border border-border hover:border-primary transition-all shadow-lg hover:shadow-xl h-14 w-14 flex items-center justify-center"
+                  className="group relative p-4 bg-gradient-to-br from-card to-secondary/50 rounded-full border border-border/50 hover:border-primary/30 transition-all shadow-lg hover:shadow-xl h-16 w-16 flex items-center justify-center"
                 >
-                  <Icon className="w-6 h-6 text-foreground group-hover:text-primary transition-colors" />
+                  <Icon className="w-8 h-8 text-foreground/80 group-hover:text-primary transition-colors" />
 
                   {/* Hover Glow Effect */}
                   <div className="absolute inset-0 bg-primary/10 rounded-full blur-xl opacity-0 group-hover:opacity-100 transition-opacity -z-10" />
