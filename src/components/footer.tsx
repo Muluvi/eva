@@ -87,7 +87,7 @@ export function Footer() {
                     className="w-10 h-10 bg-white/10 rounded-full flex items-center justify-center hover:bg-accent/20 hover:text-accent transition-all p-2 relative"
                     aria-label={social.name}
                   >
-                    <Image src={social.logo} alt={`${social.name} logo`} fill sizes="40px" />
+                    <Image src={social.logo} alt={`${social.name} logo`} width={24} height={24} className="object-contain" />
                   </Link>
                 )
               })}
