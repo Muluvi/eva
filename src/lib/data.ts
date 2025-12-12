@@ -44,7 +44,7 @@ export const artistData = {
     ],
     socialMedia: [
         { name: 'YouTube', url: '#', icon: 'Youtube' as IconName },
-        { name: 'X', url: '#', icon: 'X' as IconName },
+        { name: 'Twitter', url: '#', icon: 'Twitter' as IconName },
         { name: 'Instagram', url: '#', icon: 'Instagram' as IconName },
         { name: 'Facebook', url: '#', icon: 'Facebook' as IconName },
     ],
