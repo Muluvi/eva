@@ -5,7 +5,7 @@ import { motion } from 'framer-motion';
 import { Heart } from 'lucide-react';
 import { artistData } from '@/lib/data';
 import Link from 'next/link';
-import Image from 'next/image';
+import { Icons } from './icons';
 
 export function Footer() {
   const navItems = [
@@ -78,6 +78,7 @@ export function Footer() {
             <h4 className="font-bold text-white">Connect</h4>
             <div className="flex gap-4">
               {artistData.socialMedia.map((social) => {
+                const Icon = Icons[social.icon];
                 return (
                   <Link
                     key={social.name}
@@ -87,7 +88,7 @@ export function Footer() {
                     className="w-10 h-10 bg-white/10 rounded-full flex items-center justify-center hover:bg-accent/20 hover:text-accent transition-all p-2 relative"
                     aria-label={social.name}
                   >
-                    <Image src={social.logo} alt={`${social.name} logo`} fill sizes="24px" className="object-contain" />
+                    <Icon className="w-5 h-5" />
                   </Link>
                 )
               })}

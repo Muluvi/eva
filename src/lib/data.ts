@@ -1,3 +1,4 @@
+import { type IconName } from "@/components/icons";
 
 export const artistData = {
     tagline: "A Resonating Symphony of Resilience, Faith, and Musical Excellence",
@@ -42,10 +43,10 @@ export const artistData = {
       { name: 'YouTube', url: '#', icon: 'youtube', logo: 'https://res.cloudinary.com/da5j0zjok/image/upload/v1764351542/YouTube_Logo_1_q3s9tb.png', iconLogo: 'https://res.cloudinary.com/da5j0zjok/image/upload/v1764351541/YouTube_Symbol_10_ijxyo2.png', color: '#FF0000' },
     ],
     socialMedia: [
-        { name: 'YouTube', url: '#', logo: 'https://res.cloudinary.com/da5j0zjok/image/upload/v1764351541/YouTube_Symbol_10_ijxyo2.png' },
-        { name: 'X', url: '#', logo: 'https://res.cloudinary.com/da5j0zjok/image/upload/v1763590344/X_idVRwaKp9b_4_vpw8j2.png' },
-        { name: 'Instagram', url: '#', logo: 'https://res.cloudinary.com/da5j0zjok/image/upload/v1765487770/Instagram_Glyph_Gradient_cxsd2p.png' },
-        { name: 'Facebook', url: '#', logo: 'https://res.cloudinary.com/da5j0zjok/image/upload/v1765487803/f_logo_RGB-Blue_1024_dspuag.png' },
+        { name: 'YouTube', url: '#', icon: 'Youtube' as IconName },
+        { name: 'X', url: '#', icon: 'X' as IconName },
+        { name: 'Instagram', url: '#', icon: 'Instagram' as IconName },
+        { name: 'Facebook', url: '#', icon: 'Facebook' as IconName },
     ],
     discography: [
       {
