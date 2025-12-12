@@ -15,28 +15,7 @@ export const artistData = {
         quote: "My mission is to spread the message of hope, love, and salvation through music, inspiring all to seek a closer relationship with Jesus Christ.",
         testimony: "Over the years, Eva has released several critically acclaimed albums and singles, earning her a dedicated following across the globe. Her commitment to her calling is evident in every performance, whether in a small church gathering or on a grand international stage. Eva's life and music are a testament to the enduring power of faith and the grace of God."
     },
-    achievements: [
-        {
-            icon: "Award",
-            title: "Multiple Awards",
-            description: "Recipient of several gospel music awards for vocal performance and songwriting."
-        },
-        {
-            icon: "Music",
-            title: "Global Tours",
-            description: "Headlined worship concerts and tours across Africa, Europe, and North America."
-        },
-        {
-            icon: "Heart",
-            title: "Community Outreach",
-            description: "Actively involved in charity work and community development through her foundation."
-        },
-        {
-            icon: "GraduationCap",
-            title: "Music Educator",
-            description: "Mentors young artists and leads worship workshops to nurture the next generation of talent."
-        }
-    ],
+    achievements: [],
     streamingPlatforms: [
       { name: 'Spotify', url: '#', icon: 'Spotify', logo: 'https://res.cloudinary.com/da5j0zjok/image/upload/v1764344747/Spotify_Full_Logo_RGB_Green_aphxmv.png', color: '#1DB954' },
       { name: 'Apple Music', url: '#', icon: 'Apple', logo: 'https://res.cloudinary.com/da5j0zjok/image/upload/v1764345023/Apple_Music_Symbol_11_rbf2em.png', color: '#FA233B' },

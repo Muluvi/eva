@@ -109,48 +109,6 @@ export function BiographySection() {
             </motion.div>
           </motion.div>
         </div>
-
-        {/* Achievements Grid */}
-        <motion.div
-          variants={containerVariants}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, margin: '-100px' }}
-          className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6"
-        >
-          {artistData.achievements.map((achievement, idx) => {
-            const Icon = {
-                GraduationCap,
-                Music,
-                Award,
-                Heart
-            }[achievement.icon as 'GraduationCap' | 'Music' | 'Award' | 'Heart'] || Heart;
-
-            return (
-              <motion.div
-                key={idx}
-                variants={itemVariants}
-                whileHover={{ y: -8, scale: 1.02 }}
-                className="group relative p-6 bg-card rounded-2xl border border-border hover:border-accent transition-all duration-300 shadow-lg hover:shadow-2xl hover:shadow-accent/20"
-              >
-                <div className="absolute inset-0 bg-gradient-to-br from-primary/5 to-transparent opacity-0 group-hover:opacity-100 rounded-2xl transition-opacity" />
-                <div className="relative z-10 space-y-4">
-                  <div className="w-14 h-14 bg-primary/10 rounded-full flex items-center justify-center group-hover:bg-accent/20 transition-all duration-300 transform group-hover:scale-110 group-hover:rotate-6">
-                    <Icon className="w-7 h-7 text-primary group-hover:text-accent transition-colors" />
-                  </div>
-                  <div>
-                    <h4 className="font-bold text-foreground mb-2">
-                      {achievement.title}
-                    </h4>
-                    <p className="text-sm text-muted-foreground">
-                      {achievement.description}
-                    </p>
-                  </div>
-                </div>
-              </motion.div>
-            );
-          })}
-        </motion.div>
       </div>
     </section>
   );
