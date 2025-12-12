@@ -110,7 +110,7 @@ export function ConnectSection() {
                   whileTap={{ scale: 0.95 }}
                   className="group relative p-4 bg-gradient-to-br from-card to-secondary/50 rounded-full border border-border/50 hover:border-accent transition-all shadow-lg hover:shadow-xl hover:shadow-accent/20 h-20 w-20 flex items-center justify-center"
                 >
-                  <Icon className="w-10 h-10 text-foreground/80 group-hover:text-accent transition-colors" />
+                  <Icon className={`w-10 h-10 text-foreground/80 group-hover:text-accent transition-colors ${social.icon === 'Tiktok' ? 'text-foreground/80' : ''}`} />
 
                   {/* Hover Glow Effect */}
                   <div className="absolute inset-0 bg-accent/10 rounded-full blur-xl opacity-0 group-hover:opacity-100 transition-opacity -z-10" />
