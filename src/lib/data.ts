@@ -42,8 +42,8 @@ export const artistData = {
       { name: 'YouTube', url: '#', icon: 'youtube', logo: 'https://res.cloudinary.com/da5j0zjok/image/upload/v1764351542/YouTube_Logo_1_q3s9tb.png', iconLogo: 'https://res.cloudinary.com/da5j0zjok/image/upload/v1764351541/YouTube_Symbol_10_ijxyo2.png', color: '#FF0000' },
     ],
     socialMedia: [
-        { name: 'Instagram', url: '#', logo: 'https://res.cloudinary.com/da5j0zjok/image/upload/v1765487770/Instagram_Glyph_Gradient_cxsd2p.png' },
-        { name: 'Facebook', url: '#', logo: 'https://res.cloudinary.com/da5j0zjok/image/upload/v1765561081/facebook-logo_pzxj7j.png' },
+        { name: 'Instagram', url: '#', logo: 'https://res.cloudinary.com/da5j0zjok/image/upload/v1765886915/Instagram_Glyph_Gradient.png' },
+        { name: 'Facebook', url: '#', logo: 'https://res.cloudinary.com/da5j0zjok/image/upload/v1765886915/f_logo_RGB-Blue_1024.png' },
         { name: 'YouTube', url: '#', logo: 'https://res.cloudinary.com/da5j0zjok/image/upload/v1764351541/YouTube_Symbol_10_ijxyo2.png' },
         { name: 'X', url: '#', logo: 'https://res.cloudinary.com/da5j0zjok/image/upload/v1763590344/X_idVRwaKp9b_4_vpw8j2.png' },
     ],
