@@ -47,6 +47,7 @@ export const artistData = {
         { name: 'Twitter', url: '#', icon: 'Twitter' as IconName },
         { name: 'Instagram', url: '#', icon: 'Instagram' as IconName },
         { name: 'Facebook', url: '#', icon: 'Facebook' as IconName },
+        { name: 'Tiktok', url: '#', icon: 'Tiktok' as IconName },
     ],
     discography: [
       {
