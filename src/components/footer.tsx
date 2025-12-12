@@ -5,7 +5,7 @@ import { motion } from 'framer-motion';
 import { Heart } from 'lucide-react';
 import { artistData } from '@/lib/data';
 import Link from 'next/link';
-import { Icons } from './icons';
+import { Icons, IconName } from './icons';
 
 export function Footer() {
   const navItems = [
@@ -76,9 +76,9 @@ export function Footer() {
             className="space-y-4"
           >
             <h4 className="font-bold text-white">Connect</h4>
-            <div className="flex gap-3">
+            <div className="flex gap-4">
               {artistData.socialMedia.map((social) => {
-                const Icon = Icons[social.icon];
+                const Icon = Icons[social.icon as IconName];
                 return (
                   <Link
                     key={social.name}

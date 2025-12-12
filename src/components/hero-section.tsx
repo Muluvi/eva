@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useState, useEffect } from 'react';
@@ -60,7 +61,7 @@ export function HeroSection() {
           >
             {/* Main Title */}
             <motion.h1
-              className="font-headline text-6xl md:text-8xl lg:text-9xl font-bold text-white drop-shadow-2xl tracking-tight"
+              className="font-headline text-6xl md:text-8xl lg:text-9xl font-bold text-white drop-shadow-[0_5px_15px_rgba(0,0,0,0.5)] tracking-tight"
               initial={{ opacity: 0, y: 30 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 1, delay: 0.7 }}

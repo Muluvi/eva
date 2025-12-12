@@ -38,9 +38,9 @@ export const artistData = {
         }
     ],
     streamingPlatforms: [
-      { name: 'Spotify', url: '#', icon: 'spotify', logo: 'https://res.cloudinary.com/da5j0zjok/image/upload/v1764344747/Spotify_Full_Logo_RGB_Green_aphxmv.png', iconLogo: 'https://res.cloudinary.com/da5j0zjok/image/upload/v1764344747/Spotify_Primary_Logo_RGB_Green_hpueq3.png', color: '#1DB954' },
-      { name: 'Apple Music', url: '#', icon: 'apple', logo: 'https://res.cloudinary.com/da5j0zjok/image/upload/v1764345023/Apple_Music_Symbol_11_rbf2em.png', iconLogo: 'https://res.cloudinary.com/da5j0zjok/image/upload/v1764345023/Apple_Music_Symbol_11_rbf2em.png', color: '#FA233B' },
-      { name: 'YouTube', url: '#', icon: 'youtube', logo: 'https://res.cloudinary.com/da5j0zjok/image/upload/v1764351542/YouTube_Logo_1_q3s9tb.png', iconLogo: 'https://res.cloudinary.com/da5j0zjok/image/upload/v1764351541/YouTube_Symbol_10_ijxyo2.png', color: '#FF0000' },
+      { name: 'Spotify', url: '#', icon: 'Spotify', logo: 'https://res.cloudinary.com/da5j0zjok/image/upload/v1764344747/Spotify_Full_Logo_RGB_Green_aphxmv.png', color: '#1DB954' },
+      { name: 'Apple Music', url: '#', icon: 'Apple', logo: 'https://res.cloudinary.com/da5j0zjok/image/upload/v1764345023/Apple_Music_Symbol_11_rbf2em.png', color: '#FA233B' },
+      { name: 'YouTube', url: '#', icon: 'Youtube', logo: 'https://res.cloudinary.com/da5j0zjok/image/upload/v1764351542/YouTube_Logo_1_q3s9tb.png', color: '#FF0000' },
     ],
     socialMedia: [
         { name: 'YouTube', url: '#', icon: 'Youtube' as IconName },

@@ -4,7 +4,7 @@
 import { motion } from 'framer-motion';
 import { artistData } from '@/lib/data';
 import Image from 'next/image';
-import { Icons } from './icons';
+import { Icons, IconName } from './icons';
 
 export function ConnectSection() {
   return (
@@ -73,7 +73,7 @@ export function ConnectSection() {
                       alt={`${platform.name} logo`} 
                       fill
                       className="object-contain transition-transform group-hover:scale-105"
-                      style={{ filter: 'drop-shadow(0px 4px 6px rgba(0,0,0,0.1))' }}
+                      style={{ filter: 'drop-shadow(0px 6px 10px rgba(0,0,0,0.2))' }}
                       sizes="192px"
                     />
                   </div>
@@ -94,7 +94,7 @@ export function ConnectSection() {
           </h3>
           <div className="flex flex-wrap justify-center gap-6">
             {artistData.socialMedia.map((social, idx) => {
-              const Icon = Icons[social.icon];
+              const Icon = Icons[social.icon as IconName];
               return (
                 <motion.a
                   key={social.name}

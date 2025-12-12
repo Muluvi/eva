@@ -39,7 +39,7 @@ export function Header() {
       className={cn(
         'fixed top-0 left-0 right-0 z-40 transition-all duration-300',
         showHeaderBg
-          ? 'bg-background/95 backdrop-blur-sm shadow-md'
+          ? 'bg-background/95 backdrop-blur-md shadow-lg'
           : 'bg-transparent'
       )}
     >
@@ -53,7 +53,7 @@ export function Header() {
                 'text-sm font-medium transition-colors hover:text-primary',
                 isScrolled ? 'text-foreground/80' : 'text-white/90'
               )}
-              style={{ textShadow: isScrolled ? 'none' : '1px 1px 2px rgba(0,0,0,0.4)'}}
+              style={{ textShadow: isScrolled ? 'none' : '1px 1px 3px rgba(0,0,0,0.5)'}}
             >
               {item.label}
             </Link>

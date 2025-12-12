@@ -10,6 +10,7 @@ import { Separator } from '@/components/ui/separator';
 import { artistData } from '@/lib/data';
 import { getPlaceholderImage } from '@/lib/placeholder-images';
 import { X, Play, Music2 } from 'lucide-react';
+import { Icons, IconName } from './icons';
 
 type Album = (typeof artistData.discography)[0];
 
@@ -89,7 +90,7 @@ export function DiscographySection() {
                             exit={{ opacity: 0 }}
                         >
                             <motion.div 
-                                className="relative bg-card rounded-2xl shadow-2xl w-full max-w-4xl max-h-[90vh] grid lg:grid-cols-2 overflow-hidden"
+                                className="relative bg-card rounded-2xl shadow-2xl w-full max-w-4xl max-h-[90vh] grid lg:grid-cols-2 overflow-hidden border border-border"
                                 layoutId={`album-card-${selectedAlbum.id}`}
                             >
                                 <button onClick={() => setSelectedAlbum(null)} className="absolute top-4 right-4 text-muted-foreground hover:text-foreground z-20">
@@ -131,17 +132,12 @@ export function DiscographySection() {
                                         <h3 className="font-semibold text-lg mb-4 text-center">Listen On</h3>
                                         <div className="flex justify-center gap-4">
                                             {artistData.streamingPlatforms.map(platform => {
+                                                const Icon = Icons[platform.icon as IconName]
                                                 return (
                                                     <Link href={platform.url} key={platform.name} target="_blank" rel="noopener noreferrer">
                                                         <Button variant="outline" size="icon" className="h-14 w-14 rounded-full hover:bg-accent hover:text-accent-foreground transition-colors group">
                                                              <div className="w-7 h-7 relative">
-                                                                <Image 
-                                                                    src={platform.iconLogo}
-                                                                    alt={`${platform.name} icon`}
-                                                                    fill
-                                                                    className="object-contain"
-                                                                    sizes="28px"
-                                                                />
+                                                                <Icon className="w-full h-full text-foreground group-hover:text-accent-foreground transition-colors" />
                                                              </div>
                                                             <span className="sr-only">{platform.name}</span>
                                                         </Button>
