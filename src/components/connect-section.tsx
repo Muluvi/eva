@@ -108,7 +108,9 @@ export function ConnectSection() {
                   whileTap={{ scale: 0.95 }}
                   className="group relative p-4 bg-card rounded-full border border-border hover:border-primary transition-all shadow-lg hover:shadow-xl h-14 w-14 flex items-center justify-center"
                 >
-                  <Image src={social.logo} alt={`${social.name} logo`} width={24} height={24} className="object-contain" />
+                  <div className="relative w-6 h-6">
+                    <Image src={social.logo} alt={`${social.name} logo`} fill sizes="24px" className="object-contain" />
+                  </div>
 
                   {/* Hover Glow Effect */}
                   <div className="absolute inset-0 bg-primary/10 rounded-full blur-xl opacity-0 group-hover:opacity-100 transition-opacity -z-10" />
