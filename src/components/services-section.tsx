@@ -1,10 +1,19 @@
 
 'use client';
 
+import * as React from 'react';
 import { motion } from 'framer-motion';
 import { Mic2, MessageSquare, Music2 } from 'lucide-react';
 import { artistData } from '@/lib/data';
 import Link from 'next/link';
+import {
+  Carousel,
+  CarouselContent,
+  CarouselItem,
+  CarouselNext,
+  CarouselPrevious,
+} from '@/components/ui/carousel';
+import Autoplay from 'embla-carousel-autoplay';
 
 export function ServicesSection() {
   const icons = {
@@ -12,6 +21,10 @@ export function ServicesSection() {
     MessageSquare,
     Music2,
   };
+
+  const plugin = React.useRef(
+    Autoplay({ delay: 4000, stopOnInteraction: true })
+  );
 
   return (
     <section id="services" className="bg-background relative overflow-hidden">
@@ -41,60 +54,76 @@ export function ServicesSection() {
           <div className="w-24 h-1 bg-accent mx-auto mt-6" />
         </motion.div>
 
-        {/* Services Grid */}
-        <div className="grid md:grid-cols-3 gap-8 max-w-6xl mx-auto">
-          {artistData.services.map((service, idx) => {
-            const Icon = icons[service.icon as keyof typeof icons];
+        {/* Services Carousel */}
+        <motion.div
+            initial={{ opacity: 0, y: 50 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6 }}
+        >
+          <Carousel
+            plugins={[plugin.current]}
+            className="w-full max-w-4xl mx-auto"
+            onMouseEnter={plugin.current.stop}
+            onMouseLeave={plugin.current.reset}
+            opts={{
+              loop: true,
+            }}
+          >
+            <CarouselContent>
+              {artistData.services.map((service, idx) => {
+                const Icon = icons[service.icon as keyof typeof icons];
 
-            return (
-              <motion.div
-                key={idx}
-                initial={{ opacity: 0, y: 50 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.6, delay: idx * 0.2 }}
-                whileHover={{ y: -10 }}
-                className="group relative animate-float"
-                style={{ animationDelay: `${idx * 250}ms`, animationDuration: '4s' }}
-              >
-                <div className="relative p-8 bg-gradient-to-br from-card to-card/50 rounded-3xl border border-border hover:border-primary/50 transition-all shadow-lg hover:shadow-2xl overflow-hidden h-full">
-                  {/* Background Gradient */}
-                  <div className="absolute inset-0 bg-gradient-to-br from-primary/5 via-transparent to-accent/5 opacity-0 group-hover:opacity-100 transition-opacity" />
+                return (
+                  <CarouselItem key={idx} className="md:basis-1/2 lg:basis-1/3">
+                    <div className="p-1 h-full">
+                      <div
+                        className="group relative h-full"
+                      >
+                        <div className="relative p-8 bg-gradient-to-br from-card to-card/50 rounded-3xl border border-border group-hover:border-primary/50 transition-all shadow-lg group-hover:shadow-2xl overflow-hidden h-full flex flex-col">
+                          {/* Background Gradient */}
+                          <div className="absolute inset-0 bg-gradient-to-br from-primary/5 via-transparent to-accent/5 opacity-0 group-hover:opacity-100 transition-opacity" />
 
-                  {/* Icon */}
-                  <div className="relative z-10 mb-6">
-                    <div className="w-16 h-16 bg-primary/10 rounded-2xl flex items-center justify-center group-hover:bg-primary/20 group-hover:scale-110 transition-all">
-                      <Icon className="w-8 h-8 text-primary" />
+                          {/* Icon */}
+                          <div className="relative z-10 mb-6">
+                            <div className="w-16 h-16 bg-primary/10 rounded-2xl flex items-center justify-center group-hover:bg-primary/20 group-hover:scale-110 transition-all">
+                              <Icon className="w-8 h-8 text-primary" />
+                            </div>
+                          </div>
+
+                          {/* Content */}
+                          <div className="relative z-10 space-y-4 flex-grow">
+                            <h3 className="font-headline text-2xl font-bold text-foreground">
+                              {service.title}
+                            </h3>
+                            <p className="text-muted-foreground leading-relaxed">
+                              {service.description}
+                            </p>
+                          </div>
+
+                          {/* Decorative Corner */}
+                          <div className="absolute top-0 right-0 w-32 h-32 bg-accent/10 rounded-bl-full opacity-0 group-hover:opacity-50 transition-opacity" />
+                        </div>
+
+                        {/* Glow Effect */}
+                        <div className="absolute inset-0 bg-primary/10 rounded-3xl blur-2xl opacity-0 group-hover:opacity-50 transition-opacity -z-10" />
+                      </div>
                     </div>
-                  </div>
-
-                  {/* Content */}
-                  <div className="relative z-10 space-y-4">
-                    <h3 className="font-headline text-2xl font-bold text-foreground">
-                      {service.title}
-                    </h3>
-                    <p className="text-muted-foreground leading-relaxed">
-                      {service.description}
-                    </p>
-                  </div>
-
-                  {/* Decorative Corner */}
-                  <div className="absolute top-0 right-0 w-32 h-32 bg-accent/10 rounded-bl-full opacity-0 group-hover:opacity-50 transition-opacity" />
-                </div>
-
-                {/* Glow Effect */}
-                <div className="absolute inset-0 bg-primary/10 rounded-3xl blur-2xl opacity-0 group-hover:opacity-50 transition-opacity -z-10" />
-              </motion.div>
-            );
-          })}
-        </div>
+                  </CarouselItem>
+                );
+              })}
+            </CarouselContent>
+            <CarouselPrevious className="hidden md:flex" />
+            <CarouselNext className="hidden md:flex" />
+          </Carousel>
+        </motion.div>
 
         {/* CTA */}
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          transition={{ duration: 0.8, delay: 0.6 }}
+          transition={{ duration: 0.8, delay: 0.2 }}
           className="text-center mt-12"
         >
           <p className="text-lg text-muted-foreground mb-6">
