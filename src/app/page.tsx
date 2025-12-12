@@ -25,7 +25,7 @@ export default function Home() {
       <SingleVideoSection videoId="gcBIZUwD1lI" />
       <ContactSection />
       <Footer />
-      <FloatingBookingButton />
+      {/* <FloatingBookingButton /> */}
     </main>
   );
 }
