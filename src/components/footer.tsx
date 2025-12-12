@@ -85,10 +85,10 @@ export function Footer() {
                     href={social.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="w-12 h-12 bg-white/10 rounded-full flex items-center justify-center hover:bg-accent/80 hover:text-white transition-all p-2 group"
+                    className="w-12 h-12 bg-white/10 rounded-full flex items-center justify-center hover:bg-accent hover:text-accent-foreground transition-all p-2 group"
                     aria-label={social.name}
                   >
-                    <Icon className="w-6 h-6 text-white/80 group-hover:text-white transition-colors" />
+                    <Icon className="w-6 h-6 text-white/80 group-hover:text-accent-foreground transition-colors" />
                   </Link>
                 )
               })}

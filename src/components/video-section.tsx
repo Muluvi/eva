@@ -44,7 +44,7 @@ export function SingleVideoSection({ videoId }: SingleVideoSectionProps) {
           ) : (
             <div
               onClick={() => setPlayingVideo(video.id)}
-              className="relative aspect-video rounded-2xl overflow-hidden cursor-pointer bg-card shadow-xl hover:shadow-2xl transition-all border border-border hover:border-primary/50"
+              className="relative aspect-video rounded-2xl overflow-hidden cursor-pointer bg-card shadow-xl hover:shadow-2xl hover:shadow-accent/20 transition-all border border-border hover:border-accent"
             >
               <Image
                 src={thumbnail.imageUrl}
@@ -60,9 +60,9 @@ export function SingleVideoSection({ videoId }: SingleVideoSectionProps) {
                 <motion.div
                   whileHover={{ scale: 1.1 }}
                   whileTap={{ scale: 0.95 }}
-                  className="w-16 h-16 md:w-20 md:h-20 bg-primary/90 backdrop-blur-sm rounded-full flex items-center justify-center group-hover:bg-primary transition-all shadow-2xl"
+                  className="w-16 h-16 md:w-20 md:h-20 bg-primary/90 backdrop-blur-sm rounded-full flex items-center justify-center group-hover:bg-accent transition-all shadow-2xl"
                 >
-                  <Play className="w-8 h-8 md:w-10 md:h-10 text-primary-foreground ml-1" fill="currentColor" />
+                  <Play className="w-8 h-8 md:w-10 md:h-10 text-primary-foreground ml-1 group-hover:text-accent-foreground" fill="currentColor" />
                 </motion.div>
               </div>
               <div className="absolute top-4 left-4">
@@ -70,12 +70,12 @@ export function SingleVideoSection({ videoId }: SingleVideoSectionProps) {
                   <Youtube className="w-6 h-6 text-white" fill="currentColor" />
                 </div>
               </div>
-              <div className="absolute inset-0 bg-primary/20 rounded-2xl blur-xl opacity-0 group-hover:opacity-50 transition-opacity" />
+              <div className="absolute inset-0 bg-accent/20 rounded-2xl blur-xl opacity-0 group-hover:opacity-50 transition-opacity" />
             </div>
           )}
 
           <div className="mt-4 space-y-2 text-center">
-            <h3 className="text-lg font-bold font-headline text-foreground group-hover:text-primary transition-colors">
+            <h3 className="text-lg font-bold font-headline text-foreground group-hover:text-accent transition-colors">
               {video.title}
             </h3>
           </div>

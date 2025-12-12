@@ -49,7 +49,7 @@ export function DiscographySection() {
                         return (
                             <MotionCard
                                 key={album.id}
-                                className="overflow-hidden cursor-pointer group rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-300 bg-card"
+                                className="overflow-hidden cursor-pointer group rounded-2xl shadow-lg hover:shadow-2xl hover:shadow-accent/20 transition-all duration-300 bg-card border-2 border-transparent hover:border-accent"
                                 onClick={() => setSelectedAlbum(album)}
                                 initial={{ opacity: 0, y: 50 }}
                                 whileInView={{ opacity: 1, y: 0 }}
@@ -90,7 +90,7 @@ export function DiscographySection() {
                             exit={{ opacity: 0 }}
                         >
                             <motion.div 
-                                className="relative bg-card rounded-2xl shadow-2xl w-full max-w-4xl max-h-[90vh] grid lg:grid-cols-2 overflow-hidden border border-border"
+                                className="relative bg-card rounded-2xl shadow-2xl w-full max-w-4xl max-h-[90vh] grid lg:grid-cols-2 overflow-hidden border-2 border-accent"
                                 layoutId={`album-card-${selectedAlbum.id}`}
                             >
                                 <button onClick={() => setSelectedAlbum(null)} className="absolute top-4 right-4 text-muted-foreground hover:text-foreground z-20">
@@ -115,7 +115,7 @@ export function DiscographySection() {
                                         <p className="text-sm text-accent font-semibold">{selectedAlbum.year}</p>
                                         <h2 className="font-headline text-4xl lg:text-5xl font-bold text-primary my-2">{selectedAlbum.title}</h2>
                                     
-                                        <Separator className="my-6" />
+                                        <Separator className="my-6 bg-border/50" />
 
                                         <h3 className="font-semibold text-lg flex items-center gap-2 mb-4"><Music2 className="w-5 h-5 text-primary"/> Tracklist</h3>
                                         <ol className="text-muted-foreground space-y-2.5 max-h-60 overflow-y-auto pr-4 custom-scrollbar">
@@ -127,7 +127,7 @@ export function DiscographySection() {
                                             )}
                                         </ol>
                                         
-                                        <Separator className="my-6" />
+                                        <Separator className="my-6 bg-border/50" />
 
                                         <h3 className="font-semibold text-lg mb-4 text-center">Listen On</h3>
                                         <div className="flex justify-center gap-4">
@@ -135,7 +135,7 @@ export function DiscographySection() {
                                                 const Icon = Icons[platform.icon as IconName]
                                                 return (
                                                     <Link href={platform.url} key={platform.name} target="_blank" rel="noopener noreferrer">
-                                                        <Button variant="outline" size="icon" className="h-14 w-14 rounded-full hover:bg-accent hover:text-accent-foreground transition-colors group">
+                                                        <Button variant="outline" size="icon" className="h-14 w-14 rounded-full hover:bg-accent hover:text-accent-foreground transition-colors group border-border/50 hover:border-accent">
                                                              <div className="w-7 h-7 relative">
                                                                 <Icon className="w-full h-full text-foreground group-hover:text-accent-foreground transition-colors" />
                                                              </div>
