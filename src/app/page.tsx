@@ -9,6 +9,7 @@ import { ContactSection } from '@/components/contact-section';
 import { Footer } from '@/components/footer';
 import { Header } from '@/components/header';
 import { ParallaxSection } from '@/components/parallax-section';
+import { FloatingBookingButton } from '@/components/floating-booking-button';
 
 export default function Home() {
   return (
@@ -26,6 +27,7 @@ export default function Home() {
       <SingleVideoSection videoId="fFGvWgeHDzk" />
       <ContactSection />
       <Footer />
+      <FloatingBookingButton />
     </main>
   );
 }
