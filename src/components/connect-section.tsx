@@ -109,7 +109,7 @@ export function ConnectSection() {
                   className="group relative p-4 bg-card rounded-full border border-border hover:border-primary transition-all shadow-lg hover:shadow-xl h-14 w-14"
                 >
                    <div className="relative h-full w-full">
-                    <Image src={social.logo} alt={`${social.name} logo`} fill sizes="40px" className="object-contain" />
+                    <Image src={social.logo} alt={`${social.name} logo`} fill sizes="40px" className="object-contain p-1" />
                   </div>
 
                   {/* Hover Glow Effect */}
