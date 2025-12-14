@@ -2,15 +2,15 @@
   "placeholderImages": [
     {
       "id": "hero-1",
-      "description": "Eva Nyangasi singing on stage",
-      "imageUrl": "https://res.cloudinary.com/da5j0zjok/image/upload/v1765477763/WhatsApp_Image_2025-12-06_at_7.03.33_PM_1_wz6ojc.jpg",
-      "imageHint": "singer stage"
+      "description": "Eva Nyangasi professional portrait",
+      "imageUrl": "https://res.cloudinary.com/da5j0zjok/image/upload/v1765477763/WhatsApp_Image_2025-12-06_at_7.03.33_PM_ywxqev.jpg",
+      "imageHint": "professional portrait"
     },
     {
       "id": "hero-2",
-      "description": "Eva Nyangasi portrait",
-      "imageUrl": "https://res.cloudinary.com/da5j0zjok/image/upload/v1765477762/WhatsApp_Image_2025-12-06_at_7.03.32_PM_2_emnlsc.jpg",
-      "imageHint": "gospel singer"
+      "description": "Eva Nyangasi singing on stage",
+      "imageUrl": "https://res.cloudinary.com/da5j0zjok/image/upload/v1765477763/WhatsApp_Image_2025-12-06_at_7.03.33_PM_1_wz6ojc.jpg",
+      "imageHint": "singer stage"
     },
     {
       "id": "hero-3",
@@ -26,9 +26,9 @@
     },
     {
       "id": "bio-pic",
-      "description": "Eva Nyangasi professional portrait",
-      "imageUrl": "https://res.cloudinary.com/da5j0zjok/image/upload/v1765477763/WhatsApp_Image_2025-12-06_at_7.03.33_PM_ywxqev.jpg",
-      "imageHint": "professional portrait"
+      "description": "Eva Nyangasi performing on stage with dramatic lighting",
+      "imageUrl": "https://res.cloudinary.com/da5j0zjok/image/upload/v1765477763/WhatsApp_Image_2025-12-06_at_7.03.32_PM_eqvpoc.jpg",
+      "imageHint": "singer stage"
     },
     {
       "id": "video-1",
@@ -38,15 +38,15 @@
     },
     {
       "id": "video-2",
-      "description": "Video thumbnail for BEAUTY FOR ASHES",
-      "imageUrl": "https://img.youtube.com/vi/wmtenin689Y/maxresdefault.jpg",
-      "imageHint": "worship video"
-    },
-    {
-      "id": "video-3",
       "description": "Video thumbnail for UMENIZUNGUKA",
       "imageUrl": "https://img.youtube.com/vi/fFGvWgeHDzk/maxresdefault.jpg",
       "imageHint": "live performance"
+    },
+    {
+      "id": "video-3",
+      "description": "Video thumbnail for BEAUTY FOR ASHES",
+      "imageUrl": "https://img.youtube.com/vi/wmtenin689Y/maxresdefault.jpg",
+      "imageHint": "worship video"
     },
     {
       "id": "video-4",
@@ -62,9 +62,9 @@
     },
     {
       "id": "parallax-1",
-      "description": "Eva Nyangasi performing on stage with dramatic lighting",
-      "imageUrl": "https://res.cloudinary.com/da5j0zjok/image/upload/v1765477763/WhatsApp_Image_2025-12-06_at_7.03.32_PM_eqvpoc.jpg",
-      "imageHint": "singer stage"
+      "description": "Eva Nyangasi portrait",
+      "imageUrl": "https://res.cloudinary.com/da5j0zjok/image/upload/v1765477762/WhatsApp_Image_2025-12-06_at_7.03.32_PM_2_emnlsc.jpg",
+      "imageHint": "gospel singer"
     },
     {
       "id": "parallax-2",
