@@ -22,15 +22,15 @@ export function HeroSection() {
   return (
     <section id="hero" className="relative h-screen overflow-hidden bg-black">
       {/* Background Images with Ken Burns Effect */}
-      <AnimatePresence mode="wait">
+      <AnimatePresence>
         {heroImages.map((img, idx) => (
           idx === currentImage && (
             <motion.div
               key={img.id}
-              initial={{ opacity: 0, scale: 1.1 }}
-              animate={{ opacity: 1, scale: 1.2 }}
-              exit={{ opacity: 0, scale: 1 }}
-              transition={{ duration: 2, ease: 'easeInOut' }}
+              initial={{ opacity: 0, scale: 1 }}
+              animate={{ opacity: 1, scale: 1.15 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 7, ease: 'easeOut' }}
               className="absolute inset-0"
             >
               <Image
