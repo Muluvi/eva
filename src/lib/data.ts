@@ -103,12 +103,12 @@ export const artistData = {
         {
             id: 'wmtenin689Y',
             title: 'BEAUTY FOR ASHES',
-            thumbnailId: 'video-2'
+            thumbnailId: 'video-3'
         },
         {
             id: 'fFGvWgeHDzk',
             title: 'UMENIZUNGUKA',
-            thumbnailId: 'video-3'
+            thumbnailId: 'video-2'
         },
         {
             id: 'gcBIZUwD1lI',
