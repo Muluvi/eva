@@ -7,8 +7,8 @@ import { getHeroImages } from '@/lib/placeholder-images';
 import Image from 'next/image';
 
 const heroImages = getHeroImages();
-const IMAGE_INTERVAL = 6000; // 6 seconds
-const ANIMATION_DURATION = 6; // 6 seconds
+const IMAGE_INTERVAL = 5000; // 5 seconds
+const TRANSITION_DURATION = 1.5; // 1.5 seconds for the cross-fade
 
 export function HeroSection() {
   const [currentImage, setCurrentImage] = useState(0);
@@ -19,34 +19,31 @@ export function HeroSection() {
       setCurrentImage((prev) => (prev + 1) % heroImages.length);
     }, IMAGE_INTERVAL);
     return () => clearInterval(interval);
-  }, []);
+  }, [heroImages.length]);
 
   return (
     <section id="hero" className="relative h-screen overflow-hidden bg-black">
       {/* Background Images with Ken Burns Effect */}
-      <AnimatePresence>
-        {heroImages.map((img, idx) => (
-          idx === currentImage && (
-            <motion.div
-              key={img.id}
-              initial={{ opacity: 0, scale: 1.05 }}
-              animate={{ opacity: 1, scale: 1 }}
-              exit={{ opacity: 0 }}
-              transition={{ duration: ANIMATION_DURATION, ease: 'linear' }}
-              className="absolute inset-0"
-            >
-              <Image
-                src={img.imageUrl}
-                alt={img.description}
-                data-ai-hint={img.imageHint}
-                fill
-                className="object-cover"
-                priority // Preload all hero images to avoid blurriness
-                quality={100}
-              />
-            </motion.div>
-          )
-        ))}
+      <AnimatePresence initial={false}>
+        <motion.div
+          key={currentImage}
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          transition={{ duration: TRANSITION_DURATION, ease: 'easeInOut' }}
+          className="absolute inset-0"
+        >
+          <Image
+            src={heroImages[currentImage].imageUrl}
+            alt={heroImages[currentImage].description}
+            data-ai-hint={heroImages[currentImage].imageHint}
+            fill
+            className="object-cover"
+            priority={true}
+            quality={100}
+            sizes="100vw"
+          />
+        </motion.div>
       </AnimatePresence>
 
       {/* Gradient Overlays */}
