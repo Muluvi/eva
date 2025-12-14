@@ -12,6 +12,7 @@ import { Header } from '@/components/header';
 import { motion } from 'framer-motion';
 import { artistData } from '@/lib/data';
 import { Separator } from '@/components/ui/separator';
+import { ParallaxSection } from '@/components/parallax-section';
 
 function TestamentOfFaithSection() {
     return (
@@ -53,13 +54,13 @@ export default function Home() {
         <SingleVideoSection videoId="VjxyMDtmWgg" />
         <SectionSeparator />
         <BiographySection />
-        <SectionSeparator />
+        <ParallaxSection imageId="parallax-1" />
         <SingleVideoSection videoId="wmtenin689Y" />
         <SectionSeparator />
         <TestamentOfFaithSection />
         <SectionSeparator />
         <DiscographySection />
-        <SectionSeparator />
+        <ParallaxSection imageId="parallax-2" />
         <SingleVideoSection videoId="fFGvWgeHDzk" />
         <SectionSeparator />
         <ServicesSection />
