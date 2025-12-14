@@ -2,10 +2,11 @@
 "use client";
 
 import { motion } from 'framer-motion';
-import { Quote, GraduationCap, Music, Award, Heart } from 'lucide-react';
+import { Quote, Music } from 'lucide-react';
 import { artistData } from '@/lib/data';
 import Image from 'next/image';
 import { getPlaceholderImage } from '@/lib/placeholder-images';
+import { ParallaxSection } from './parallax-section';
 
 const containerVariants = {
   hidden: { opacity: 0 },
@@ -97,18 +98,38 @@ export function BiographySection() {
                 {artistData.biography.journey}
               </p>
             </motion.div>
-            
-            <motion.div
-              variants={itemVariants}
-              className="relative p-6 bg-gradient-to-br from-primary/10 to-accent/10 rounded-2xl border border-primary/20"
-            >
-              <Quote className="absolute top-3 left-3 w-8 h-8 text-primary/30" />
-              <p className="text-md font-medium text-foreground italic pl-6 leading-relaxed">
-                "{artistData.biography.quote}"
-              </p>
-            </motion.div>
           </motion.div>
         </div>
+        
+        <motion.div
+          variants={itemVariants}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, margin: '-100px' }}
+          className="relative p-8 md:p-12 bg-gradient-to-br from-primary/10 to-accent/10 rounded-2xl border border-primary/20 max-w-4xl mx-auto text-center"
+        >
+          <Quote className="absolute top-4 left-4 md:top-6 md:left-6 w-8 h-8 text-primary/30" />
+          <Quote className="absolute bottom-4 right-4 md:bottom-6 md:right-6 w-8 h-8 text-primary/30" />
+          <p className="text-xl md:text-2xl font-medium text-foreground italic leading-relaxed">
+            "{artistData.biography.quote}"
+          </p>
+        </motion.div>
+      </div>
+
+      <ParallaxSection imageId="bio-parallax" />
+
+      <div className="container mx-auto px-4 md:px-6 relative z-10 py-24">
+         <motion.div 
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: '-100px' }}
+            transition={{ duration: 0.8 }}
+            className="max-w-3xl mx-auto text-center space-y-6"
+        >
+            <h3 className="font-headline text-2xl font-bold text-foreground">A Testament of Faith</h3>
+            <p className="text-muted-foreground leading-relaxed">{artistData.biography.music}</p>
+            <p className="text-muted-foreground leading-relaxed">{artistData.biography.testimony}</p>
+        </motion.div>
       </div>
     </section>
   );
