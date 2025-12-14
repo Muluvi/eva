@@ -54,16 +54,15 @@ export default function Home() {
         <SingleVideoSection videoId="VjxyMDtmWgg" />
         <SectionSeparator />
         <BiographySection />
+        <ParallaxSection imageId="parallax-1" />
         <SingleVideoSection videoId="wmtenin689Y" />
         <SectionSeparator />
         <TestamentOfFaithSection />
         <SectionSeparator />
         <DiscographySection />
-        <ParallaxSection imageId="parallax-2" />
         <SingleVideoSection videoId="fFGvWgeHDzk" />
         <SectionSeparator />
         <ServicesSection />
-        <SectionSeparator />
         <SingleVideoSection videoId="gcBIZUwD1lI" />
         <SectionSeparator />
         <ContactSection />
