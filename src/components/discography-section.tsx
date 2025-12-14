@@ -8,8 +8,34 @@ import { motion, useMotionValue, useTransform } from 'framer-motion';
 import { Button } from '@/components/ui/button';
 import { artistData } from '@/lib/data';
 import { getPlaceholderImage } from '@/lib/placeholder-images';
-import { Users } from 'lucide-react';
+import { Users, ArrowRight } from 'lucide-react';
 import { Icons, IconName } from './icons';
+
+const containerVariants = {
+  hidden: { opacity: 0 },
+  visible: {
+    opacity: 1,
+    transition: {
+      staggerChildren: 0.1,
+      delayChildren: 0.2,
+    },
+  },
+};
+
+const iconVariants = {
+  hidden: { opacity: 0, y: 20, scale: 0.8 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    scale: 1,
+    transition: {
+      type: 'spring',
+      stiffness: 300,
+      damping: 15,
+    },
+  },
+};
+
 
 export function DiscographySection() {
     const sophomoreAlbum = artistData.discography.find(album => album.title === 'Beauty for Ashes');
@@ -83,7 +109,13 @@ export function DiscographySection() {
                             <h3 className="font-headline text-3xl font-bold text-primary">{sophomoreAlbum.title}</h3>
                             <p className="text-muted-foreground mt-1 mb-6">{sophomoreAlbum.year}</p>
                             <h4 className="font-semibold text-lg mb-4 text-foreground/80">Stream the Album</h4>
-                            <div className="flex justify-center items-center gap-4 mb-8">
+                            <motion.div
+                                variants={containerVariants}
+                                initial="hidden"
+                                whileInView="visible"
+                                viewport={{ once: true }}
+                                className="flex justify-center items-center gap-6 mb-8"
+                            >
                                 {artistData.streamingPlatforms.map(platform => {
                                     const Icon = Icons[platform.icon as IconName];
                                     return (
@@ -92,16 +124,16 @@ export function DiscographySection() {
                                             key={platform.name} 
                                             target="_blank" 
                                             rel="noopener noreferrer"
+                                            variants={iconVariants}
                                             whileHover={{ scale: 1.1, y: -5 }}
                                             whileTap={{ scale: 0.95 }}
-                                            transition={{ type: 'spring', stiffness: 300 }}
                                         >
                                             <Icon className="w-auto h-8 object-contain text-foreground/80 transition-colors hover:text-foreground" />
                                             <span className="sr-only">{platform.name}</span>
                                         </motion.a>
                                     );
                                 })}
-                            </div>
+                            </motion.div>
                         </div>
                     </motion.div>
                 )}
@@ -112,45 +144,52 @@ export function DiscographySection() {
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true }}
                     transition={{ duration: 0.8, delay: 0.4 }}
-                    className="space-y-12 mt-16"
+                    className="relative max-w-2xl mx-auto mt-20"
                 >
-                    <div>
-                        <h3 className="text-2xl font-bold font-headline text-foreground text-center mb-8">
+                    <div className="absolute -inset-2 bg-gradient-to-r from-accent to-primary rounded-full blur-2xl opacity-20" />
+
+                    <div className="relative bg-card/80 backdrop-blur-md rounded-3xl p-8 shadow-xl border border-border/50 text-center">
+                        <h3 className="text-2xl font-bold font-headline text-foreground mb-2">
                             Follow My Journey
                         </h3>
-                        <div className="flex flex-wrap justify-center items-center gap-6">
-                            {artistData.socialMedia.map((social, idx) => {
-                            const Icon = Icons[social.icon as IconName];
-                            return (
-                                <motion.a
-                                key={social.name}
-                                href={social.url}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                aria-label={`Follow on ${social.name}`}
-                                initial={{ opacity: 0, scale: 0.8 }}
-                                whileInView={{ opacity: 1, scale: 1 }}
-                                viewport={{ once: true }}
-                                transition={{ duration: 0.5, delay: idx * 0.1 }}
-                                whileHover={{ scale: 1.1, y: -5 }}
-                                whileTap={{ scale: 0.95 }}
-                                >
-                                <Icon className="w-auto h-8 object-contain text-foreground/80 transition-colors hover:text-foreground" />
-                                </motion.a>
-                            );
+                        <p className="text-muted-foreground mb-6">
+                            Stay connected for updates and inspiration.
+                        </p>
+                        <motion.div
+                            variants={containerVariants}
+                            initial="hidden"
+                            whileInView="visible"
+                            viewport={{ once: true }}
+                            className="flex flex-wrap justify-center items-center gap-6 mb-8"
+                        >
+                            {artistData.socialMedia.map((social) => {
+                                const Icon = Icons[social.icon as IconName];
+                                return (
+                                    <motion.a
+                                    key={social.name}
+                                    href={social.url}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    aria-label={`Follow on ${social.name}`}
+                                    variants={iconVariants}
+                                    whileHover={{ scale: 1.1, y: -5 }}
+                                    whileTap={{ scale: 0.95 }}
+                                    className="p-2 bg-muted/50 rounded-full hover:bg-muted transition-colors"
+                                    >
+                                    <Icon className="w-auto h-6 object-contain text-foreground/80 transition-colors hover:text-foreground" />
+                                    </motion.a>
+                                );
                             })}
-                        </div>
-                    </div>
+                        </motion.div>
 
-                    <div className="text-center">
-                        <Button asChild size="lg" variant="outline" className="rounded-full font-semibold text-lg shadow-lg hover:shadow-xl hover:shadow-accent/20 transition-all hover:scale-105 border-border hover:border-accent group hover:bg-accent hover:text-accent-foreground">
+                        <Button asChild size="lg" className="rounded-full font-semibold text-lg shadow-lg hover:shadow-xl hover:shadow-accent/20 transition-all hover:scale-105 group bg-gradient-to-r from-primary to-purple-800 hover:from-primary/90 hover:to-purple-700 text-primary-foreground">
                             <Link href={artistData.fanEngagement.url} target="_blank" rel="noopener noreferrer">
-                                <Users className="w-5 h-5 mr-3 transition-colors text-primary group-hover:text-accent-foreground" />
+                                <Users className="w-5 h-5 mr-3 transition-transform group-hover:rotate-[-10deg]" />
                                 Be Part of Eva’s Journey
+                                <ArrowRight className="w-5 h-5 ml-2 transition-transform group-hover:translate-x-1" />
                             </Link>
                         </Button>
                     </div>
-
                 </motion.div>
 
             </div>
