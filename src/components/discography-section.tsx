@@ -94,10 +94,10 @@ export function DiscographySection() {
                             <h3 className="font-headline text-3xl font-bold text-primary">{sophomoreAlbum.title}</h3>
                             <p className="text-muted-foreground mt-1 mb-6">{sophomoreAlbum.year}</p>
                             <Button asChild size="lg" className="rounded-full font-semibold text-lg shadow-lg hover:shadow-xl hover:shadow-primary/20 transition-all hover:scale-105 group bg-primary text-primary-foreground h-14 px-10">
-                                <a href={artistData.fanEngagement.url} target="_blank" rel="noopener noreferrer">
+                               <a href={artistData.fanEngagement.url} target="_blank" rel="noopener noreferrer">
                                    <span>Stream 'Beauty for Ashes'</span>
                                    <ArrowRight className="w-5 h-5 ml-2 transition-transform group-hover:translate-x-1" />
-                                </a>
+                               </a>
                            </Button>
                            <div className="mt-6 flex justify-center items-center gap-6">
                                 {artistData.streamingPlatforms.map((item, index) => {
@@ -116,7 +116,7 @@ export function DiscographySection() {
                                             whileHover={{ scale: 1.1, y: -5 }}
                                             className="text-foreground/80 hover:text-primary"
                                         >
-                                            <Icon className="h-8 w-auto object-contain" />
+                                            <Icon className="h-10 w-auto object-contain" />
                                         </motion.a>
                                     );
                                 })}
@@ -166,7 +166,7 @@ export function DiscographySection() {
                                         whileHover={{ scale: 1.1, y: -5 }}
                                         className="text-foreground/80 hover:text-primary"
                                     >
-                                        <Icon className="h-10 w-auto object-contain" />
+                                        <Icon className="h-12 w-auto object-contain" />
                                     </motion.a>
                                 );
                             })}
