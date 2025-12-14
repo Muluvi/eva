@@ -35,6 +35,7 @@ export function ParallaxSection({ imageId }: ParallaxSectionProps) {
             className="object-cover"
             quality={100}
             sizes="100vw"
+            priority
           />
         </motion.div>
       </div>
