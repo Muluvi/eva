@@ -80,15 +80,17 @@ export function Footer() {
               {artistData.socialMedia.map((social) => {
                 const Icon = Icons[social.icon as IconName];
                 return (
-                  <Link
+                  <motion.a
                     key={social.name}
                     href={social.url}
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label={social.name}
+                    whileHover={{ scale: 1.1, y: -3 }}
+                    whileTap={{ scale: 0.95 }}
                   >
-                    <Icon className="w-auto h-8 object-contain text-white/80" />
-                  </Link>
+                    <Icon className="w-auto h-7 object-contain text-white/80 transition-colors hover:text-white" />
+                  </motion.a>
                 )
               })}
             </div>

@@ -1,10 +1,10 @@
 
 "use client";
 
-import React from 'react';
+import React, { useRef } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
-import { motion } from 'framer-motion';
+import { motion, useMotionValue, useTransform } from 'framer-motion';
 import { Button } from '@/components/ui/button';
 import { artistData } from '@/lib/data';
 import { getPlaceholderImage } from '@/lib/placeholder-images';
@@ -14,6 +14,25 @@ import { Icons, IconName } from './icons';
 export function DiscographySection() {
     const sophomoreAlbum = artistData.discography.find(album => album.title === 'Beauty for Ashes');
     const albumImage = sophomoreAlbum ? getPlaceholderImage(sophomoreAlbum.id) : null;
+
+    const cardRef = useRef<HTMLDivElement>(null);
+    const x = useMotionValue(0);
+    const y = useMotionValue(0);
+
+    const rotateX = useTransform(y, [-150, 150], [10, -10]);
+    const rotateY = useTransform(x, [-150, 150], [-10, 10]);
+
+    const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
+        if (!cardRef.current) return;
+        const rect = cardRef.current.getBoundingClientRect();
+        x.set(e.clientX - (rect.left + rect.width / 2));
+        y.set(e.clientY - (rect.top + rect.height / 2));
+    };
+
+    const handleMouseLeave = () => {
+        x.set(0);
+        y.set(0);
+    };
 
     return (
         <section id="sophomore-album" className="bg-secondary/30 relative overflow-hidden">
@@ -38,14 +57,18 @@ export function DiscographySection() {
                 </motion.div>
 
                 {sophomoreAlbum && albumImage && (
-                    <motion.div 
-                        className="max-w-4xl mx-auto bg-card/80 backdrop-blur-md rounded-3xl border border-border/50 shadow-xl overflow-hidden md:flex items-center"
+                    <motion.div
+                        ref={cardRef}
+                        onMouseMove={handleMouseMove}
+                        onMouseLeave={handleMouseLeave}
+                        style={{ rotateX, rotateY, perspective: 1000 }}
+                        className="max-w-4xl mx-auto bg-card/80 backdrop-blur-md rounded-3xl border border-border/50 shadow-xl overflow-hidden md:flex items-center group"
                         initial={{ opacity: 0, y: 50 }}
                         whileInView={{ opacity: 1, y: 0 }}
                         viewport={{ once: true }}
                         transition={{ duration: 0.6, delay: 0.2 }}
                     >
-                        <div className="md:w-1/2 aspect-square relative">
+                        <div className="md:w-1/2 aspect-square relative transition-transform duration-500 transform-gpu group-hover:scale-105">
                             <Image
                                 src={albumImage.imageUrl}
                                 alt={albumImage.description}
@@ -54,19 +77,28 @@ export function DiscographySection() {
                                 className="object-cover"
                                 sizes="(max-width: 768px) 100vw, 50vw"
                             />
+                            <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent transition-opacity duration-500 opacity-50 group-hover:opacity-0" />
                         </div>
-                        <div className="md:w-1/2 p-8 text-center">
+                        <div className="md:w-1/2 p-8 md:p-12 text-center flex flex-col justify-center">
                             <h3 className="font-headline text-3xl font-bold text-primary">{sophomoreAlbum.title}</h3>
                             <p className="text-muted-foreground mt-1 mb-6">{sophomoreAlbum.year}</p>
-                            <h4 className="font-semibold text-lg mb-4">Stream the Album</h4>
+                            <h4 className="font-semibold text-lg mb-4 text-foreground/80">Stream the Album</h4>
                             <div className="flex justify-center items-center gap-4 mb-8">
                                 {artistData.streamingPlatforms.map(platform => {
                                     const Icon = Icons[platform.icon as IconName];
                                     return (
-                                        <Link href={platform.url} key={platform.name} target="_blank" rel="noopener noreferrer">
-                                            <Icon className="w-auto h-10 object-contain text-foreground" />
+                                        <motion.a 
+                                            href={platform.url} 
+                                            key={platform.name} 
+                                            target="_blank" 
+                                            rel="noopener noreferrer"
+                                            whileHover={{ scale: 1.1, y: -5 }}
+                                            whileTap={{ scale: 0.95 }}
+                                            transition={{ type: 'spring', stiffness: 300 }}
+                                        >
+                                            <Icon className="w-auto h-8 object-contain text-foreground/80 transition-colors hover:text-foreground" />
                                             <span className="sr-only">{platform.name}</span>
-                                        </Link>
+                                        </motion.a>
                                     );
                                 })}
                             </div>
@@ -103,7 +135,7 @@ export function DiscographySection() {
                                 whileHover={{ scale: 1.1, y: -5 }}
                                 whileTap={{ scale: 0.95 }}
                                 >
-                                <Icon className="w-auto h-10 object-contain text-foreground/80" />
+                                <Icon className="w-auto h-8 object-contain text-foreground/80 transition-colors hover:text-foreground" />
                                 </motion.a>
                             );
                             })}
