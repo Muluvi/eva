@@ -116,8 +116,6 @@ export function BiographySection() {
         </motion.div>
       </div>
 
-      <ParallaxSection imageId="bio-parallax" />
-
       <div className="container mx-auto px-4 md:px-6 relative z-10 py-24">
          <motion.div 
             initial={{ opacity: 0, y: 30 }}
