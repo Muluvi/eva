@@ -58,11 +58,11 @@ export default function Home() {
         <SectionSeparator />
         <TestamentOfFaithSection />
         <SectionSeparator />
+        <DiscographySection />
+        <SectionSeparator />
         <SingleVideoSection videoId="fFGvWgeHDzk" />
         <SectionSeparator />
         <SingleVideoSection videoId="gcBIZUwD1lI" />
-        <SectionSeparator />
-        <DiscographySection />
         <SectionSeparator />
         <ServicesSection />
         <SectionSeparator />
