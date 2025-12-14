@@ -21,7 +21,7 @@ export function FloatingBookingButton() {
         whileTap={{ scale: 0.95 }}
         className="fixed bottom-8 right-8 w-16 h-16 bg-primary text-primary-foreground rounded-full shadow-2xl hover:shadow-primary/50 z-40 flex items-center justify-center group overflow-hidden"
       >
-        <div className="absolute inset-0 bg-gradient-to-r from-accent to-yellow-600 opacity-0 group-hover:opacity-100 transition-opacity" />
+        <div className="absolute inset-0 bg-gradient-to-r from-accent to-primary opacity-0 group-hover:opacity-100 transition-opacity" />
         <Music className="w-8 h-8 relative z-10 animate-float" />
         
         {/* Pulse Ring */}
