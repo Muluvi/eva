@@ -8,6 +8,29 @@ import { ContactSection } from '@/components/contact-section';
 import { Footer } from '@/components/footer';
 import { Header } from '@/components/header';
 import { ParallaxSection } from '@/components/parallax-section';
+import { motion } from 'framer-motion';
+import { artistData } from '@/lib/data';
+
+function TestamentOfFaithSection() {
+    return (
+        <section className="bg-background py-24">
+            <div className="container mx-auto px-4 md:px-6 relative z-10">
+                <motion.div 
+                    initial={{ opacity: 0, y: 30 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true, margin: '-100px' }}
+                    transition={{ duration: 0.8 }}
+                    className="max-w-3xl mx-auto text-center space-y-6"
+                >
+                    <h3 className="font-headline text-2xl font-bold text-foreground">A Testament of Faith</h3>
+                    <p className="text-muted-foreground leading-relaxed">{artistData.biography.music}</p>
+                    <p className="text-muted-foreground leading-relaxed">{artistData.biography.testimony}</p>
+                </motion.div>
+            </div>
+        </section>
+    );
+}
+
 
 export default function Home() {
   return (
@@ -18,8 +41,9 @@ export default function Home() {
         <BiographySection />
         <ParallaxSection imageId="parallax-1" />
         <SingleVideoSection videoId="VjxyMDtmWgg" />
-        <DiscographySection />
         <SingleVideoSection videoId="wmtenin689Y" />
+        <TestamentOfFaithSection />
+        <DiscographySection />
         <ServicesSection />
         <ParallaxSection imageId="parallax-2" />
         <SingleVideoSection videoId="fFGvWgeHDzk" />
