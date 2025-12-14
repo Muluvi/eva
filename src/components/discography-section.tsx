@@ -92,6 +92,28 @@ export function DiscographySection() {
                                    <SpotifyIcon className="h-8 w-auto" />
                                </a>
                            </Button>
+                           <div className="mt-6 flex justify-center items-center gap-6">
+                                {artistData.streamingPlatforms.filter(p => p.name !== 'Spotify').map((item, index) => {
+                                    const Icon = Icons[item.icon as IconName];
+                                    return (
+                                        <motion.a
+                                            key={item.name}
+                                            href={item.url}
+                                            target="_blank"
+                                            rel="noopener noreferrer"
+                                            aria-label={item.name}
+                                            initial={{ opacity: 0, y: 20 }}
+                                            whileInView={{ opacity: 1, y: 0 }}
+                                            viewport={{ once: true }}
+                                            transition={{ duration: 0.5, delay: 0.2 + index * 0.1 }}
+                                            whileHover={{ scale: 1.1, y: -5 }}
+                                            className="text-foreground/80 hover:text-primary"
+                                        >
+                                            <Icon className="h-8 w-auto object-contain" />
+                                        </motion.a>
+                                    );
+                                })}
+                            </div>
                         </div>
                     </motion.div>
                 )}
