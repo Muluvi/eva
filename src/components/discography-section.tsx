@@ -51,7 +51,7 @@ export function DiscographySection() {
                                 alt={albumImage.description}
                                 data-ai-hint={albumImage.imageHint}
                                 fill
-                                className="object-cover group-hover:scale-105 transition-transform duration-500"
+                                className="object-cover"
                                 sizes="(max-width: 768px) 100vw, 50vw"
                             />
                         </div>
@@ -64,7 +64,7 @@ export function DiscographySection() {
                                     const Icon = Icons[platform.icon as IconName];
                                     return (
                                         <Link href={platform.url} key={platform.name} target="_blank" rel="noopener noreferrer">
-                                            <Icon className="w-40 h-auto text-foreground transition-colors" />
+                                            <Icon className="w-auto h-10 object-contain text-foreground" />
                                             <span className="sr-only">{platform.name}</span>
                                         </Link>
                                     );
@@ -86,7 +86,7 @@ export function DiscographySection() {
                         <h3 className="text-2xl font-bold font-headline text-foreground text-center mb-8">
                             Follow My Journey
                         </h3>
-                        <div className="flex flex-wrap justify-center gap-6">
+                        <div className="flex flex-wrap justify-center items-center gap-6">
                             {artistData.socialMedia.map((social, idx) => {
                             const Icon = Icons[social.icon as IconName];
                             return (
@@ -103,7 +103,7 @@ export function DiscographySection() {
                                 whileHover={{ scale: 1.1, y: -5 }}
                                 whileTap={{ scale: 0.95 }}
                                 >
-                                <Icon className="w-40 h-auto text-foreground/80 transition-colors" />
+                                <Icon className="w-auto h-10 object-contain text-foreground/80" />
                                 </motion.a>
                             );
                             })}

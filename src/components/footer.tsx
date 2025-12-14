@@ -76,7 +76,7 @@ export function Footer() {
             className="space-y-4"
           >
             <h4 className="font-bold text-white">Connect</h4>
-            <div className="flex gap-4">
+            <div className="flex gap-4 items-center">
               {artistData.socialMedia.map((social) => {
                 const Icon = Icons[social.icon as IconName];
                 return (
@@ -87,7 +87,7 @@ export function Footer() {
                     rel="noopener noreferrer"
                     aria-label={social.name}
                   >
-                    <Icon className="w-24 h-auto text-white/80 transition-colors" />
+                    <Icon className="w-auto h-8 object-contain text-white/80" />
                   </Link>
                 )
               })}
