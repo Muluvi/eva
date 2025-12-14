@@ -1,4 +1,6 @@
 
+'use client';
+
 import { HeroSection } from '@/components/hero-section';
 import { BiographySection } from '@/components/biography-section';
 import { DiscographySection } from '@/components/discography-section';
@@ -41,8 +43,8 @@ export default function Home() {
         <BiographySection />
         <ParallaxSection imageId="parallax-1" />
         <SingleVideoSection videoId="VjxyMDtmWgg" />
-        <SingleVideoSection videoId="wmtenin689Y" />
         <TestamentOfFaithSection />
+        <SingleVideoSection videoId="wmtenin689Y" />
         <DiscographySection />
         <ServicesSection />
         <ParallaxSection imageId="parallax-2" />
