@@ -51,7 +51,7 @@ export function DiscographySection() {
                                 alt={albumImage.description}
                                 data-ai-hint={albumImage.imageHint}
                                 fill
-                                className="object-cover"
+                                className="object-cover group-hover:scale-105 transition-transform duration-500"
                                 sizes="(max-width: 768px) 100vw, 50vw"
                             />
                         </div>
@@ -63,8 +63,8 @@ export function DiscographySection() {
                                 {artistData.streamingPlatforms.map(platform => {
                                     const Icon = Icons[platform.icon as IconName];
                                     return (
-                                        <Link href={platform.url} key={platform.name} target="_blank" rel="noopener noreferrer" className="h-28 w-56 flex items-center justify-center">
-                                            <Icon className="w-full h-auto text-foreground group-hover:text-accent-foreground transition-colors" />
+                                        <Link href={platform.url} key={platform.name} target="_blank" rel="noopener noreferrer">
+                                            <Icon className="w-40 h-auto text-foreground transition-colors" />
                                             <span className="sr-only">{platform.name}</span>
                                         </Link>
                                     );
@@ -102,11 +102,8 @@ export function DiscographySection() {
                                 transition={{ duration: 0.5, delay: idx * 0.1 }}
                                 whileHover={{ scale: 1.1, y: -5 }}
                                 whileTap={{ scale: 0.95 }}
-                                className="group relative p-2 bg-gradient-to-br from-card to-secondary/50 rounded-full border border-border/50 hover:border-accent transition-all shadow-lg hover:shadow-xl hover:shadow-accent/20 h-32 w-32 flex items-center justify-center"
                                 >
-                                <Icon className="w-28 h-28 text-foreground/80 group-hover:text-accent transition-colors" />
-
-                                <div className="absolute inset-0 bg-accent/10 rounded-full blur-xl opacity-0 group-hover:opacity-100 transition-opacity -z-10" />
+                                <Icon className="w-40 h-auto text-foreground/80 transition-colors" />
                                 </motion.a>
                             );
                             })}
