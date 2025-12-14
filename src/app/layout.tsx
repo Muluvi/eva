@@ -2,13 +2,18 @@ import type { Metadata } from 'next';
 import './globals.css';
 import { Toaster } from '@/components/ui/toaster';
 import { ScrollProgress } from '@/components/scroll-progress';
-import { Alegreya } from 'next/font/google';
+import { Alegreya, Inter } from 'next/font/google';
 import { FloatingBookingButton } from '@/components/floating-booking-button';
 
 const alegreya = Alegreya({
   subsets: ['latin'],
   weight: ['400', '700', '800'],
   variable: '--font-alegreya',
+});
+
+const inter = Inter({
+  subsets: ['latin'],
+  variable: '--font-sans',
 });
 
 
@@ -29,7 +34,7 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en" className="dark" suppressHydrationWarning>
-      <body className={`antialiased ${alegreya.variable}`}>
+      <body className={`antialiased ${alegreya.variable} ${inter.variable}`}>
           <ScrollProgress />
           {children}
           <FloatingBookingButton />
