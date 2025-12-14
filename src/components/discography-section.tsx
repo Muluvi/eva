@@ -9,7 +9,6 @@ import { Button } from '@/components/ui/button';
 import { artistData } from '@/lib/data';
 import { getPlaceholderImage } from '@/lib/placeholder-images';
 import { Users, ArrowRight } from 'lucide-react';
-import { ScrollingLogos } from './scrolling-logos';
 import { Icons, IconName } from './icons';
 
 export function DiscographySection() {
@@ -94,8 +93,6 @@ export function DiscographySection() {
                         </div>
                     </motion.div>
                 )}
-
-                <ScrollingLogos items={artistData.streamingPlatforms} />
 
                 <motion.div
                     initial={{ opacity: 0, y: 30 }}
