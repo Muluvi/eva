@@ -3,9 +3,7 @@
 
 import { motion } from 'framer-motion';
 import { Heart } from 'lucide-react';
-import { artistData } from '@/lib/data';
 import Link from 'next/link';
-import { Icons, IconName } from './icons';
 
 export function Footer() {
   const navItems = [
@@ -26,7 +24,7 @@ export function Footer() {
       </div>
 
       <div className="container mx-auto px-4 md:px-6 relative z-10">
-        <div className="grid md:grid-cols-3 gap-8 mb-8">
+        <div className="grid md:grid-cols-2 gap-8 mb-8">
           {/* Brand */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -65,36 +63,6 @@ export function Footer() {
                 </Link>
               ))}
             </nav>
-          </motion.div>
-
-          {/* Social Media */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: 0.2 }}
-            className="space-y-4"
-          >
-            <h4 className="font-bold text-white">Connect</h4>
-            <div className="flex gap-3 items-center">
-              {artistData.socialMedia.map((social) => {
-                const Icon = Icons[social.icon as IconName];
-                return (
-                  <motion.a
-                    key={social.name}
-                    href={social.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label={social.name}
-                    whileHover={{ scale: 1.1, y: -3 }}
-                    whileTap={{ scale: 0.95 }}
-                    className="w-10 h-10 flex items-center justify-center bg-white/10 rounded-full hover:bg-white/20 transition-colors"
-                  >
-                    <Icon className="w-auto h-5 object-contain text-white" />
-                  </motion.a>
-                )
-              })}
-            </div>
           </motion.div>
         </div>
 
