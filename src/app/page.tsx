@@ -1,3 +1,4 @@
+
 import { HeroSection } from '@/components/hero-section';
 import { BiographySection } from '@/components/biography-section';
 import { DiscographySection } from '@/components/discography-section';
@@ -14,9 +15,9 @@ export default function Home() {
       <Header />
       <main>
         <HeroSection />
-        <SingleVideoSection videoId="VjxyMDtmWgg" />
         <BiographySection />
         <ParallaxSection imageId="parallax-1" />
+        <SingleVideoSection videoId="VjxyMDtmWgg" />
         <DiscographySection />
         <SingleVideoSection videoId="wmtenin689Y" />
         <ServicesSection />
