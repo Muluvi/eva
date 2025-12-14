@@ -36,8 +36,6 @@ export function DiscographySection() {
         y.set(0);
     };
 
-    const SpotifyIcon = Icons['Spotify'];
-
     return (
         <section id="sophomore-album" className="bg-secondary/30 relative overflow-hidden py-16 md:py-24">
              <div className="absolute top-1/4 right-0 w-96 h-96 bg-primary/5 rounded-full blur-3xl -translate-x-1/2" />
@@ -87,13 +85,12 @@ export function DiscographySection() {
                             <h3 className="font-headline text-3xl font-bold text-primary">{sophomoreAlbum.title}</h3>
                             <p className="text-muted-foreground mt-1 mb-6">{sophomoreAlbum.year}</p>
                             <Button asChild size="lg" className="rounded-full font-semibold text-lg shadow-lg hover:shadow-xl hover:shadow-primary/20 transition-all hover:scale-105 group bg-primary text-primary-foreground h-14 px-10">
-                               <a href={artistData.streamingPlatforms.find(p => p.name === "Spotify")?.url} target="_blank" rel="noopener noreferrer" className="flex items-center gap-3">
-                                   <span>Stream now on</span>
-                                   <SpotifyIcon className="h-8 w-auto" />
+                               <a href={artistData.fanEngagement.url} target="_blank" rel="noopener noreferrer" className="flex items-center gap-3">
+                                   <span>Stream 'Beauty for Ashes'</span>
                                </a>
                            </Button>
                            <div className="mt-6 flex justify-center items-center gap-6">
-                                {artistData.streamingPlatforms.filter(p => p.name !== 'Spotify').map((item, index) => {
+                                {artistData.streamingPlatforms.map((item, index) => {
                                     const Icon = Icons[item.icon as IconName];
                                     return (
                                         <motion.a
