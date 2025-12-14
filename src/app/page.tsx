@@ -9,9 +9,9 @@ import { ServicesSection } from '@/components/services-section';
 import { ContactSection } from '@/components/contact-section';
 import { Footer } from '@/components/footer';
 import { Header } from '@/components/header';
-import { ParallaxSection } from '@/components/parallax-section';
 import { motion } from 'framer-motion';
 import { artistData } from '@/lib/data';
+import { Separator } from '@/components/ui/separator';
 
 function TestamentOfFaithSection() {
     return (
@@ -33,6 +33,16 @@ function TestamentOfFaithSection() {
     );
 }
 
+function SectionSeparator() {
+    return (
+        <div className="bg-background">
+            <div className="container mx-auto px-4 md:px-6">
+                <Separator className="bg-border/50" />
+            </div>
+        </div>
+    );
+}
+
 
 export default function Home() {
   return (
@@ -41,14 +51,21 @@ export default function Home() {
       <main>
         <HeroSection />
         <BiographySection />
-        <ParallaxSection imageId="parallax-1" />
+        <SectionSeparator />
         <SingleVideoSection videoId="VjxyMDtmWgg" />
+        <SectionSeparator />
         <TestamentOfFaithSection />
+        <SectionSeparator />
         <SingleVideoSection videoId="wmtenin689Y" />
-        <DiscographySection />
-        <ServicesSection />
-        <ParallaxSection imageId="parallax-2" />
+        <SectionSeparator />
         <SingleVideoSection videoId="fFGvWgeHDzk" />
+        <SectionSeparator />
+        <SingleVideoSection videoId="gcBIZUwD1lI" />
+        <SectionSeparator />
+        <DiscographySection />
+        <SectionSeparator />
+        <ServicesSection />
+        <SectionSeparator />
         <ContactSection />
       </main>
       <Footer />
