@@ -19,7 +19,7 @@ export function Header() {
 
   const navItems = [
     { href: '#biography', label: 'Biography' },
-    { href: '#discography', label: 'Music' },
+    { href: '#sophomore-album', label: 'Music' },
     { href: '#videos', label: 'Videos' },
     { href: '#services', label: 'Services' },
     { href: '#connect', label: 'Connect' },
