@@ -28,7 +28,7 @@ export function ServicesSection() {
   );
 
   return (
-    <section id="services" className="bg-background relative overflow-hidden py-12 md:py-24">
+    <section id="services" className="bg-background relative overflow-hidden py-16 md:py-24">
       {/* Background Pattern */}
       <div className="absolute inset-0 opacity-5">
         <div className="absolute inset-0" style={{
@@ -46,10 +46,10 @@ export function ServicesSection() {
           transition={{ duration: 0.8 }}
           className="text-center mb-12"
         >
-          <h2 className="font-headline text-4xl md:text-6xl font-bold text-primary">
+          <h2 className="font-headline text-4xl md:text-5xl font-bold text-primary">
             Ministry Services
           </h2>
-          <p className="text-xl text-muted-foreground max-w-2xl mx-auto mt-4">
+          <p className="text-lg text-muted-foreground max-w-2xl mx-auto mt-4">
             Available for worship leading, speaking engagements, and special performances
           </p>
           <div className="w-24 h-1 bg-accent mx-auto mt-6" />

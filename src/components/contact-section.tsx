@@ -28,7 +28,7 @@ export function ContactSection() {
         </div>
       )}
 
-      <div className="container mx-auto px-4 md:px-6 relative z-10 py-12 md:py-16">
+      <div className="container mx-auto px-4 md:px-6 relative z-10 py-16 md:py-24">
         {/* Section Header */}
         <motion.div
           initial={{ opacity: 0, y: 30 }}
@@ -37,10 +37,10 @@ export function ContactSection() {
           transition={{ duration: 0.8 }}
           className="text-center mb-8"
         >
-          <h2 className="font-headline text-4xl md:text-6xl font-bold text-primary mb-4">
+          <h2 className="font-headline text-4xl md:text-5xl font-bold text-primary mb-4">
             Get In Touch
           </h2>
-          <p className="text-xl text-foreground/80 max-w-2xl mx-auto">
+          <p className="text-lg text-foreground/80 max-w-2xl mx-auto">
             Let's connect for bookings, press inquiries, or general questions
           </p>
           <div className="w-24 h-1 bg-accent mx-auto mt-6" />
