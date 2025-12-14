@@ -7,6 +7,8 @@ import { getHeroImages } from '@/lib/placeholder-images';
 import Image from 'next/image';
 
 const heroImages = getHeroImages();
+const IMAGE_INTERVAL = 6000; // 6 seconds
+const ANIMATION_DURATION = 6; // 6 seconds
 
 export function HeroSection() {
   const [currentImage, setCurrentImage] = useState(0);
@@ -15,7 +17,7 @@ export function HeroSection() {
     if (heroImages.length <= 1) return;
     const interval = setInterval(() => {
       setCurrentImage((prev) => (prev + 1) % heroImages.length);
-    }, 6000);
+    }, IMAGE_INTERVAL);
     return () => clearInterval(interval);
   }, []);
 
@@ -27,10 +29,10 @@ export function HeroSection() {
           idx === currentImage && (
             <motion.div
               key={img.id}
-              initial={{ opacity: 0, scale: 1 }}
-              animate={{ opacity: 1, scale: 1.15 }}
+              initial={{ opacity: 0, scale: 1.05 }}
+              animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0 }}
-              transition={{ duration: 7, ease: 'easeOut' }}
+              transition={{ duration: ANIMATION_DURATION, ease: 'linear' }}
               className="absolute inset-0"
             >
               <Image
@@ -39,7 +41,7 @@ export function HeroSection() {
                 data-ai-hint={img.imageHint}
                 fill
                 className="object-cover"
-                priority={idx === 0}
+                priority // Preload all hero images to avoid blurriness
                 quality={100}
               />
             </motion.div>
