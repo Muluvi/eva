@@ -8,7 +8,7 @@ import Image from 'next/image';
 
 const heroImages = getHeroImages();
 const IMAGE_INTERVAL = 5000; // 5 seconds
-const TRANSITION_DURATION = 1.5; // 1.5 seconds for the cross-fade
+const TRANSITION_DURATION = 1.0; // 1 second for a faster cross-fade
 
 export function HeroSection() {
   const [currentImage, setCurrentImage] = useState(0);
@@ -23,7 +23,7 @@ export function HeroSection() {
 
   return (
     <section id="hero" className="relative h-screen overflow-hidden bg-black">
-      {/* Background Images with Ken Burns Effect */}
+      {/* Background Images */}
       <AnimatePresence initial={false}>
         <motion.div
           key={currentImage}
@@ -39,7 +39,7 @@ export function HeroSection() {
             data-ai-hint={heroImages[currentImage].imageHint}
             fill
             className="object-cover"
-            priority={true}
+            priority // Prioritize loading for all images in the carousel
             quality={100}
             sizes="100vw"
           />
