@@ -22,7 +22,7 @@ export const Icons = {
   Youtube: createLogoComponent("https://res.cloudinary.com/da5j0zjok/image/upload/v1764351541/YouTube_Logo_2_r3wox5.webp", "Youtube"),
   Tiktok: createLogoComponent("https://res.cloudinary.com/da5j0zjok/image/upload/v1765720754/TikTok-logo-RGB-Horizontal-white_vh4efn.png", "Tiktok"),
   Soundcloud: createLogoComponent("https://res.cloudinary.com/da5j0zjok/image/upload/v1765721100/686243c90161ea53ca36dd68_01-primary-white-transparent-p-1600_y4btv4.png", "Soundcloud"),
-  Apple: createLogoComponent("https://res.cloudinary.com/da5j0zjok/image/upload/v1764345023/Apple_Music_Symbol_5_s2idxq.png", "Apple Music"),
+  Apple: createLogoComponent("https://res.cloudinary.com/da5j0zjok/image/upload/v1765721099/Logo_1_trv9su.png", "Apple Music"),
   Spotify: createLogoComponent("https://res.cloudinary.com/da5j0zjok/image/upload/v1764344747/Spotify_Full_Logo_RGB_Green_aphxmv.png", "Spotify"),
 };
 
