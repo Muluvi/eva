@@ -10,6 +10,7 @@ import { artistData } from '@/lib/data';
 import { getPlaceholderImage } from '@/lib/placeholder-images';
 import { Users, ArrowRight } from 'lucide-react';
 import { ScrollingLogos } from './scrolling-logos';
+import { Icons, IconName } from './icons';
 
 export function DiscographySection() {
     const sophomoreAlbum = artistData.discography.find(album => album.title === 'Beauty for Ashes');
@@ -94,7 +95,7 @@ export function DiscographySection() {
                     </motion.div>
                 )}
 
-                <ScrollingLogos items={allLogos} />
+                <ScrollingLogos items={artistData.streamingPlatforms} />
 
                 <motion.div
                     initial={{ opacity: 0, y: 30 }}
@@ -110,7 +111,7 @@ export function DiscographySection() {
                             Be Part of the Journey
                         </h3>
                         <p className="text-muted-foreground mb-6">
-                            Join the community for updates and inspiration.
+                            Join the community and follow on social media for updates and inspiration.
                         </p>
                         <Button asChild size="lg" className="rounded-full font-semibold text-lg shadow-lg hover:shadow-xl hover:shadow-accent/20 transition-all hover:scale-105 group bg-gradient-to-r from-primary to-purple-800 hover:from-primary/90 hover:to-purple-700 text-primary-foreground">
                             <Link href={artistData.fanEngagement.url} target="_blank" rel="noopener noreferrer">
@@ -119,6 +120,29 @@ export function DiscographySection() {
                                 <ArrowRight className="w-5 h-5 ml-2 transition-transform group-hover:translate-x-1" />
                             </Link>
                         </Button>
+                        
+                        <div className="mt-8 flex justify-center items-center gap-6">
+                            {artistData.socialMedia.map((item, index) => {
+                                const Icon = Icons[item.icon as IconName];
+                                return (
+                                    <motion.a
+                                        key={item.name}
+                                        href={item.url}
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        aria-label={item.name}
+                                        initial={{ opacity: 0, y: 20 }}
+                                        whileInView={{ opacity: 1, y: 0 }}
+                                        viewport={{ once: true }}
+                                        transition={{ duration: 0.5, delay: 0.5 + index * 0.1 }}
+                                        whileHover={{ scale: 1.1, y: -5 }}
+                                        className="text-foreground/80 hover:text-primary"
+                                    >
+                                        <Icon className="h-10 w-auto object-contain" />
+                                    </motion.a>
+                                );
+                            })}
+                        </div>
                     </div>
                 </motion.div>
 
