@@ -22,7 +22,7 @@ export function SingleVideoSection({ videoId }: SingleVideoSectionProps) {
   if (!thumbnail) return null;
 
   return (
-    <section id="videos" className="bg-background relative overflow-hidden py-16 md:py-24">
+    <section id="videos" className="bg-background relative overflow-hidden py-24">
       <div className="container mx-auto px-4 md:px-6 relative z-10">
         <motion.div
           initial={{ opacity: 0, y: 50 }}
@@ -60,9 +60,9 @@ export function SingleVideoSection({ videoId }: SingleVideoSectionProps) {
                 <motion.div
                   whileHover={{ scale: 1.1 }}
                   whileTap={{ scale: 0.95 }}
-                  className="w-16 h-16 md:w-20 md:h-20 bg-primary/80 backdrop-blur-sm rounded-full flex items-center justify-center group-hover:bg-accent transition-all shadow-2xl"
+                  className="w-20 h-20 bg-primary/80 backdrop-blur-sm rounded-full flex items-center justify-center group-hover:bg-accent transition-all shadow-2xl"
                 >
-                  <Play className="w-8 h-8 md:w-10 md:h-10 text-primary-foreground ml-1 group-hover:text-accent-foreground" fill="currentColor" />
+                  <Play className="w-10 h-10 text-primary-foreground ml-1 group-hover:text-accent-foreground" fill="currentColor" />
                 </motion.div>
               </div>
               <div className="absolute top-4 left-4">
