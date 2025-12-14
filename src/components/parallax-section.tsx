@@ -28,8 +28,6 @@ export function ParallaxSection({ imageId }: ParallaxSectionProps) {
         quality={100}
         priority
       />
-       <div className="absolute inset-0 bg-gradient-to-t from-background/80 to-transparent" />
-       <div className="absolute inset-0 bg-gradient-to-b from-background/80 to-transparent" />
     </section>
   );
 }
