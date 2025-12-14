@@ -23,8 +23,8 @@ export const Icons = {
   Tiktok: createLogoComponent("https://res.cloudinary.com/da5j0zjok/image/upload/v1765720754/TikTok-logo-RGB-Horizontal-white_vh4efn.png", "Tiktok"),
   Soundcloud: createLogoComponent("https://res.cloudinary.com/da5j0zjok/image/upload/v1765721100/686243c90161ea53ca36dd68_01-primary-white-transparent-p-1600_y4btv4.png", "Soundcloud"),
   Apple: createLogoComponent("https://res.cloudinary.com/da5j0zjok/image/upload/v1765721099/Logo_1_trv9su.png", "Apple Music"),
-  Spotify: createLogoComponent("https://res.cloudinary.com/da5j0zjok/image/upload/v1764344747/Spotify_Full_Logo_RGB_Green_aphxmv.png", "Spotify"),
-  Facebook: createLogoComponent("https://res.cloudinary.com/da5j0zjok/image/upload/v1765722939/Facebook_Logo_Primary_qq64em.png", "Facebook"),
+  Spotify: createLogoComponent("https://res.cloudinary.com/da5j0zjok/image/upload/v1765809706/Spotify_Logo_RGB_White_gg2m1u.png", "Spotify"),
+  Facebook: createLogoComponent("https://res.cloudinary.com/da5j0zjok/image/upload/v1765809831/Facebook_Logo_Secondary_2_klwznk.png", "Facebook"),
 };
 
 export type IconName = keyof typeof Icons;

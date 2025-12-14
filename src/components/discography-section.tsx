@@ -84,7 +84,7 @@ export function DiscographySection() {
                         <div className="md:w-1/2 p-8 md:p-12 text-center flex flex-col justify-center items-center">
                             <h3 className="font-headline text-3xl font-bold text-primary">{sophomoreAlbum.title}</h3>
                             <p className="text-muted-foreground mt-1 mb-6">{sophomoreAlbum.year}</p>
-                            <Button asChild size="lg" className="rounded-full font-semibold text-lg shadow-lg hover:shadow-xl hover:shadow-accent/20 transition-all hover:scale-105 group bg-gradient-to-r from-primary to-purple-800 hover:from-primary/90 hover:to-purple-700 text-primary-foreground">
+                            <Button asChild size="lg" className="rounded-full font-semibold text-lg shadow-lg hover:shadow-xl hover:shadow-primary/20 transition-all hover:scale-105 group bg-primary text-primary-foreground">
                                <a href={artistData.streamingPlatforms.find(p => p.name === "Spotify")?.url} target="_blank" rel="noopener noreferrer">
                                    Stream Now
                                    <ArrowRight className="w-5 h-5 ml-2 transition-transform group-hover:translate-x-1" />
@@ -110,7 +110,7 @@ export function DiscographySection() {
                         <p className="text-muted-foreground mb-6">
                             Join the community and follow on social media for updates and inspiration.
                         </p>
-                        <Button asChild size="lg" className="rounded-full font-semibold text-lg shadow-lg hover:shadow-xl hover:shadow-accent/20 transition-all hover:scale-105 group bg-gradient-to-r from-primary to-purple-800 hover:from-primary/90 hover:to-purple-700 text-primary-foreground">
+                        <Button asChild size="lg" className="rounded-full font-semibold text-lg shadow-lg hover:shadow-xl hover:shadow-primary/20 transition-all hover:scale-105 group bg-primary text-primary-foreground">
                             <Link href={artistData.fanEngagement.url} target="_blank" rel="noopener noreferrer">
                                 <Users className="w-5 h-5 mr-3 transition-transform group-hover:rotate-[-10deg]" />
                                 Join Eva's Community

@@ -49,9 +49,9 @@ export function Header() {
               href={item.href}
               className={cn(
                 'text-sm font-medium transition-colors hover:text-primary',
-                isScrolled ? 'text-foreground/80' : 'text-white/90 hover:text-white'
+                'text-white/90 hover:text-white'
               )}
-              style={{ textShadow: isScrolled ? 'none' : '1px 1px 4px rgba(0,0,0,0.7)'}}
+              style={{ textShadow: showHeaderBg ? 'none' : '1px 1px 4px rgba(0,0,0,0.7)'}}
             >
               {item.label}
             </Link>
@@ -65,7 +65,7 @@ export function Header() {
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
             className={cn(
               'transition-colors',
-              isScrolled ? 'text-foreground' : 'text-white hover:bg-white/10'
+              'text-white hover:bg-white/10'
             )}
             aria-label="Toggle menu"
           >
