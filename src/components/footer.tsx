@@ -76,7 +76,7 @@ export function Footer() {
             className="space-y-4"
           >
             <h4 className="font-bold text-white">Connect</h4>
-            <div className="flex gap-4 items-center">
+            <div className="flex gap-3 items-center">
               {artistData.socialMedia.map((social) => {
                 const Icon = Icons[social.icon as IconName];
                 return (
@@ -88,8 +88,9 @@ export function Footer() {
                     aria-label={social.name}
                     whileHover={{ scale: 1.1, y: -3 }}
                     whileTap={{ scale: 0.95 }}
+                    className="w-10 h-10 flex items-center justify-center bg-white/10 rounded-full hover:bg-white/20 transition-colors"
                   >
-                    <Icon className="w-auto h-7 object-contain text-white/80 transition-colors hover:text-white" />
+                    <Icon className="w-auto h-5 object-contain text-white" />
                   </motion.a>
                 )
               })}

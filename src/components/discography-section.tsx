@@ -114,7 +114,7 @@ export function DiscographySection() {
                                 initial="hidden"
                                 whileInView="visible"
                                 viewport={{ once: true }}
-                                className="flex justify-center items-center gap-6 mb-8"
+                                className="flex justify-center items-center gap-4 mb-8 bg-primary/90 p-4 rounded-2xl"
                             >
                                 {artistData.streamingPlatforms.map(platform => {
                                     const Icon = Icons[platform.icon as IconName];
@@ -127,6 +127,7 @@ export function DiscographySection() {
                                             variants={iconVariants}
                                             whileHover={{ scale: 1.1, y: -5 }}
                                             whileTap={{ scale: 0.95 }}
+                                            className="transition-transform"
                                         >
                                             <Icon className="w-auto h-8 object-contain text-foreground/80 transition-colors hover:text-foreground" />
                                             <span className="sr-only">{platform.name}</span>
@@ -160,7 +161,7 @@ export function DiscographySection() {
                             initial="hidden"
                             whileInView="visible"
                             viewport={{ once: true }}
-                            className="flex flex-wrap justify-center items-center gap-6 mb-8"
+                            className="flex flex-wrap justify-center items-center gap-4 mb-8"
                         >
                             {artistData.socialMedia.map((social) => {
                                 const Icon = Icons[social.icon as IconName];
@@ -174,9 +175,9 @@ export function DiscographySection() {
                                     variants={iconVariants}
                                     whileHover={{ scale: 1.1, y: -5 }}
                                     whileTap={{ scale: 0.95 }}
-                                    className="p-2 bg-muted/50 rounded-full hover:bg-muted transition-colors"
+                                    className="p-3 bg-primary/90 rounded-full hover:bg-primary transition-colors"
                                     >
-                                    <Icon className="w-auto h-6 object-contain text-foreground/80 transition-colors hover:text-foreground" />
+                                    <Icon className="w-auto h-6 object-contain text-white transition-colors" />
                                     </motion.a>
                                 );
                             })}
