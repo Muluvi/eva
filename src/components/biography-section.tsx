@@ -56,7 +56,7 @@ export function BiographySection() {
             <motion.div
                 initial={{ opacity: 0, scale: 0.95 }}
                 whileInView={{ opacity: 1, scale: 1 }}
-                viewport={{ once: true }}
+                viewport={{ once: true, margin: '-100px' }}
                 transition={{ duration: 0.8 }}
                 className="relative lg:col-span-2"
             >
@@ -101,10 +101,10 @@ export function BiographySection() {
         </div>
         
         <motion.div
-          variants={itemVariants}
-          initial="hidden"
-          whileInView="visible"
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: '-100px' }}
+          transition={{ duration: 0.8 }}
           className="relative p-8 md:p-12 bg-gradient-to-br from-primary/10 to-accent/10 rounded-2xl border border-primary/20 max-w-4xl mx-auto text-center"
         >
           <Quote className="absolute top-4 left-4 md:top-6 md:left-6 w-8 h-8 text-primary/30" />

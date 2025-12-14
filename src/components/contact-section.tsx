@@ -33,7 +33,7 @@ export function ContactSection() {
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
+          viewport={{ once: true, margin: '-100px' }}
           transition={{ duration: 0.8 }}
           className="text-center mb-8"
         >
@@ -50,7 +50,7 @@ export function ContactSection() {
         <motion.div
             initial={{ opacity: 0, y: 50 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
+            viewport={{ once: true, margin: '-100px' }}
             transition={{ duration: 0.6 }}
             className="group relative p-8 max-w-2xl mx-auto bg-card/80 backdrop-blur-md rounded-3xl border border-border/50 hover:border-accent/50 transition-all shadow-xl hover:shadow-2xl hover:shadow-accent/20"
         >
@@ -78,7 +78,7 @@ export function ContactSection() {
         <motion.div
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
+            viewport={{ once: true, margin: '-100px' }}
             transition={{ duration: 0.8, delay: 0.4 }}
             className="text-center mt-8"
         >

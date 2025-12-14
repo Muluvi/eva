@@ -45,7 +45,7 @@ export function DiscographySection() {
                 <motion.div
                     initial={{ opacity: 0, y: 30 }}
                     whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true }}
+                    viewport={{ once: true, margin: '-100px' }}
                     transition={{ duration: 0.8 }}
                     className="text-center"
                 >
@@ -67,7 +67,7 @@ export function DiscographySection() {
                         className="max-w-4xl mx-auto bg-card/80 backdrop-blur-md rounded-3xl border border-border/50 shadow-xl overflow-hidden md:flex items-center group"
                         initial={{ opacity: 0, y: 50 }}
                         whileInView={{ opacity: 1, y: 0 }}
-                        viewport={{ once: true }}
+                        viewport={{ once: true, margin: '-100px' }}
                         transition={{ duration: 0.6, delay: 0.2 }}
                     >
                         <div className="md:w-1/2 aspect-square relative transition-transform duration-500 transform-gpu group-hover:scale-105">
@@ -97,7 +97,7 @@ export function DiscographySection() {
                 <motion.div
                     initial={{ opacity: 0, y: 30 }}
                     whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true }}
+                    viewport={{ once: true, margin: '-100px' }}
                     transition={{ duration: 0.8, delay: 0.4 }}
                     className="relative max-w-2xl mx-auto"
                 >
