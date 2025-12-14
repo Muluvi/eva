@@ -50,13 +50,13 @@ export default function Home() {
       <Header />
       <main>
         <HeroSection />
-        <BiographySection />
-        <SectionSeparator />
         <SingleVideoSection videoId="VjxyMDtmWgg" />
         <SectionSeparator />
-        <TestamentOfFaithSection />
+        <BiographySection />
         <SectionSeparator />
         <SingleVideoSection videoId="wmtenin689Y" />
+        <SectionSeparator />
+        <TestamentOfFaithSection />
         <SectionSeparator />
         <SingleVideoSection videoId="fFGvWgeHDzk" />
         <SectionSeparator />
