@@ -17,16 +17,15 @@ export const artistData = {
     },
     achievements: [],
     streamingPlatforms: [
-      { name: 'Spotify', url: '#', icon: 'Spotify', logo: 'https://res.cloudinary.com/da5j0zjok/image/upload/v1764344747/Spotify_Full_Logo_RGB_Green_aphxmv.png', color: '#1DB954' },
-      { name: 'Apple Music', url: '#', icon: 'Apple', logo: 'https://res.cloudinary.com/da5j0zjok/image/upload/v1764345023/Apple_Music_Symbol_11_rbf2em.png', color: '#FA233B' },
-      { name: 'YouTube', url: '#', icon: 'Youtube', logo: 'https://res.cloudinary.com/da5j0zjok/image/upload/v1764351542/YouTube_Logo_1_q3s9tb.png', color: '#FF0000' },
+      { name: 'Spotify', url: 'https://open.spotify.com', icon: 'Spotify', logo: 'https://res.cloudinary.com/da5j0zjok/image/upload/v1764344747/Spotify_Full_Logo_RGB_Green_aphxmv.png', color: '#1DB954' },
+      { name: 'Apple Music', url: 'https://music.apple.com', icon: 'Apple', logo: 'https://res.cloudinary.com/da5j0zjok/image/upload/v1764345023/Apple_Music_Symbol_11_rbf2em.png', color: '#FA233B' },
+      { name: 'YouTube', url: 'https://www.youtube.com', icon: 'Youtube', logo: 'https://res.cloudinary.com/da5j0zjok/image/upload/v1764351542/YouTube_Logo_1_q3s9tb.png', color: '#FF0000' },
     ],
     socialMedia: [
-        { name: 'YouTube', url: '#', icon: 'Youtube' as IconName },
-        { name: 'Twitter', url: '#', icon: 'Twitter' as IconName },
-        { name: 'Instagram', url: '#', icon: 'Instagram' as IconName },
-        { name: 'Facebook', url: '#', icon: 'Facebook' as IconName },
-        { name: 'Tiktok', url: '#', icon: 'Tiktok' as IconName },
+        { name: 'Facebook', url: 'https://m.facebook.com', icon: 'Facebook' as IconName },
+        { name: 'Instagram', url: 'https://www.instagram.com', icon: 'Instagram' as IconName },
+        { name: 'Tiktok', url: 'https://www.tiktok.com', icon: 'Tiktok' as IconName },
+        { name: 'YouTube', url: 'https://www.youtube.com', icon: 'Youtube' as IconName },
     ],
     discography: [
       {
@@ -138,6 +137,9 @@ export const artistData = {
       press: 'press@evanyangasi.com',
       email: 'info@evanyangasi.com',
       phone: '+254 700 000 000',
+    },
+    fanEngagement: {
+      url: 'https://forms.gle'
     }
 };
 

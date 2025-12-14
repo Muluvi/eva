@@ -8,7 +8,7 @@ import { Button } from '@/components/ui/button';
 import { Separator } from '@/components/ui/separator';
 import { artistData } from '@/lib/data';
 import { getPlaceholderImage } from '@/lib/placeholder-images';
-import { X, Play, Music2 } from 'lucide-react';
+import { X, Play, Music2, Users } from 'lucide-react';
 import { Icons, IconName } from './icons';
 
 type Album = (typeof artistData.discography)[0];
@@ -81,42 +81,55 @@ export function DiscographySection() {
                     })}
                 </div>
 
-                 {/* Social Media */}
+                 {/* Social Media & Fan Engagement */}
                 <motion.div
                     initial={{ opacity: 0, y: 30 }}
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true }}
                     transition={{ duration: 0.8, delay: 0.4 }}
+                    className="space-y-12"
                 >
-                    <h3 className="text-2xl font-bold font-headline text-foreground text-center mb-8">
-                        Follow My Journey
-                    </h3>
-                    <div className="flex flex-wrap justify-center gap-6">
-                        {artistData.socialMedia.map((social, idx) => {
-                        const Icon = Icons[social.icon as IconName];
-                        return (
-                            <motion.a
-                            key={social.name}
-                            href={social.url}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            aria-label={`Follow on ${social.name}`}
-                            initial={{ opacity: 0, scale: 0.8 }}
-                            whileInView={{ opacity: 1, scale: 1 }}
-                            viewport={{ once: true }}
-                            transition={{ duration: 0.5, delay: idx * 0.1 }}
-                            whileHover={{ scale: 1.1, y: -5 }}
-                            whileTap={{ scale: 0.95 }}
-                            className="group relative p-4 bg-gradient-to-br from-card to-secondary/50 rounded-full border border-border/50 hover:border-accent transition-all shadow-lg hover:shadow-xl hover:shadow-accent/20 h-20 w-20 flex items-center justify-center"
-                            >
-                            <Icon className={`w-10 h-10 text-foreground/80 group-hover:text-accent transition-colors ${social.icon === 'Tiktok' ? 'text-foreground/80' : ''}`} />
+                    <div>
+                        <h3 className="text-2xl font-bold font-headline text-foreground text-center mb-8">
+                            Follow My Journey
+                        </h3>
+                        <div className="flex flex-wrap justify-center gap-6">
+                            {artistData.socialMedia.map((social, idx) => {
+                            const Icon = Icons[social.icon as IconName];
+                            return (
+                                <motion.a
+                                key={social.name}
+                                href={social.url}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                aria-label={`Follow on ${social.name}`}
+                                initial={{ opacity: 0, scale: 0.8 }}
+                                whileInView={{ opacity: 1, scale: 1 }}
+                                viewport={{ once: true }}
+                                transition={{ duration: 0.5, delay: idx * 0.1 }}
+                                whileHover={{ scale: 1.1, y: -5 }}
+                                whileTap={{ scale: 0.95 }}
+                                className="group relative p-4 bg-gradient-to-br from-card to-secondary/50 rounded-full border border-border/50 hover:border-accent transition-all shadow-lg hover:shadow-xl hover:shadow-accent/20 h-20 w-20 flex items-center justify-center"
+                                >
+                                <Icon className={`w-10 h-10 text-foreground/80 group-hover:text-accent transition-colors ${social.icon === 'Tiktok' ? 'text-foreground/80' : ''}`} />
 
-                            {/* Hover Glow Effect */}
-                            <div className="absolute inset-0 bg-accent/10 rounded-full blur-xl opacity-0 group-hover:opacity-100 transition-opacity -z-10" />
-                            </motion.a>
-                        );
-                        })}
+                                {/* Hover Glow Effect */}
+                                <div className="absolute inset-0 bg-accent/10 rounded-full blur-xl opacity-0 group-hover:opacity-100 transition-opacity -z-10" />
+                                </motion.a>
+                            );
+                            })}
+                        </div>
                     </div>
+
+                    <div className="text-center">
+                        <Button asChild size="lg" variant="outline" className="rounded-full font-semibold text-lg shadow-lg hover:shadow-xl hover:shadow-accent/20 transition-all hover:scale-105 border-border hover:border-accent group hover:bg-accent hover:text-accent-foreground">
+                            <Link href={artistData.fanEngagement.url} target="_blank" rel="noopener noreferrer">
+                                <Users className="w-5 h-5 mr-3 transition-colors text-primary group-hover:text-accent-foreground" />
+                                Be Part of Eva’s Journey
+                            </Link>
+                        </Button>
+                    </div>
+
                 </motion.div>
 
                 <AnimatePresence>
