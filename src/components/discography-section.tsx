@@ -15,8 +15,6 @@ export function DiscographySection() {
     const sophomoreAlbum = artistData.discography.find(album => album.title === 'Beauty for Ashes');
     const albumImage = sophomoreAlbum ? getPlaceholderImage(sophomoreAlbum.id) : null;
 
-    const allLogos = [...artistData.streamingPlatforms, ...artistData.socialMedia];
-
     const cardRef = useRef<HTMLDivElement>(null);
     const x = useMotionValue(0);
     const y = useMotionValue(0);
@@ -70,7 +68,13 @@ export function DiscographySection() {
                         viewport={{ once: true, margin: '-100px' }}
                         transition={{ duration: 0.6, delay: 0.2 }}
                     >
-                        <div className="md:w-1/2 aspect-square relative transition-transform duration-500 transform-gpu group-hover:scale-105">
+                        <motion.div 
+                            className="md:w-1/2 aspect-square relative transition-transform duration-500 transform-gpu group-hover:scale-105"
+                            initial={{ opacity: 0, scale: 0.95 }}
+                            whileInView={{ opacity: 1, scale: 1 }}
+                            viewport={{ once: true, margin: '-100px' }}
+                            transition={{ duration: 0.8, delay: 0.2 }}
+                        >
                             <Image
                                 src={albumImage.imageUrl}
                                 alt={albumImage.description}
@@ -80,14 +84,20 @@ export function DiscographySection() {
                                 sizes="(max-width: 768px) 100vw, 50vw"
                             />
                             <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent transition-opacity duration-500 opacity-50 group-hover:opacity-0" />
-                        </div>
-                        <div className="md:w-1/2 p-8 md:p-12 text-center flex flex-col justify-center items-center">
+                        </motion.div>
+                        <motion.div 
+                            initial={{ opacity: 0, y: 30 }}
+                            whileInView={{ opacity: 1, y: 0 }}
+                            viewport={{ once: true, margin: '-100px' }}
+                            transition={{ duration: 0.8, delay: 0.4 }}
+                            className="md:w-1/2 p-8 md:p-12 text-center flex flex-col justify-center items-center">
                             <h3 className="font-headline text-3xl font-bold text-primary">{sophomoreAlbum.title}</h3>
                             <p className="text-muted-foreground mt-1 mb-6">{sophomoreAlbum.year}</p>
                             <Button asChild size="lg" className="rounded-full font-semibold text-lg shadow-lg hover:shadow-xl hover:shadow-primary/20 transition-all hover:scale-105 group bg-primary text-primary-foreground h-14 px-10">
-                               <a href={artistData.fanEngagement.url} target="_blank" rel="noopener noreferrer" className="flex items-center gap-3">
+                                <a href={artistData.fanEngagement.url} target="_blank" rel="noopener noreferrer">
                                    <span>Stream 'Beauty for Ashes'</span>
-                               </a>
+                                   <ArrowRight className="w-5 h-5 ml-2 transition-transform group-hover:translate-x-1" />
+                                </a>
                            </Button>
                            <div className="mt-6 flex justify-center items-center gap-6">
                                 {artistData.streamingPlatforms.map((item, index) => {
@@ -111,7 +121,7 @@ export function DiscographySection() {
                                     );
                                 })}
                             </div>
-                        </div>
+                        </motion.div>
                     </motion.div>
                 )}
 
