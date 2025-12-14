@@ -25,24 +25,6 @@
       "imageHint": "abstract art"
     },
     {
-      "id": "album-2",
-      "description": "Album cover for 'Grace'",
-      "imageUrl": "https://images.unsplash.com/photo-1490682143684-14369e18dce8?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxuYXR1cmUlMjBzdW5yaXNlfGVufDB8fHx8MTc2NTQxOTkyMXww&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "nature sunrise"
-    },
-    {
-      "id": "album-3",
-      "description": "Album cover for 'Higher'",
-      "imageUrl": "https://images.unsplash.com/photo-1543150683-e70dc42467fc?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxtb3VudGFpbiUyMHNreXxlbnwwfHx8fDE3NjU0ODI5NTR8MA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "mountain sky"
-    },
-    {
-      "id": "album-4",
-      "description": "Album cover for 'The Journey'",
-      "imageUrl": "https://images.unsplash.com/photo-1716523561666-32d82678ba67?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxwYXRoJTIwcm9hZHxlbnwwfHx8fDE3NjU0ODI5NTR8MA&ixlibrb-4.1.0&q=80&w=1080",
-      "imageHint": "path road"
-    },
-    {
       "id": "bio-pic",
       "description": "Eva Nyangasi professional portrait",
       "imageUrl": "https://res.cloudinary.com/da5j0zjok/image/upload/v1765477763/WhatsApp_Image_2025-12-06_at_7.03.32_PM_eqvpoc.jpg",

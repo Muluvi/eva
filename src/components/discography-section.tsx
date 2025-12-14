@@ -59,15 +59,13 @@ export function DiscographySection() {
                             <h3 className="font-headline text-3xl font-bold text-primary">{sophomoreAlbum.title}</h3>
                             <p className="text-muted-foreground mt-1 mb-6">{sophomoreAlbum.year}</p>
                             <h4 className="font-semibold text-lg mb-4">Stream the Album</h4>
-                            <div className="flex justify-center gap-4 mb-8">
+                            <div className="flex justify-center items-center gap-4 mb-8">
                                 {artistData.streamingPlatforms.map(platform => {
                                     const Icon = Icons[platform.icon as IconName];
                                     return (
-                                        <Link href={platform.url} key={platform.name} target="_blank" rel="noopener noreferrer">
-                                            <Button variant="outline" size="icon" className="h-14 w-14 rounded-full hover:bg-accent hover:text-accent-foreground transition-colors group border-border/50 hover:border-accent shadow-lg hover:shadow-xl hover:shadow-accent/20">
-                                                <Icon className="w-7 h-7 text-foreground group-hover:text-accent-foreground transition-colors" />
-                                                <span className="sr-only">{platform.name}</span>
-                                            </Button>
+                                        <Link href={platform.url} key={platform.name} target="_blank" rel="noopener noreferrer" className="h-14 w-28 flex items-center justify-center">
+                                            <Icon className="w-full h-auto text-foreground group-hover:text-accent-foreground transition-colors" />
+                                            <span className="sr-only">{platform.name}</span>
                                         </Link>
                                     );
                                 })}
@@ -104,9 +102,9 @@ export function DiscographySection() {
                                 transition={{ duration: 0.5, delay: idx * 0.1 }}
                                 whileHover={{ scale: 1.1, y: -5 }}
                                 whileTap={{ scale: 0.95 }}
-                                className="group relative p-4 bg-gradient-to-br from-card to-secondary/50 rounded-full border border-border/50 hover:border-accent transition-all shadow-lg hover:shadow-xl hover:shadow-accent/20 h-20 w-20 flex items-center justify-center"
+                                className="group relative p-2 bg-gradient-to-br from-card to-secondary/50 rounded-full border border-border/50 hover:border-accent transition-all shadow-lg hover:shadow-xl hover:shadow-accent/20 h-20 w-20 flex items-center justify-center"
                                 >
-                                <Icon className={`w-10 h-10 text-foreground/80 group-hover:text-accent transition-colors ${social.icon === 'Tiktok' ? 'text-foreground/80' : ''}`} />
+                                <Icon className="w-16 h-16 text-foreground/80 group-hover:text-accent transition-colors" />
 
                                 <div className="absolute inset-0 bg-accent/10 rounded-full blur-xl opacity-0 group-hover:opacity-100 transition-opacity -z-10" />
                                 </motion.a>

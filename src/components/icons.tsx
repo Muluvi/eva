@@ -2,13 +2,21 @@
 "use client";
 
 import {
-  Twitter,
-  Facebook,
-  Instagram,
-  Youtube,
   type LucideProps,
 } from "lucide-react";
 import React from "react";
+import Image from "next/image";
+
+const createLogoComponent = (src: string, alt: string) => {
+    const Component = (props: LucideProps) => (
+        <div style={{ width: props.width, height: props.height }} className={props.className}>
+            <Image src={src} alt={alt} width={Number(props.width) || 24} height={Number(props.height) || 24} />
+        </div>
+    );
+    Component.displayName = alt;
+    return Component;
+};
+
 
 const Tiktok = (props: LucideProps) => (
   <svg
@@ -32,38 +40,13 @@ const Soundcloud = (props: LucideProps) => (
     </svg>
 );
 
-const Apple = (props: LucideProps) => (
-    <svg
-        xmlns="http://www.w3.org/2000/svg"
-        viewBox="0 0 24 24"
-        fill="currentColor"
-        {...props}
-    >
-        <path d="M12.015 6.538a2.203 2.203 0 0 1 2.14-1.33s.614-2.122-1.22-2.122c-1.233 0-2.245.862-2.89 1.58-.698.78-1.22 1.94-1.076 3.101.214 1.53 1.58 2.245 2.89 2.245.071 0 .14-.007.215-.018a.19.19 0 0 1 .139-.374c.49-.17.84-.488.938-.962a2.356 2.356 0 0 0-1.14-.322m4.612 11.13c.78-.78.96-1.78.3-2.9-1.23-2.14-3.51-2.22-4.22-.05-.75 2.3.26 4.6 2.48 4.6h.01c.9 0 1.94-.48 2.57-1.21a.88.88 0 0 1-.14-.44M18.83 4.938c-1.423-.33-3.15.54-4.1 1.5-1.12 1.13-1.85 2.66-1.68 4.22.25 2.41 2.25 3.96 4.41 3.96h.02c1.07 0 2.5-.59 3.57-1.82-1.3-.9-2.92-1.92-2.92-3.87s1.33-3.23 1.7-3.99m-4.57 14.28c-3.12 0-5.4-2.45-5.4-5.36 0-3.1 2.6-5.83 5.4-5.83.47 0 .93.07 1.36.2-2.1 1.3-3.6 3.5-3.6 5.63 0 2.28 1.63 4.41 3.82 5.58-.58.16-1.18.25-1.78.25" />
-    </svg>
-);
-
-const Spotify = (props: LucideProps) => (
-    <svg 
-        xmlns="http://www.w3.org/2000/svg"
-        viewBox="0 0 24 24"
-        fill="currentColor"
-        {...props}
-    >
-        <path d="M12 2C6.477 2 2 6.477 2 12s4.477 10 10 10 10-4.477 10-10S17.523 2 12 2m4.053 13.94A.499.499 0 0 1 15.5 16c-2.43.04-4.66-.94-6.403-2.438a.5.5 0 0 1 .63-.782c1.58 1.34 3.54 2.16 5.773 2.16.205 0 .39-.124.453-.32m.893-2.31c-.13-.21-.39-.28-.6-.16-2.07 1.25-4.53.51-6.52-.9- .26-.18-.6-.11-.78.14-.18.26-.11.6.14.78 2.29 1.64 5.12 2.44 7.5.96.28-.13.35-.45.26-.62m.05-2.48C13.25 9.5 9.77 9.29 7.14 10.24c-.3.1-.64-.09-.73-.39-.1-.3.09-.64.39-.73 2.94-1.1 6.82-.84 9.86 1.03.29.18.37.56.19.85-.18.28-.56.36-.85.18"/>
-    </svg>
-);
-
-
 export const Icons = {
-  Twitter: Twitter,
-  Facebook: Facebook,
-  Instagram: Instagram,
-  Youtube: Youtube,
+  Instagram: createLogoComponent("https://res.cloudinary.com/da5j0zjok/image/upload/v1763657779/Instagram_Logo_4_mogkdl.png", "Instagram"),
+  Youtube: createLogoComponent("https://res.cloudinary.com/da5j0zjok/image/upload/v1764351541/YouTube_Logo_2_r3wox5.webp", "Youtube"),
   Tiktok: Tiktok,
   Soundcloud: Soundcloud,
-  Apple: Apple,
-  Spotify: Spotify,
+  Apple: createLogoComponent("https://res.cloudinary.com/da5j0zjok/image/upload/v1764345023/Apple_Music_Symbol_5_s2idxq.png", "Apple Music"),
+  Spotify: createLogoComponent("https://res.cloudinary.com/da5j0zjok/image/upload/v1764344747/Spotify_Full_Logo_RGB_Green_aphxmv.png", "Spotify"),
 };
 
 export type IconName = keyof typeof Icons;
