@@ -60,9 +60,9 @@ export default function Home() {
         <SectionSeparator />
         <DiscographySection />
         <SectionSeparator />
-        <ServicesSection />
-        <SectionSeparator />
         <SingleVideoSection videoId="fFGvWgeHDzk" />
+        <SectionSeparator />
+        <ServicesSection />
         <SectionSeparator />
         <SingleVideoSection videoId="gcBIZUwD1lI" />
         <SectionSeparator />
