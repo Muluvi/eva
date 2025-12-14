@@ -17,27 +17,27 @@ export const artistData = {
     },
     achievements: [],
     streamingPlatforms: [
-      { name: 'Spotify', url: 'https://open.spotify.com', icon: 'Spotify', logo: 'https://res.cloudinary.com/da5j0zjok/image/upload/v1764344747/Spotify_Full_Logo_RGB_Green_aphxmv.png', color: '#1DB954' },
-      { name: 'Apple Music', url: 'https://music.apple.com', icon: 'Apple', logo: 'https://res.cloudinary.com/da5j0zjok/image/upload/v1764345023/Apple_Music_Symbol_11_rbf2em.png', color: '#FA233B' },
-      { name: 'YouTube', url: 'https://www.youtube.com', icon: 'Youtube', logo: 'https://res.cloudinary.com/da5j0zjok/image/upload/v1764351542/YouTube_Logo_1_q3s9tb.png', color: '#FF0000' },
+      { name: 'Spotify', url: 'https://open.spotify.com/album/2Khx0oRPE3h6VKjHN6ej0d', icon: 'Spotify', logo: 'https://res.cloudinary.com/da5j0zjok/image/upload/v1764344747/Spotify_Full_Logo_RGB_Green_aphxmv.png', color: '#1DB954' },
+      { name: 'Apple Music', url: 'https://music.apple.com/us/album/beauty-for-ashes/1351878781', icon: 'Apple', logo: 'https://res.cloudinary.com/da5j0zjok/image/upload/v1764345023/Apple_Music_Symbol_11_rbf2em.png', color: '#FA233B' },
+      { name: 'SoundCloud', url: 'https://m.soundcloud.com/evanyangasi', icon: 'Soundcloud', logo: '', color: '#FF5500' },
+      { name: 'YouTube', url: 'https://youtube.com/@evanyangasimusic', icon: 'Youtube', logo: 'https://res.cloudinary.com/da5j0zjok/image/upload/v1764351542/YouTube_Logo_1_q3s9tb.png', color: '#FF0000' },
     ],
     socialMedia: [
-        { name: 'Facebook', url: 'https://m.facebook.com', icon: 'Facebook' as IconName },
-        { name: 'Instagram', url: 'https://www.instagram.com', icon: 'Instagram' as IconName },
-        { name: 'Tiktok', url: 'https://www.tiktok.com', icon: 'Tiktok' as IconName },
-        { name: 'YouTube', url: 'https://www.youtube.com', icon: 'Youtube' as IconName },
+        { name: 'Instagram', url: 'https://instagram.com/evanyangasimusic', icon: 'Instagram' as IconName },
+        { name: 'Tiktok', url: 'https://www.tiktok.com/@evanyangasimusic', icon: 'Tiktok' as IconName },
+        { name: 'YouTube', url: 'https://youtube.com/@evanyangasimusic', icon: 'Youtube' as IconName },
     ],
     discography: [
       {
         id: 'album-1',
-        title: 'New Dawn',
-        year: '2023',
+        title: 'Beauty for Ashes',
+        year: '2018',
         coverArt: 'https://picsum.photos/seed/album1/500/500',
         tracklist: [
-          "Morning of Grace",
-          "Heaven's Gate",
-          "Your Love Never Fails",
-          "The Rock",
+          "Beauty for Ashes",
+          "Mungu Yu Mwema",
+          "Yesu We",
+          "Umenizunguka",
           "Spirit Lead Me",
           "Faithful God",
           "In Your Presence",
@@ -133,10 +133,11 @@ export const artistData = {
         }
     ],
     contact: {
-      booking: 'booking@evanyangasi.com',
-      press: 'press@evanyangasi.com',
-      email: 'info@evanyangasi.com',
-      phone: '+254 700 000 000',
+      booking: 'evanyangasi@gmail.com',
+      press: 'evanyangasi@gmail.com',
+      email: 'evanyangasi@gmail.com',
+      phone: '+254 714 606 847',
+      location: 'Kisumu, Kenya'
     },
     fanEngagement: {
       url: 'https://forms.gle'

@@ -1,7 +1,8 @@
+
 'use client';
 
 import { motion, AnimatePresence } from 'framer-motion';
-import { Music, X, Mail, Send, Phone } from 'lucide-react';
+import { Music, X, Mail, Phone } from 'lucide-react';
 import { useState } from 'react';
 import { artistData } from '@/lib/data';
 
@@ -69,9 +70,9 @@ export function FloatingBookingButton() {
 
                 {/* Contact Options */}
                 <div className="space-y-4">
-                  {/* Booking */}
+                  {/* Email */}
                   <motion.a
-                    href={`mailto:${artistData.contact.booking}`}
+                    href={`mailto:${artistData.contact.email}`}
                     initial={{ opacity: 0, x: -20 }}
                     animate={{ opacity: 1, x: 0 }}
                     transition={{ delay: 0.1 }}
@@ -83,48 +84,23 @@ export function FloatingBookingButton() {
                     </div>
                     <div className="flex-1">
                       <h4 className="font-bold text-foreground mb-1">
-                        Booking Inquiries
+                        Send an Email
                       </h4>
                       <p className="text-sm text-muted-foreground mb-2">
-                        Events, conferences, and services
+                        For bookings, press, and general inquiries
                       </p>
                       <p className="text-sm text-primary font-medium break-all">
-                        {artistData.contact.booking}
+                        {artistData.contact.email}
                       </p>
                     </div>
                   </motion.a>
 
-                  {/* Press */}
+                  {/* Phone */}
                   <motion.a
-                    href={`mailto:${artistData.contact.press}`}
+                    href={`tel:${artistData.contact.phone}`}
                     initial={{ opacity: 0, x: -20 }}
                     animate={{ opacity: 1, x: 0 }}
                     transition={{ delay: 0.2 }}
-                    onClick={() => setIsOpen(false)}
-                    className="group flex items-center gap-4 p-6 bg-card rounded-2xl border border-border hover:border-primary/50 transition-all"
-                  >
-                    <div className="w-14 h-14 bg-muted rounded-xl flex items-center justify-center group-hover:bg-primary/20 group-hover:scale-110 transition-all">
-                      <Send className="w-7 h-7 text-foreground group-hover:text-primary transition-colors" />
-                    </div>
-                    <div className="flex-1">
-                      <h4 className="font-bold text-foreground mb-1">
-                        Press & Media
-                      </h4>
-                      <p className="text-sm text-muted-foreground mb-2">
-                        Interviews and press materials
-                      </p>
-                      <p className="text-sm text-muted-foreground font-medium break-all">
-                        {artistData.contact.press}
-                      </p>
-                    </div>
-                  </motion.a>
-
-                  {/* General */}
-                  <motion.a
-                    href={`mailto:${artistData.contact.email}`}
-                    initial={{ opacity: 0, x: -20 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    transition={{ delay: 0.3 }}
                     onClick={() => setIsOpen(false)}
                     className="group flex items-center gap-4 p-6 bg-card rounded-2xl border border-border hover:border-primary/50 transition-all"
                   >
@@ -133,15 +109,12 @@ export function FloatingBookingButton() {
                     </div>
                     <div className="flex-1">
                       <h4 className="font-bold text-foreground mb-1">
-                        General Inquiries
+                        Make a Call
                       </h4>
                       <p className="text-sm text-muted-foreground mb-2">
-                        Questions and collaborations
+                        Direct line for urgent inquiries
                       </p>
                       <p className="text-sm text-muted-foreground font-medium break-all">
-                        {artistData.contact.email}
-                      </p>
-                      <p className="text-xs text-muted-foreground mt-1">
                         {artistData.contact.phone}
                       </p>
                     </div>

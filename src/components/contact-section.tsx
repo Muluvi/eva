@@ -2,7 +2,7 @@
 'use client';
 
 import { motion } from 'framer-motion';
-import { Mail, Phone, Send, MapPin } from 'lucide-react';
+import { Mail, Phone, MapPin } from 'lucide-react';
 import { artistData } from '@/lib/data';
 import Image from 'next/image';
 import { getPlaceholderImage } from '@/lib/placeholder-images';
@@ -46,104 +46,33 @@ export function ContactSection() {
           <div className="w-24 h-1 bg-accent mx-auto mt-6" />
         </motion.div>
 
-        {/* Contact Cards */}
-        <div className="grid md:grid-cols-3 gap-6 lg:gap-8 max-w-6xl mx-auto mb-12">
-          {/* Booking */}
-          <motion.a
-            href={`mailto:${artistData.contact.booking}`}
+        {/* Contact Card */}
+        <motion.div
             initial={{ opacity: 0, y: 50 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
-            whileHover={{ y: -10, scale: 1.02 }}
-            className="group relative p-8 bg-card/80 backdrop-blur-md rounded-3xl border border-border/50 hover:border-accent/50 transition-all shadow-xl hover:shadow-2xl hover:shadow-accent/20"
-          >
+            className="group relative p-8 max-w-2xl mx-auto bg-card/80 backdrop-blur-md rounded-3xl border border-border/50 hover:border-accent/50 transition-all shadow-xl hover:shadow-2xl hover:shadow-accent/20"
+        >
             <div className="absolute inset-0 bg-gradient-to-br from-accent/10 to-transparent rounded-3xl opacity-0 group-hover:opacity-100 transition-opacity" />
             
-            <div className="relative z-10 space-y-4">
-              <div className="w-16 h-16 bg-accent/20 backdrop-blur-sm rounded-2xl flex items-center justify-center group-hover:bg-accent/30 group-hover:scale-110 transition-all">
-                <Mail className="w-8 h-8 text-accent" />
-              </div>
-              
-              <div>
-                <h3 className="font-bold text-xl text-foreground mb-2">
-                  Booking Inquiries
+            <div className="relative z-10 space-y-6 text-center">
+                <h3 className="font-bold text-2xl text-foreground mb-4">
+                  Contact & Management
                 </h3>
-                <p className="text-muted-foreground text-sm mb-4">
-                  Book Eva for your event, conference, or service
-                </p>
-                <p className="text-accent font-medium break-all">
-                  {artistData.contact.booking}
-                </p>
-              </div>
+                
+                <div className="space-y-4">
+                    <a href={`mailto:${artistData.contact.email}`} className="flex items-center justify-center gap-3 text-accent font-medium transition-colors hover:text-accent-foreground">
+                        <Mail className="w-5 h-5" />
+                        <span>{artistData.contact.email}</span>
+                    </a>
+                    <a href={`tel:${artistData.contact.phone}`} className="flex items-center justify-center gap-3 text-accent font-medium transition-colors hover:text-accent-foreground">
+                        <Phone className="w-5 h-5" />
+                        <span>{artistData.contact.phone}</span>
+                    </a>
+                </div>
             </div>
-          </motion.a>
-
-          {/* Press */}
-          <motion.a
-            href={`mailto:${artistData.contact.press}`}
-            initial={{ opacity: 0, y: 50 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6, delay: 0.1 }}
-            whileHover={{ y: -10, scale: 1.02 }}
-            className="group relative p-8 bg-card/80 backdrop-blur-md rounded-3xl border border-border/50 hover:border-accent/50 transition-all shadow-xl hover:shadow-2xl hover:shadow-accent/20"
-          >
-            <div className="absolute inset-0 bg-gradient-to-br from-accent/10 to-transparent rounded-3xl opacity-0 group-hover:opacity-100 transition-opacity" />
-            
-            <div className="relative z-10 space-y-4">
-              <div className="w-16 h-16 bg-accent/20 backdrop-blur-sm rounded-2xl flex items-center justify-center group-hover:bg-accent/30 group-hover:scale-110 transition-all">
-                <Send className="w-8 h-8 text-accent" />
-              </div>
-              
-              <div>
-                <h3 className="font-bold text-xl text-foreground mb-2">
-                  Press & Media
-                </h3>
-                <p className="text-muted-foreground text-sm mb-4">
-                  Media inquiries, interviews, and press materials
-                </p>
-                <p className="text-accent font-medium break-all">
-                  {artistData.contact.press}
-                </p>
-              </div>
-            </div>
-          </motion.a>
-
-          {/* General */}
-          <motion.a
-            href={`tel:${artistData.contact.phone}`}
-            initial={{ opacity: 0, y: 50 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6, delay: 0.2 }}
-            whileHover={{ y: -10, scale: 1.02 }}
-            className="group relative p-8 bg-card/80 backdrop-blur-md rounded-3xl border border-border/50 hover:border-accent/50 transition-all shadow-xl hover:shadow-2xl hover:shadow-accent/20"
-          >
-            <div className="absolute inset-0 bg-gradient-to-br from-accent/10 to-transparent rounded-3xl opacity-0 group-hover:opacity-100 transition-opacity" />
-            
-            <div className="relative z-10 space-y-4">
-              <div className="w-16 h-16 bg-accent/20 backdrop-blur-sm rounded-2xl flex items-center justify-center group-hover:bg-accent/30 group-hover:scale-110 transition-all">
-                <Phone className="w-8 h-8 text-accent" />
-              </div>
-              
-              <div>
-                <h3 className="font-bold text-xl text-foreground mb-2">
-                  General Inquiries
-                </h3>
-                <p className="text-muted-foreground text-sm mb-4">
-                  Questions, collaborations, and general messages
-                </p>
-                <p className="text-accent font-medium break-all">
-                  {artistData.contact.email}
-                </p>
-                <p className="text-muted-foreground text-sm mt-2">
-                  {artistData.contact.phone}
-                </p>
-              </div>
-            </div>
-          </motion.a>
-        </div>
+        </motion.div>
         
         {/* Location Info */}
         <motion.div
@@ -151,11 +80,11 @@ export function ContactSection() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.8, delay: 0.4 }}
-            className="text-center"
+            className="text-center mt-8"
         >
             <div className="inline-flex items-center gap-3 px-6 py-3 bg-card/80 backdrop-blur-md rounded-full border border-border/50">
                 <MapPin className="w-5 h-5 text-accent" />
-                <span className="text-foreground font-medium">Based in Nairobi, Kenya</span>
+                <span className="text-foreground font-medium">Based in {artistData.contact.location}</span>
             </div>
         </motion.div>
       </div>
