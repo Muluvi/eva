@@ -1,3 +1,4 @@
+
 'use client';
 
 import Link from 'next/link';
@@ -18,8 +19,8 @@ export function Header() {
 
   const navItems = [
     { href: '#biography', label: 'Biography' },
-    { href: '#sophomore-album', label: 'Music & Connection' },
     { href: '#videos', label: 'Videos' },
+    { href: '#sophomore-album', label: 'Music & Connection' },
     { href: '#services', label: 'Services' },
     { href: '#contact', label: 'Contact' },
   ];
@@ -41,15 +42,19 @@ export function Header() {
           : 'bg-transparent'
       )}
     >
-      <div className="container mx-auto flex h-20 items-center justify-center px-4 md:px-6">
-        <nav className="hidden md:flex items-center gap-6">
+      <div className="container mx-auto flex h-20 items-center justify-between px-4 md:px-6">
+        <div className="md:flex-1">
+          {/* Logo could go here */}
+        </div>
+
+        <nav className="hidden md:flex items-center gap-6 justify-center">
           {navItems.map((item) => (
             <Link
               key={item.href}
               href={item.href}
               className={cn(
                 'text-sm font-medium transition-colors hover:text-primary',
-                'text-white/90 hover:text-white'
+                showHeaderBg ? 'text-foreground/80 hover:text-primary' : 'text-white/90 hover:text-white'
               )}
               style={{ textShadow: showHeaderBg ? 'none' : '1px 1px 4px rgba(0,0,0,0.7)'}}
             >
@@ -58,20 +63,22 @@ export function Header() {
           ))}
         </nav>
 
-        <div className="flex md:hidden items-center gap-2">
+        <div className="flex md:hidden flex-1 items-center justify-end gap-2">
           <Button
             variant="ghost"
             size="icon"
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
             className={cn(
               'transition-colors',
-              'text-white hover:bg-white/10'
+              showHeaderBg ? 'text-foreground hover:bg-muted' : 'text-white hover:bg-white/10'
             )}
             aria-label="Toggle menu"
           >
             {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
           </Button>
         </div>
+        <div className="hidden md:flex flex-1 justify-end" />
+
       </div>
 
       {mobileMenuOpen && (

@@ -4,7 +4,6 @@
 import { HeroSection } from '@/components/hero-section';
 import { BiographySection } from '@/components/biography-section';
 import { DiscographySection } from '@/components/discography-section';
-import { SingleVideoSection } from '@/components/video-section';
 import { ServicesSection } from '@/components/services-section';
 import { ContactSection } from '@/components/contact-section';
 import { Footer } from '@/components/footer';
@@ -13,6 +12,7 @@ import { motion } from 'framer-motion';
 import { artistData } from '@/lib/data';
 import { Separator } from '@/components/ui/separator';
 import { ParallaxSection } from '@/components/parallax-section';
+import { VideoGallerySection } from '@/components/video-gallery-section';
 
 function TestamentOfFaithSection() {
     return (
@@ -51,19 +51,15 @@ export default function Home() {
       <Header />
       <main>
         <HeroSection />
-        <SingleVideoSection videoId="VjxyMDtmWgg" />
-        <SectionSeparator />
         <BiographySection />
+        <VideoGallerySection />
         <ParallaxSection imageId="parallax-2" />
-        <SingleVideoSection videoId="wmtenin689Y" />
         <SectionSeparator />
         <TestamentOfFaithSection />
         <SectionSeparator />
         <DiscographySection />
-        <SingleVideoSection videoId="fFGvWgeHDzk" />
         <SectionSeparator />
         <ServicesSection />
-        <SingleVideoSection videoId="gcBIZUwD1lI" />
         <SectionSeparator />
         <ContactSection />
       </main>
