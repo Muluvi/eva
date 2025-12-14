@@ -17,10 +17,10 @@ export const artistData = {
     },
     achievements: [],
     streamingPlatforms: [
-      { name: 'Spotify', url: 'https://open.spotify.com/album/2Khx0oRPE3h6VKjHN6ej0d', icon: 'Spotify', logo: 'https://res.cloudinary.com/da5j0zjok/image/upload/v1764344747/Spotify_Full_Logo_RGB_Green_aphxmv.png', color: '#1DB954' },
-      { name: 'Apple Music', url: 'https://music.apple.com/us/album/beauty-for-ashes/1351878781', icon: 'Apple', logo: 'https://res.cloudinary.com/da5j0zjok/image/upload/v1764345023/Apple_Music_Symbol_11_rbf2em.png', color: '#FA233B' },
-      { name: 'SoundCloud', url: 'https://m.soundcloud.com/evanyangasi', icon: 'Soundcloud', logo: '', color: '#FF5500' },
-      { name: 'YouTube', url: 'https://youtube.com/@evanyangasimusic', icon: 'Youtube', logo: 'https://res.cloudinary.com/da5j0zjok/image/upload/v1764351542/YouTube_Logo_1_q3s9tb.png', color: '#FF0000' },
+      { name: 'Spotify', url: 'https://open.spotify.com/album/2Khx0oRPE3h6VKjHN6ej0d', icon: 'Spotify' },
+      { name: 'Apple Music', url: 'https://music.apple.com/us/album/beauty-for-ashes/1351878781', icon: 'Apple' },
+      { name: 'SoundCloud', url: 'https://m.soundcloud.com/evanyangasi', icon: 'Soundcloud' },
+      { name: 'YouTube', url: 'https://youtube.com/@evanyangasimusic', icon: 'Youtube' },
     ],
     socialMedia: [
         { name: 'Instagram', url: 'https://instagram.com/evanyangasimusic', icon: 'Instagram' as IconName },
