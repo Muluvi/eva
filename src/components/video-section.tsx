@@ -22,8 +22,8 @@ export function SingleVideoSection({ videoId }: SingleVideoSectionProps) {
   if (!thumbnail) return null;
 
   return (
-    <section id="videos" className="bg-background/5 relative overflow-hidden">
-      <div className="container mx-auto px-4 md:px-6 relative z-10 py-12 md:py-16">
+    <section id="videos" className="bg-background relative overflow-hidden py-12 md:py-16">
+      <div className="container mx-auto px-4 md:px-6 relative z-10">
         <motion.div
           initial={{ opacity: 0, y: 50 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -32,7 +32,7 @@ export function SingleVideoSection({ videoId }: SingleVideoSectionProps) {
           className="group relative max-w-4xl mx-auto"
         >
           {playingVideo === video.id ? (
-            <div className="relative aspect-video rounded-2xl overflow-hidden shadow-2xl">
+            <div className="relative aspect-video rounded-2xl overflow-hidden shadow-2xl shadow-black/30">
               <iframe
                 src={`https://www.youtube.com/embed/${video.id}?autoplay=1`}
                 title={video.title}
@@ -44,23 +44,23 @@ export function SingleVideoSection({ videoId }: SingleVideoSectionProps) {
           ) : (
             <div
               onClick={() => setPlayingVideo(video.id)}
-              className="relative aspect-video rounded-2xl overflow-hidden cursor-pointer bg-card shadow-xl hover:shadow-2xl hover:shadow-accent/20 transition-all border border-border hover:border-accent"
+              className="relative aspect-video rounded-2xl overflow-hidden cursor-pointer bg-card shadow-xl hover:shadow-2xl hover:shadow-accent/20 transition-all border-2 border-transparent hover:border-accent/50"
             >
               <Image
                 src={thumbnail.imageUrl}
                 alt={video.title}
                 data-ai-hint={thumbnail.imageHint}
                 fill
-                className="object-cover group-hover:scale-110 transition-transform duration-500"
+                className="object-cover group-hover:scale-105 transition-transform duration-500"
                 sizes="(max-width: 768px) 100vw, (max-width: 1024px) 896px, 50vw"
-                quality={90}
+                quality={95}
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent" />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/40 to-transparent" />
               <div className="absolute inset-0 flex items-center justify-center">
                 <motion.div
                   whileHover={{ scale: 1.1 }}
                   whileTap={{ scale: 0.95 }}
-                  className="w-16 h-16 md:w-20 md:h-20 bg-primary/90 backdrop-blur-sm rounded-full flex items-center justify-center group-hover:bg-accent transition-all shadow-2xl"
+                  className="w-16 h-16 md:w-20 md:h-20 bg-primary/80 backdrop-blur-sm rounded-full flex items-center justify-center group-hover:bg-accent transition-all shadow-2xl"
                 >
                   <Play className="w-8 h-8 md:w-10 md:h-10 text-primary-foreground ml-1 group-hover:text-accent-foreground" fill="currentColor" />
                 </motion.div>
@@ -74,8 +74,8 @@ export function SingleVideoSection({ videoId }: SingleVideoSectionProps) {
             </div>
           )}
 
-          <div className="mt-4 space-y-2 text-center">
-            <h3 className="text-lg font-bold font-headline text-foreground group-hover:text-accent transition-colors">
+          <div className="mt-6 space-y-2 text-center">
+            <h3 className="text-xl font-bold font-headline text-foreground group-hover:text-primary transition-colors">
               {video.title}
             </h3>
           </div>

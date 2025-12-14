@@ -33,13 +33,13 @@ export function ParallaxSection({ imageId }: ParallaxSectionProps) {
             data-ai-hint={image.imageHint}
             fill
             className="object-cover"
-            quality={90}
+            quality={100}
             sizes="100vw"
           />
         </motion.div>
       </div>
-       <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent" />
-       <div className="absolute inset-0 bg-gradient-to-b from-black/50 to-transparent" />
+       <div className="absolute inset-0 bg-gradient-to-t from-background/80 to-transparent" />
+       <div className="absolute inset-0 bg-gradient-to-b from-background/80 to-transparent" />
     </section>
   );
 }

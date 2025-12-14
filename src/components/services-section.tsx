@@ -6,6 +6,7 @@ import { motion } from 'framer-motion';
 import { Mic2, MessageSquare, Music2 } from 'lucide-react';
 import { artistData } from '@/lib/data';
 import Link from 'next/link';
+import { Button } from '@/components/ui/button';
 import {
   Carousel,
   CarouselContent,
@@ -27,7 +28,7 @@ export function ServicesSection() {
   );
 
   return (
-    <section id="services" className="bg-background relative overflow-hidden">
+    <section id="services" className="bg-background relative overflow-hidden py-12 md:py-24">
       {/* Background Pattern */}
       <div className="absolute inset-0 opacity-5">
         <div className="absolute inset-0" style={{
@@ -43,12 +44,12 @@ export function ServicesSection() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.8 }}
-          className="text-center mb-8"
+          className="text-center mb-12"
         >
           <h2 className="font-headline text-4xl md:text-6xl font-bold text-primary">
             Ministry Services
           </h2>
-          <p className="text-xl text-muted-foreground max-w-2xl mx-auto mt-2">
+          <p className="text-xl text-muted-foreground max-w-2xl mx-auto mt-4">
             Available for worship leading, speaking engagements, and special performances
           </p>
           <div className="w-24 h-1 bg-accent mx-auto mt-6" />
@@ -80,7 +81,7 @@ export function ServicesSection() {
                       <div
                         className="group relative h-full"
                       >
-                        <div className="relative p-8 bg-gradient-to-br from-card to-card/50 rounded-3xl border border-border group-hover:border-primary/50 transition-all shadow-lg group-hover:shadow-2xl overflow-hidden h-full flex flex-col">
+                        <div className="relative p-8 bg-gradient-to-br from-card to-card/50 rounded-3xl border border-border group-hover:border-primary/50 transition-all shadow-lg group-hover:shadow-2xl group-hover:shadow-accent/10 overflow-hidden h-full flex flex-col">
                           {/* Background Gradient */}
                           <div className="absolute inset-0 bg-gradient-to-br from-primary/5 via-transparent to-accent/5 opacity-0 group-hover:opacity-100 transition-opacity" />
 
@@ -129,12 +130,9 @@ export function ServicesSection() {
           <p className="text-lg text-muted-foreground mb-6">
             Interested in booking Eva for your event?
           </p>
-          <Link
-            href="#contact"
-            className="inline-block px-8 py-4 bg-primary text-primary-foreground rounded-full font-semibold text-lg hover:bg-primary/90 transition-all shadow-lg hover:shadow-xl"
-          >
-            Get in Touch
-          </Link>
+          <Button asChild size="lg" className="rounded-full font-semibold text-lg shadow-lg hover:shadow-xl hover:shadow-accent/20 transition-all hover:scale-105">
+            <Link href="#contact">Get in Touch</Link>
+          </Button>
         </motion.div>
       </div>
     </section>

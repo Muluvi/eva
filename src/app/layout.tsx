@@ -4,6 +4,7 @@ import { ThemeProvider } from '@/components/theme-provider';
 import { Toaster } from '@/components/ui/toaster';
 import { ScrollProgress } from '@/components/scroll-progress';
 import { Alegreya } from 'next/font/google';
+import { FloatingBookingButton } from '@/components/floating-booking-button';
 
 const alegreya = Alegreya({
   subsets: ['latin'],
@@ -38,6 +39,7 @@ export default function RootLayout({
         >
           <ScrollProgress />
           {children}
+          <FloatingBookingButton />
           <Toaster />
         </ThemeProvider>
       </body>

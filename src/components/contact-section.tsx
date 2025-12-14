@@ -11,7 +11,7 @@ export function ContactSection() {
     const contactImage = getPlaceholderImage('contact-bg');
 
   return (
-    <section id="contact" className="relative overflow-hidden">
+    <section id="contact" className="relative overflow-hidden bg-background">
       {/* Background Image */}
       {contactImage && (
         <div className="absolute inset-0">
@@ -23,7 +23,7 @@ export function ContactSection() {
             className="object-cover"
             quality={90}
             />
-            <div className="absolute inset-0 bg-gradient-to-b from-black/80 via-black/70 to-black/80" />
+            <div className="absolute inset-0 bg-gradient-to-b from-background via-background/70 to-background" />
             <div className="absolute inset-0 bg-gradient-to-r from-primary/30 via-transparent to-accent/30 opacity-50" />
         </div>
       )}
@@ -37,10 +37,10 @@ export function ContactSection() {
           transition={{ duration: 0.8 }}
           className="text-center mb-8"
         >
-          <h2 className="font-headline text-4xl md:text-6xl font-bold text-white mb-4">
+          <h2 className="font-headline text-4xl md:text-6xl font-bold text-primary mb-4">
             Get In Touch
           </h2>
-          <p className="text-xl text-white/80 max-w-2xl mx-auto">
+          <p className="text-xl text-foreground/80 max-w-2xl mx-auto">
             Let's connect for bookings, press inquiries, or general questions
           </p>
           <div className="w-24 h-1 bg-accent mx-auto mt-6" />
@@ -56,7 +56,7 @@ export function ContactSection() {
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
             whileHover={{ y: -10, scale: 1.02 }}
-            className="group relative p-8 bg-white/10 backdrop-blur-md rounded-3xl border border-white/20 hover:border-accent/50 transition-all shadow-2xl"
+            className="group relative p-8 bg-card/80 backdrop-blur-md rounded-3xl border border-border/50 hover:border-accent/50 transition-all shadow-xl hover:shadow-2xl hover:shadow-accent/20"
           >
             <div className="absolute inset-0 bg-gradient-to-br from-accent/10 to-transparent rounded-3xl opacity-0 group-hover:opacity-100 transition-opacity" />
             
@@ -66,10 +66,10 @@ export function ContactSection() {
               </div>
               
               <div>
-                <h3 className="font-bold text-xl text-white mb-2">
+                <h3 className="font-bold text-xl text-foreground mb-2">
                   Booking Inquiries
                 </h3>
-                <p className="text-white/70 text-sm mb-4">
+                <p className="text-muted-foreground text-sm mb-4">
                   Book Eva for your event, conference, or service
                 </p>
                 <p className="text-accent font-medium break-all">
@@ -87,7 +87,7 @@ export function ContactSection() {
             viewport={{ once: true }}
             transition={{ duration: 0.6, delay: 0.1 }}
             whileHover={{ y: -10, scale: 1.02 }}
-            className="group relative p-8 bg-white/10 backdrop-blur-md rounded-3xl border border-white/20 hover:border-accent/50 transition-all shadow-2xl"
+            className="group relative p-8 bg-card/80 backdrop-blur-md rounded-3xl border border-border/50 hover:border-accent/50 transition-all shadow-xl hover:shadow-2xl hover:shadow-accent/20"
           >
             <div className="absolute inset-0 bg-gradient-to-br from-accent/10 to-transparent rounded-3xl opacity-0 group-hover:opacity-100 transition-opacity" />
             
@@ -97,10 +97,10 @@ export function ContactSection() {
               </div>
               
               <div>
-                <h3 className="font-bold text-xl text-white mb-2">
+                <h3 className="font-bold text-xl text-foreground mb-2">
                   Press & Media
                 </h3>
-                <p className="text-white/70 text-sm mb-4">
+                <p className="text-muted-foreground text-sm mb-4">
                   Media inquiries, interviews, and press materials
                 </p>
                 <p className="text-accent font-medium break-all">
@@ -118,7 +118,7 @@ export function ContactSection() {
             viewport={{ once: true }}
             transition={{ duration: 0.6, delay: 0.2 }}
             whileHover={{ y: -10, scale: 1.02 }}
-            className="group relative p-8 bg-white/10 backdrop-blur-md rounded-3xl border border-white/20 hover:border-accent/50 transition-all shadow-2xl"
+            className="group relative p-8 bg-card/80 backdrop-blur-md rounded-3xl border border-border/50 hover:border-accent/50 transition-all shadow-xl hover:shadow-2xl hover:shadow-accent/20"
           >
             <div className="absolute inset-0 bg-gradient-to-br from-accent/10 to-transparent rounded-3xl opacity-0 group-hover:opacity-100 transition-opacity" />
             
@@ -128,16 +128,16 @@ export function ContactSection() {
               </div>
               
               <div>
-                <h3 className="font-bold text-xl text-white mb-2">
+                <h3 className="font-bold text-xl text-foreground mb-2">
                   General Inquiries
                 </h3>
-                <p className="text-white/70 text-sm mb-4">
+                <p className="text-muted-foreground text-sm mb-4">
                   Questions, collaborations, and general messages
                 </p>
                 <p className="text-accent font-medium break-all">
                   {artistData.contact.email}
                 </p>
-                <p className="text-white/70 text-sm mt-2">
+                <p className="text-muted-foreground text-sm mt-2">
                   {artistData.contact.phone}
                 </p>
               </div>
@@ -153,9 +153,9 @@ export function ContactSection() {
             transition={{ duration: 0.8, delay: 0.4 }}
             className="text-center"
         >
-            <div className="inline-flex items-center gap-3 px-6 py-3 bg-white/10 backdrop-blur-md rounded-full border border-white/20">
+            <div className="inline-flex items-center gap-3 px-6 py-3 bg-card/80 backdrop-blur-md rounded-full border border-border/50">
                 <MapPin className="w-5 h-5 text-accent" />
-                <span className="text-white font-medium">Based in Nairobi, Kenya</span>
+                <span className="text-foreground font-medium">Based in Nairobi, Kenya</span>
             </div>
         </motion.div>
       </div>
