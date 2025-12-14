@@ -51,9 +51,9 @@ export default function Home() {
       <Header />
       <main>
         <HeroSection />
-        <BiographySection />
-        <SectionSeparator />
         <SingleVideoSection videoId="VjxyMDtmWgg" />
+        <SectionSeparator />
+        <BiographySection />
         <SectionSeparator />
         <ParallaxSection imageId="parallax-2" />
         <SectionSeparator />
