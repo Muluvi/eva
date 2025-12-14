@@ -1,4 +1,3 @@
-
 'use client';
 
 import Link from 'next/link';
@@ -19,10 +18,9 @@ export function Header() {
 
   const navItems = [
     { href: '#biography', label: 'Biography' },
-    { href: '#sophomore-album', label: 'Music' },
+    { href: '#sophomore-album', label: 'Music & Connection' },
     { href: '#videos', label: 'Videos' },
     { href: '#services', label: 'Services' },
-    { href: '#connect', label: 'Connect' },
     { href: '#contact', label: 'Contact' },
   ];
 

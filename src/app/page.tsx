@@ -1,10 +1,8 @@
-
 import { HeroSection } from '@/components/hero-section';
 import { BiographySection } from '@/components/biography-section';
 import { DiscographySection } from '@/components/discography-section';
 import { SingleVideoSection } from '@/components/video-section';
 import { ServicesSection } from '@/components/services-section';
-import { ConnectSection } from '@/components/connect-section';
 import { ContactSection } from '@/components/contact-section';
 import { Footer } from '@/components/footer';
 import { Header } from '@/components/header';
@@ -23,7 +21,6 @@ export default function Home() {
         <SingleVideoSection videoId="wmtenin689Y" />
         <ServicesSection />
         <ParallaxSection imageId="parallax-2" />
-        <ConnectSection />
         <SingleVideoSection videoId="fFGvWgeHDzk" />
         <ContactSection />
       </main>

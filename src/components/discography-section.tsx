@@ -1,4 +1,3 @@
-
 "use client";
 
 import React, { useState } from 'react';
@@ -33,15 +32,15 @@ export function DiscographySection() {
                     className="text-center mb-8"
                 >
                     <h2 className="font-headline text-4xl md:text-6xl font-bold text-primary mb-4">
-                        Sophomore Album
+                        Music &amp; Connection
                     </h2>
                     <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
-                        A collection of worship and testimony through music
+                        A collection of worship and testimony through music. Stream my music and follow my journey.
                     </p>
                     <div className="w-24 h-1 bg-accent mx-auto mt-6" />
                 </motion.div>
 
-                <div className="grid grid-cols-2 md:grid-cols-2 lg:grid-cols-4 gap-6 md:gap-8">
+                <div className="grid grid-cols-2 md:grid-cols-2 lg:grid-cols-4 gap-6 md:gap-8 mb-16">
                     {artistData.discography.map((album, index) => {
                         const image = getPlaceholderImage(album.id);
                         if (!image) return null;
@@ -57,7 +56,7 @@ export function DiscographySection() {
                                 transition={{ duration: 0.5, delay: index * 0.1 }}
                                 layoutId={`album-card-${album.id}`}
                             >
-                                <div className="relative aspect-square">
+                                <motion.div className="relative aspect-square" whileHover={{ scale: 1.05 }} transition={{ duration: 0.3 }}>
                                     <Image
                                         src={image.imageUrl}
                                         alt={image.description}
@@ -65,6 +64,7 @@ export function DiscographySection() {
                                         fill
                                         className="object-cover transition-transform duration-500 group-hover:scale-110"
                                         sizes="(max-width: 768px) 50vw, (max-width: 1024px) 50vw, 25vw"
+                                        quality={95}
                                     />
                                     <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent flex items-end p-4">
                                         <div className="text-white">
@@ -75,11 +75,49 @@ export function DiscographySection() {
                                     <div className="absolute top-3 right-3 bg-white/10 backdrop-blur-sm p-2 rounded-full opacity-0 group-hover:opacity-100 transition-opacity translate-y-2 group-hover:translate-y-0">
                                         <Play className="w-5 h-5 text-white" />
                                     </div>
-                                </div>
+                                </motion.div>
                             </MotionCard>
                         )
                     })}
                 </div>
+
+                 {/* Social Media */}
+                <motion.div
+                    initial={{ opacity: 0, y: 30 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true }}
+                    transition={{ duration: 0.8, delay: 0.4 }}
+                >
+                    <h3 className="text-2xl font-bold font-headline text-foreground text-center mb-8">
+                        Follow My Journey
+                    </h3>
+                    <div className="flex flex-wrap justify-center gap-6">
+                        {artistData.socialMedia.map((social, idx) => {
+                        const Icon = Icons[social.icon as IconName];
+                        return (
+                            <motion.a
+                            key={social.name}
+                            href={social.url}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            aria-label={`Follow on ${social.name}`}
+                            initial={{ opacity: 0, scale: 0.8 }}
+                            whileInView={{ opacity: 1, scale: 1 }}
+                            viewport={{ once: true }}
+                            transition={{ duration: 0.5, delay: idx * 0.1 }}
+                            whileHover={{ scale: 1.1, y: -5 }}
+                            whileTap={{ scale: 0.95 }}
+                            className="group relative p-4 bg-gradient-to-br from-card to-secondary/50 rounded-full border border-border/50 hover:border-accent transition-all shadow-lg hover:shadow-xl hover:shadow-accent/20 h-20 w-20 flex items-center justify-center"
+                            >
+                            <Icon className={`w-10 h-10 text-foreground/80 group-hover:text-accent transition-colors ${social.icon === 'Tiktok' ? 'text-foreground/80' : ''}`} />
+
+                            {/* Hover Glow Effect */}
+                            <div className="absolute inset-0 bg-accent/10 rounded-full blur-xl opacity-0 group-hover:opacity-100 transition-opacity -z-10" />
+                            </motion.a>
+                        );
+                        })}
+                    </div>
+                </motion.div>
 
                 <AnimatePresence>
                     {selectedAlbum && (

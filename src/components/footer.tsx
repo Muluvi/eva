@@ -1,4 +1,3 @@
-
 'use client';
 
 import { motion } from 'framer-motion';
@@ -10,7 +9,7 @@ import { Icons, IconName } from './icons';
 export function Footer() {
   const navItems = [
     { href: '#biography', label: 'Biography' },
-    { href: '#sophomore-album', label: 'Music' },
+    { href: '#sophomore-album', label: 'Music & Connection' },
     { href: '#videos', label: 'Videos' },
     { href: '#contact', label: 'Contact' },
   ];
