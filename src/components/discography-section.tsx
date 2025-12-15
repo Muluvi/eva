@@ -79,7 +79,7 @@ export function DiscographySection() {
                     
                     <Separator className="my-12 bg-border/50" />
 
-                    <div className="text-center space-y-6">
+                    <div className="text-center space-y-2">
                         <p className="text-lg text-muted-foreground">
                             Click to Follow Eva Nyangasi and interact on...
                         </p>
@@ -90,4 +90,3 @@ export function DiscographySection() {
         </section>
     );
 }
-
