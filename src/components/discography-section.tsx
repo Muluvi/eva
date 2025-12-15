@@ -7,6 +7,7 @@ import Image from 'next/image';
 import { getPlaceholderImage } from '@/lib/placeholder-images';
 import { Icons, IconName } from './icons';
 import { Separator } from './ui/separator';
+import { ScrollingLogos } from './scrolling-logos';
 
 export function DiscographySection() {
     const albumImage = getPlaceholderImage('album-1');
@@ -80,26 +81,11 @@ export function DiscographySection() {
                         <p className="text-lg text-muted-foreground">
                             Click to Follow Eva Nyangasi and interact on...
                         </p>
-                        <div className="flex justify-center items-center gap-6 pt-2">
-                            {socialPlatforms.map((platform) => {
-                                const Icon = Icons[platform.icon as IconName];
-                                return (
-                                    <a
-                                        key={platform.name}
-                                        href={platform.url}
-                                        target="_blank"
-                                        rel="noopener noreferrer"
-                                        className="transform transition-transform hover:scale-110"
-                                        aria-label={`Follow on ${platform.name}`}
-                                    >
-                                        <Icon className="h-10 text-foreground" />
-                                    </a>
-                                );
-                            })}
-                        </div>
+                        <ScrollingLogos items={socialPlatforms} />
                     </div>
                 </motion.div>
             </div>
         </section>
     );
 }
+

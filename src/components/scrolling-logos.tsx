@@ -59,3 +59,4 @@ export function ScrollingLogos({ items }: ScrollingLogosProps) {
     </div>
   );
 }
+
