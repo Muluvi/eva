@@ -90,16 +90,16 @@ export function DiscographySection() {
                             whileInView={{ opacity: 1, y: 0 }}
                             viewport={{ once: true, margin: '-100px' }}
                             transition={{ duration: 0.8, delay: 0.4 }}
-                            className="md:w-1/2 p-8 md:p-12 text-center flex flex-col justify-center items-center">
+                            className="md:w-1/2 p-6 md:p-10 text-center flex flex-col justify-center items-center">
                             <h3 className="font-headline text-3xl font-bold text-primary">{sophomoreAlbum.title}</h3>
-                            <p className="text-muted-foreground mt-1 mb-6">{sophomoreAlbum.year}</p>
-                            <Button asChild size="lg" className="rounded-full font-semibold text-lg shadow-lg hover:shadow-xl hover:shadow-primary/20 transition-all hover:scale-105 group bg-primary text-primary-foreground h-14 px-10">
+                            <p className="text-muted-foreground mt-1 mb-4">{sophomoreAlbum.year}</p>
+                            <Button asChild className="rounded-full font-semibold shadow-lg hover:shadow-xl hover:shadow-primary/20 transition-all hover:scale-105 group bg-primary text-primary-foreground h-12 px-8">
                                <a href={artistData.fanEngagement.url} target="_blank" rel="noopener noreferrer">
                                    <span>Stream 'Beauty for Ashes'</span>
                                    <ArrowRight className="w-5 h-5 ml-2 transition-transform group-hover:translate-x-1" />
                                </a>
                            </Button>
-                           <div className="mt-6 flex justify-center items-center gap-6">
+                           <div className="mt-8 flex justify-center items-center gap-6">
                                 {artistData.streamingPlatforms.map((item, index) => {
                                     const Icon = Icons[item.icon as IconName];
                                     return (
@@ -116,7 +116,7 @@ export function DiscographySection() {
                                             whileHover={{ scale: 1.1, y: -5 }}
                                             className="text-foreground/80 hover:text-primary"
                                         >
-                                            <Icon className="h-10 w-auto object-contain" />
+                                            <Icon className="h-12 w-auto object-contain" />
                                         </motion.a>
                                     );
                                 })}
@@ -166,7 +166,7 @@ export function DiscographySection() {
                                         whileHover={{ scale: 1.1, y: -5 }}
                                         className="text-foreground/80 hover:text-primary"
                                     >
-                                        <Icon className="h-12 w-auto object-contain" />
+                                        <Icon className="h-14 w-auto object-contain" />
                                     </motion.a>
                                 );
                             })}
