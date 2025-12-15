@@ -25,6 +25,7 @@ export const Icons = {
   Apple: createLogoComponent("https://res.cloudinary.com/da5j0zjok/image/upload/v1765721099/Logo_1_trv9su.png", "Apple Music"),
   Spotify: createLogoComponent("https://storage.googleapis.com/pr-newsroom-wp/1/2018/11/Spotify_Logo_RGB_White.png", "Spotify"),
   Facebook: createLogoComponent("https://res.cloudinary.com/da5j0zjok/image/upload/v1765809831/Facebook_Logo_Secondary_2_klwznk.png", "Facebook"),
+  X: createLogoComponent("https://res.cloudinary.com/da5j0zjok/image/upload/v1765809831/x-logo-white_fe2yf1.png", "X"),
 };
 
 export type IconName = keyof typeof Icons;
