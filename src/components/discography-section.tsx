@@ -29,50 +29,52 @@ export function DiscographySection() {
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true, margin: '-100px' }}
                     transition={{ duration: 0.8 }}
-                    className="max-w-4xl mx-auto bg-card/50 backdrop-blur-sm p-8 rounded-3xl shadow-2xl border border-border/50"
+                    className="max-w-4xl mx-auto"
                 >
-                    <div className="grid md:grid-cols-2 gap-8 md:gap-12 items-center">
-                        {/* Album Art */}
-                        <div className="relative aspect-square rounded-2xl overflow-hidden shadow-lg">
-                           {albumImage && (
-                             <Image
-                                src={albumImage.imageUrl}
-                                alt={albumImage.description}
-                                data-ai-hint={albumImage.imageHint}
-                                fill
-                                className="object-cover"
-                                sizes="(max-width: 768px) 100vw, 50vw"
-                             />
-                           )}
-                        </div>
+                    <div className="bg-card/50 backdrop-blur-sm p-8 rounded-3xl shadow-2xl border border-border/50">
+                      <div className="grid md:grid-cols-2 gap-8 md:gap-12 items-center">
+                          {/* Album Art */}
+                          <div className="relative aspect-square rounded-2xl overflow-hidden shadow-lg">
+                            {albumImage && (
+                              <Image
+                                  src={albumImage.imageUrl}
+                                  alt={albumImage.description}
+                                  data-ai-hint={albumImage.imageHint}
+                                  fill
+                                  className="object-cover"
+                                  sizes="(max-width: 768px) 100vw, 50vw"
+                              />
+                            )}
+                          </div>
 
-                        {/* Content */}
-                        <div className="text-center md:text-left space-y-6">
-                            <h2 className="font-headline text-4xl md:text-5xl font-bold text-primary">
-                                Beauty for Ashes
-                            </h2>
-                            <p className="text-lg text-muted-foreground">
-                                Stream the album now on your favorite platform.
-                            </p>
+                          {/* Content */}
+                          <div className="text-center md:text-left space-y-6">
+                              <h2 className="font-headline text-4xl md:text-5xl font-bold text-primary">
+                                  Beauty for Ashes
+                              </h2>
+                              <p className="text-lg text-muted-foreground">
+                                  Stream the album now on your favorite platform.
+                              </p>
 
-                            <div className="flex justify-center md:justify-start items-center gap-6 pt-4">
-                                {streamingPlatforms.map((platform) => {
-                                    const Icon = Icons[platform.icon as IconName];
-                                    return (
-                                        <a
-                                            key={platform.name}
-                                            href={platform.url}
-                                            target="_blank"
-                                            rel="noopener noreferrer"
-                                            className="transform transition-transform hover:scale-110"
-                                            aria-label={`Listen on ${platform.name}`}
-                                        >
-                                            <Icon className="h-10 text-foreground" />
-                                        </a>
-                                    );
-                                })}
-                            </div>
-                        </div>
+                              <div className="flex justify-center md:justify-start items-center gap-6 pt-4">
+                                  {streamingPlatforms.map((platform) => {
+                                      const Icon = Icons[platform.icon as IconName];
+                                      return (
+                                          <a
+                                              key={platform.name}
+                                              href={platform.url}
+                                              target="_blank"
+                                              rel="noopener noreferrer"
+                                              className="transform transition-transform hover:scale-110"
+                                              aria-label={`Listen on ${platform.name}`}
+                                          >
+                                              <Icon className="h-10 text-foreground" />
+                                          </a>
+                                      );
+                                  })}
+                              </div>
+                          </div>
+                      </div>
                     </div>
                     
                     <Separator className="my-12 bg-border/50" />
