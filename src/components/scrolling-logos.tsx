@@ -20,7 +20,7 @@ const marqueeVariants = {
       x: {
         repeat: Infinity,
         repeatType: 'loop',
-        duration: 30, // Adjust duration for speed
+        duration: 15, // Faster duration
         ease: 'linear',
       },
     },
@@ -54,8 +54,8 @@ export function ScrollingLogos({ items }: ScrollingLogosProps) {
             );
         })}
       </motion.div>
-      <div className="absolute inset-y-0 left-0 w-24 bg-gradient-to-r from-secondary/30 to-transparent" />
-      <div className="absolute inset-y-0 right-0 w-24 bg-gradient-to-l from-secondary/30 to-transparent" />
+      <div className="absolute inset-y-0 left-0 w-32 bg-gradient-to-r from-secondary/30 to-transparent" />
+      <div className="absolute inset-y-0 right-0 w-32 bg-gradient-to-l from-secondary/30 to-transparent" />
     </div>
   );
 }
