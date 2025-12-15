@@ -2,7 +2,7 @@
 'use client';
 
 import * as React from 'react';
-import { motion } from 'framer-motion';
+import { motion, useMotionValue, useSpring, useTransform } from 'framer-motion';
 import { Mic2, MessageSquare, Music2 } from 'lucide-react';
 import { artistData } from '@/lib/data';
 import Link from 'next/link';
@@ -16,15 +16,89 @@ import {
 } from '@/components/ui/carousel';
 import Autoplay from 'embla-carousel-autoplay';
 
-export function ServicesSection() {
+const ServiceCard = ({ service }: { service: typeof artistData.services[0] }) => {
   const icons = {
     Mic2,
     MessageSquare,
     Music2,
   };
+  const Icon = icons[service.icon as keyof typeof icons];
 
+  const mouseX = useMotionValue(0);
+  const mouseY = useMotionValue(0);
+
+  const springX = useSpring(mouseX, { stiffness: 100, damping: 20 });
+  const springY = useSpring(mouseY, { stiffness: 100, damping: 20 });
+
+  const rotateX = useTransform(springY, [-0.5, 0.5], ['10deg', '-10deg']);
+  const rotateY = useTransform(springX, [-0.5, 0.5], ['-10deg', '10deg']);
+
+  const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
+    const rect = e.currentTarget.getBoundingClientRect();
+    const width = rect.width;
+    const height = rect.height;
+    const mouseX = e.clientX - rect.left;
+    const mouseY = e.clientY - rect.top;
+    const xPct = mouseX / width - 0.5;
+    const yPct = mouseY / height - 0.5;
+    mouseX.set(xPct);
+    mouseY.set(yPct);
+  };
+
+  const handleMouseLeave = () => {
+    mouseX.set(0);
+    mouseY.set(0);
+  };
+
+  return (
+    <motion.div
+      onMouseMove={handleMouseMove}
+      onMouseLeave={handleMouseLeave}
+      style={{
+        rotateY,
+        rotateX,
+        transformStyle: 'preserve-3d',
+      }}
+      className="group relative h-full w-full"
+    >
+      <div
+        style={{
+          transform: 'translateZ(75px)',
+          transformStyle: 'preserve-3d',
+        }}
+        className="relative p-8 bg-card/50 backdrop-blur-sm rounded-3xl border border-border/50 group-hover:border-accent/50 transition-all shadow-lg group-hover:shadow-2xl group-hover:shadow-accent/20 overflow-hidden h-full flex flex-col"
+      >
+        {/* Background Glow */}
+        <div className="absolute inset-0 bg-gradient-to-br from-primary/10 to-accent/10 opacity-0 group-hover:opacity-100 transition-opacity" />
+
+        {/* Icon */}
+        <div className="relative z-10 mb-6">
+          <div className="w-16 h-16 bg-gradient-to-br from-primary/10 to-accent/10 rounded-2xl flex items-center justify-center group-hover:from-primary/20 group-hover:to-accent/20 transition-all duration-300 ring-1 ring-inset ring-border/50">
+            <Icon className="w-8 h-8 text-primary group-hover:text-accent transition-colors" />
+          </div>
+        </div>
+
+        {/* Content */}
+        <div className="relative z-10 space-y-4 flex-grow">
+          <h3 className="font-headline text-2xl font-bold text-foreground">
+            {service.title}
+          </h3>
+          <p className="text-muted-foreground leading-relaxed">
+            {service.description}
+          </p>
+        </div>
+        
+        {/* Glow Effect */}
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-48 h-48 bg-primary rounded-full blur-3xl opacity-0 group-hover:opacity-20 transition-opacity duration-500" />
+      </div>
+    </motion.div>
+  );
+};
+
+
+export function ServicesSection() {
   const plugin = React.useRef(
-    Autoplay({ delay: 4000, stopOnInteraction: true })
+    Autoplay({ delay: 3000, stopOnInteraction: true })
   );
 
   return (
@@ -72,47 +146,13 @@ export function ServicesSection() {
             }}
           >
             <CarouselContent>
-              {artistData.services.map((service, idx) => {
-                const Icon = icons[service.icon as keyof typeof icons];
-
-                return (
-                  <CarouselItem key={idx} className="md:basis-1/2 lg:basis-1/3">
-                    <div className="p-1 h-full">
-                      <div
-                        className="group relative h-full"
-                      >
-                        <div className="relative p-8 bg-gradient-to-br from-card to-card/50 rounded-3xl border border-border group-hover:border-primary/50 transition-all shadow-lg group-hover:shadow-2xl group-hover:shadow-accent/10 overflow-hidden h-full flex flex-col">
-                          {/* Background Gradient */}
-                          <div className="absolute inset-0 bg-gradient-to-br from-primary/5 via-transparent to-accent/5 opacity-0 group-hover:opacity-100 transition-opacity" />
-
-                          {/* Icon */}
-                          <div className="relative z-10 mb-6">
-                            <div className="w-16 h-16 bg-primary/10 rounded-2xl flex items-center justify-center group-hover:bg-primary/20 group-hover:scale-110 transition-all">
-                              <Icon className="w-8 h-8 text-primary" />
-                            </div>
-                          </div>
-
-                          {/* Content */}
-                          <div className="relative z-10 space-y-4 flex-grow">
-                            <h3 className="font-headline text-2xl font-bold text-foreground">
-                              {service.title}
-                            </h3>
-                            <p className="text-muted-foreground leading-relaxed">
-                              {service.description}
-                            </p>
-                          </div>
-
-                          {/* Decorative Corner */}
-                          <div className="absolute top-0 right-0 w-32 h-32 bg-accent/10 rounded-bl-full opacity-0 group-hover:opacity-50 transition-opacity" />
-                        </div>
-
-                        {/* Glow Effect */}
-                        <div className="absolute inset-0 bg-primary/10 rounded-3xl blur-2xl opacity-0 group-hover:opacity-50 transition-opacity -z-10" />
-                      </div>
-                    </div>
-                  </CarouselItem>
-                );
-              })}
+              {artistData.services.map((service, idx) => (
+                <CarouselItem key={idx} className="md:basis-1/2 lg:basis-1/3">
+                  <div className="p-4" style={{ perspective: '1000px' }}>
+                    <ServiceCard service={service} />
+                  </div>
+                </CarouselItem>
+              ))}
             </CarouselContent>
             <CarouselPrevious className="hidden md:flex" />
             <CarouselNext className="hidden md:flex" />
