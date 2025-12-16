@@ -20,7 +20,7 @@ const marqueeVariants = {
       x: {
         repeat: Infinity,
         repeatType: 'loop',
-        duration: 15,
+        duration: 20,
         ease: 'linear',
       },
     },
@@ -33,31 +33,32 @@ export function ScrollingLogos({ items }: ScrollingLogosProps) {
   return (
     <div className="relative w-full overflow-hidden py-8 group">
         <motion.div
-            className="flex whitespace-nowrap"
+            className="flex whitespace-nowrap group-hover:[animation-play-state:paused]"
             variants={marqueeVariants}
             animate="animate"
         >
             {extendedItems.map((item, index) => {
                 const Icon = Icons[item.icon as IconName];
                 return (
-                    <a
+                    <motion.a
                         href={item.url}
                         key={`${item.name}-${index}`}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="flex-shrink-0 mx-6 flex items-center justify-center transition-all duration-300 transform group-hover:opacity-30 hover:!opacity-100 hover:scale-110"
+                        className="flex-shrink-0 mx-4 flex items-center justify-center transition-all duration-300 transform"
                         aria-label={item.name}
-                        style={{ height: '50px' }} 
+                        style={{ height: '60px' }} 
+                        whileHover={{ scale: 1.2, y: -5, transition: { type: 'spring', stiffness: 300 } }}
                     >
-                        <Icon className="h-full w-auto object-contain drop-shadow-xl transition-all duration-300 hover:drop-shadow-[0_0_8px_hsl(var(--accent))]" />
-                    </a>
+                        <Icon className="h-full w-auto object-contain drop-shadow-xl transition-all duration-300 hover:drop-shadow-[0_0_12px_hsl(var(--accent))]" />
+                    </motion.a>
                 );
             })}
         </motion.div>
         
         {/* Gradients for seamless loop */}
-        <div className="absolute inset-y-0 left-0 w-32 bg-gradient-to-r from-card/30 to-transparent" />
-        <div className="absolute inset-y-0 right-0 w-32 bg-gradient-to-l from-card/30 to-transparent" />
+        <div className="absolute inset-y-0 left-0 w-24 bg-gradient-to-r from-secondary/30 to-transparent" />
+        <div className="absolute inset-y-0 right-0 w-24 bg-gradient-to-l from-secondary/30 to-transparent" />
     </div>
   );
 }

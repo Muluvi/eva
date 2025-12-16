@@ -38,7 +38,11 @@ export function DiscographySection() {
                     >
                           <div className="grid md:grid-cols-2 gap-8 md:gap-12 items-center">
                               {/* Album Art */}
-                              <div className="relative aspect-square rounded-2xl overflow-hidden shadow-lg bg-black/20">
+                              <motion.div 
+                                className="relative aspect-square rounded-2xl overflow-hidden shadow-lg bg-black/20"
+                                style={{ transformStyle: 'preserve-3d' }}
+                                whileHover={{ scale: 1.05, rotateY: 10, transition: { type: 'spring', stiffness: 300 } }}
+                              >
                                 {albumImage && (
                                   <Image
                                       src={albumImage.imageUrl}
@@ -47,9 +51,10 @@ export function DiscographySection() {
                                       fill
                                       className="object-contain p-4"
                                       sizes="(max-width: 768px) 100vw, 50vw"
+                                      style={{ transform: 'translateZ(20px)' }}
                                   />
                                 )}
-                              </div>
+                              </motion.div>
 
                               {/* Content */}
                               <div className="text-center md:text-left space-y-6">
@@ -117,5 +122,3 @@ export function DiscographySection() {
         </section>
     );
 }
-
-    
