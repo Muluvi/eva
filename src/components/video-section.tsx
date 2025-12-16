@@ -37,7 +37,7 @@ export function SingleVideoSection({ video, isPlaying, onPlay, isPriority }: Sin
           className="group relative max-w-4xl mx-auto"
         >
           {isPlaying ? (
-            <div className="relative aspect-video rounded-2xl overflow-hidden shadow-2xl shadow-black/30">
+            <div className="relative aspect-video rounded-2xl overflow-hidden shadow-xl shadow-black/30">
               <iframe
                 src={`https://www.youtube.com/embed/${video.id}?autoplay=1`}
                 title={video.title}
@@ -50,7 +50,7 @@ export function SingleVideoSection({ video, isPlaying, onPlay, isPriority }: Sin
             <div
               ref={containerRef}
               onClick={onPlay}
-              className="relative aspect-video rounded-2xl overflow-hidden cursor-pointer bg-black shadow-xl hover:shadow-2xl hover:shadow-accent/20 transition-all border-2 border-transparent hover:border-accent/50"
+              className="relative aspect-video rounded-2xl overflow-hidden cursor-pointer bg-black shadow-xl hover:shadow-2xl hover:shadow-accent/10 transition-all border-2 border-transparent hover:border-accent/30"
             >
               <motion.div className="absolute inset-0" style={{ y }}>
                 <Image
@@ -67,11 +67,11 @@ export function SingleVideoSection({ video, isPlaying, onPlay, isPriority }: Sin
               <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/40 to-transparent" />
               <div className="absolute inset-0 flex items-center justify-center">
                 <motion.div
-                  whileHover={{ scale: 1.1 }}
+                  whileHover={{ scale: 1.1,boxShadow: '0 0 25px hsl(var(--accent))' }}
                   whileTap={{ scale: 0.95 }}
-                  className="w-20 h-20 bg-primary/80 backdrop-blur-sm rounded-full flex items-center justify-center group-hover:bg-accent transition-all shadow-2xl"
+                  className="w-16 h-16 md:w-20 md:h-20 bg-primary/70 backdrop-blur-sm rounded-full flex items-center justify-center group-hover:bg-accent transition-all shadow-lg"
                 >
-                  <Play className="w-10 h-10 text-primary-foreground ml-1 group-hover:text-accent-foreground" fill="currentColor" />
+                  <Play className="w-8 h-8 md:w-10 md:h-10 text-primary-foreground ml-1 group-hover:text-accent-foreground" style={{filter: 'drop-shadow(0 2px 3px rgba(0,0,0,0.4))'}} fill="currentColor" />
                 </motion.div>
               </div>
               <div className="absolute top-4 left-4">
@@ -79,7 +79,7 @@ export function SingleVideoSection({ video, isPlaying, onPlay, isPriority }: Sin
                   <Youtube className="w-6 h-6 text-white" fill="currentColor" />
                 </div>
               </div>
-              <div className="absolute inset-0 bg-accent/20 rounded-2xl blur-xl opacity-0 group-hover:opacity-50 transition-opacity" />
+              <div className="absolute inset-0 bg-accent/20 rounded-2xl blur-xl opacity-0 group-hover:opacity-30 transition-opacity" />
             </div>
           )}
 

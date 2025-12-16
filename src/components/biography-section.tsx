@@ -43,7 +43,7 @@ export function BiographySection() {
           transition={{ duration: 0.8 }}
           className="text-center mb-10 md:mb-16"
         >
-          <h2 className="font-headline text-4xl md:text-5xl font-bold text-primary mb-4">
+          <h2 className="font-headline text-4xl sm:text-5xl font-bold text-primary mb-4">
             About Eva
           </h2>
           <div className="w-24 h-1 bg-accent mx-auto" />
@@ -60,7 +60,7 @@ export function BiographySection() {
                 transition={{ duration: 0.8 }}
                 className="relative lg:col-span-2"
             >
-                <div className="relative aspect-[4/5] rounded-3xl overflow-hidden shadow-2xl transition-all duration-300 hover:shadow-accent/20 border-4 border-card/80">
+                <div className="relative aspect-[4/5] rounded-3xl overflow-hidden shadow-xl transition-all duration-300 hover:shadow-accent/20 border-2 border-card/60">
                 <Image
                     src={profileImage.imageUrl}
                     alt={profileImage.description}
