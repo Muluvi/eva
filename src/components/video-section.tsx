@@ -3,17 +3,18 @@
 
 import { motion, useScroll, useTransform } from 'framer-motion';
 import { Play, Youtube } from 'lucide-react';
-import { useState, useRef } from 'react';
+import { useRef } from 'react';
 import { artistData } from '@/lib/data';
 import Image from 'next/image';
 import { getPlaceholderImage } from '@/lib/placeholder-images';
 
 type SingleVideoSectionProps = {
   videoId: 'VjxyMDtmWgg' | 'wmtenin689Y' | 'fFGvWgeHDzk' | 'gcBIZUwD1lI';
+  currentlyPlayingVideo: string | null;
+  setCurrentlyPlayingVideo: (id: string | null) => void;
 };
 
-export function SingleVideoSection({ videoId }: SingleVideoSectionProps) {
-  const [playingVideo, setPlayingVideo] = useState<string | null>(null);
+export function SingleVideoSection({ videoId, currentlyPlayingVideo, setCurrentlyPlayingVideo }: SingleVideoSectionProps) {
   const video = artistData.videos.find(v => v.id === videoId);
 
   const containerRef = useRef<HTMLDivElement>(null);
@@ -29,8 +30,10 @@ export function SingleVideoSection({ videoId }: SingleVideoSectionProps) {
   const thumbnail = getPlaceholderImage(video.thumbnailId);
   if (!thumbnail) return null;
 
+  const isPlaying = currentlyPlayingVideo === video.id;
+
   return (
-    <section className="bg-background relative overflow-hidden py-12">
+    <section className="bg-background relative overflow-hidden py-12 md:py-16">
       <div className="container mx-auto px-4 md:px-6 relative z-10">
         <motion.div
           initial={{ opacity: 0, y: 30 }}
@@ -39,7 +42,7 @@ export function SingleVideoSection({ videoId }: SingleVideoSectionProps) {
           transition={{ duration: 0.6 }}
           className="group relative max-w-4xl mx-auto"
         >
-          {playingVideo === video.id ? (
+          {isPlaying ? (
             <div className="relative aspect-video rounded-2xl overflow-hidden shadow-2xl shadow-black/30">
               <iframe
                 src={`https://www.youtube.com/embed/${video.id}?autoplay=1`}
@@ -52,7 +55,7 @@ export function SingleVideoSection({ videoId }: SingleVideoSectionProps) {
           ) : (
             <div
               ref={containerRef}
-              onClick={() => setPlayingVideo(video.id)}
+              onClick={() => setCurrentlyPlayingVideo(video.id)}
               className="relative aspect-video rounded-2xl overflow-hidden cursor-pointer bg-black shadow-xl hover:shadow-2xl hover:shadow-accent/20 transition-all border-2 border-transparent hover:border-accent/50"
             >
               <motion.div className="absolute inset-0" style={{ y }}>

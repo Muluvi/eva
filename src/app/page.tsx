@@ -14,6 +14,7 @@ import { artistData } from '@/lib/data';
 import { Separator } from '@/components/ui/separator';
 import { ParallaxSection } from '@/components/parallax-section';
 import { SingleVideoSection } from '@/components/video-section';
+import { useState } from 'react';
 
 function TestamentOfFaithSection() {
     return (
@@ -47,26 +48,44 @@ function SectionSeparator() {
 
 
 export default function Home() {
+  const [currentlyPlayingVideo, setCurrentlyPlayingVideo] = useState<string | null>(null);
+
   return (
     <>
       <Header />
       <main>
         <HeroSection />
-        <SingleVideoSection videoId="VjxyMDtmWgg" />
+        <SingleVideoSection
+          videoId="VjxyMDtmWgg"
+          currentlyPlayingVideo={currentlyPlayingVideo}
+          setCurrentlyPlayingVideo={setCurrentlyPlayingVideo}
+        />
         <SectionSeparator />
         <BiographySection />
         <SectionSeparator />
         <ParallaxSection imageId="parallax-1" />
         <SectionSeparator />
-        <SingleVideoSection videoId="wmtenin689Y" />
+        <SingleVideoSection
+          videoId="wmtenin689Y"
+          currentlyPlayingVideo={currentlyPlayingVideo}
+          setCurrentlyPlayingVideo={setCurrentlyPlayingVideo}
+        />
         <SectionSeparator />
         <TestamentOfFaithSection />
         <SectionSeparator />
-        <SingleVideoSection videoId="fFGvWgeHDzk" />
+        <SingleVideoSection
+          videoId="fFGvWgeHDzk"
+          currentlyPlayingVideo={currentlyPlayingVideo}
+          setCurrentlyPlayingVideo={setCurrentlyPlayingVideo}
+        />
         <SectionSeparator />
         <DiscographySection />
         <SectionSeparator />
-        <SingleVideoSection videoId="gcBIZUwD1lI" />
+        <SingleVideoSection
+          videoId="gcBIZUwD1lI"
+          currentlyPlayingVideo={currentlyPlayingVideo}
+          setCurrentlyPlayingVideo={setCurrentlyPlayingVideo}
+        />
         <SectionSeparator />
         <ServicesSection />
         <SectionSeparator />
