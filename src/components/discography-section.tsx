@@ -9,6 +9,27 @@ import { Icons, IconName } from './icons';
 import { Separator } from './ui/separator';
 import React from 'react';
 
+const socialListContainerVariants = {
+  visible: {
+    transition: {
+      staggerChildren: 0.1,
+    },
+  },
+};
+
+const socialListItemVariants = {
+  hidden: { opacity: 0, y: 20 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: {
+      duration: 0.5,
+      ease: 'easeOut',
+    },
+  },
+};
+
+
 export function DiscographySection() {
     const albumImage = getPlaceholderImage('album-1');
     const streamingPlatforms = artistData.streamingPlatforms.filter(p => 
@@ -121,26 +142,35 @@ export function DiscographySection() {
                         <p className="text-lg text-muted-foreground">
                             Click to Follow Eva Nyangasi and interact on...
                         </p>
-                        <div className="bg-card/30 backdrop-blur-sm rounded-2xl border border-border/30 p-4 flex flex-col items-center space-y-2">
+                        <motion.div 
+                          initial="hidden"
+                          whileInView="visible"
+                          viewport={{ once: true, margin: '-50px' }}
+                          variants={socialListContainerVariants}
+                          className="bg-card/40 backdrop-blur-sm rounded-2xl border border-border/30 p-4 flex flex-col items-center space-y-2 ring-1 ring-inset ring-accent/10"
+                        >
                            {socialPlatforms.map((platform) => {
                              const Icon = Icons[platform.icon as IconName];
                              return (
-                                <a
+                                <motion.a
                                     key={platform.name}
                                     href={platform.url}
                                     target="_blank"
                                     rel="noopener noreferrer"
                                     className="group p-3 rounded-lg hover:bg-accent/10 transition-all duration-300 w-full flex justify-center"
                                     aria-label={`Follow on ${platform.name}`}
+                                    variants={socialListItemVariants}
+                                    whileTap={{ scale: 0.95 }}
                                 >
                                     <Icon className="h-10 w-24 object-contain drop-shadow-lg transition-all duration-300 group-hover:drop-shadow-[0_0_8px_hsl(var(--accent))] group-hover:scale-105" />
-                                </a>
+                                </motion.a>
                              )
                            })}
-                        </div>
+                        </motion.div>
                     </div>
                 </motion.div>
             </div>
         </section>
     );
 }
+
