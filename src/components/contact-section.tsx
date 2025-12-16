@@ -11,7 +11,7 @@ export function ContactSection() {
     const contactImage = getPlaceholderImage('contact-bg');
 
   return (
-    <section id="contact" className="relative overflow-hidden bg-background">
+    <section id="contact" className="relative overflow-hidden bg-background py-16 md:py-24">
       {/* Background Image */}
       {contactImage && (
         <div className="absolute inset-0">
@@ -28,7 +28,7 @@ export function ContactSection() {
         </div>
       )}
 
-      <div className="container mx-auto px-4 md:px-6 relative z-10 py-16 md:py-24">
+      <div className="container mx-auto px-4 md:px-6 relative z-10">
         {/* Section Header */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}

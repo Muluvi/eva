@@ -27,8 +27,8 @@ function TestamentOfFaithSection() {
                     transition={{ duration: 0.8 }}
                     className="max-w-3xl mx-auto text-center space-y-4 md:space-y-6"
                 >
-                    <h3 className="font-headline text-2xl md:text-3xl font-bold text-foreground flex items-center justify-center gap-3">
-                        <BookOpenText className="w-6 h-6 text-primary" />
+                    <h3 className="font-headline text-3xl md:text-4xl font-bold text-foreground flex items-center justify-center gap-3">
+                        <BookOpenText className="w-8 h-8 text-primary" />
                         A Testament of Faith
                     </h3>
                     <p className="text-muted-foreground leading-relaxed text-base md:text-lg">{artistData.biography.music}</p>
