@@ -35,7 +35,7 @@ export function DiscographySection() {
                     <motion.div
                         className="w-full bg-card/50 backdrop-blur-sm p-6 md:p-8 rounded-3xl shadow-2xl border border-border/50"
                     >
-                          <div className="grid md:grid-cols-2 gap-8 md:gap-12 items-center">
+                          <div className="grid md:grid-cols-2 gap-6 md:gap-12 items-center">
                               {/* Album Art */}
                               <motion.div 
                                 className="relative aspect-square rounded-2xl overflow-hidden shadow-lg bg-black/20"
@@ -56,15 +56,15 @@ export function DiscographySection() {
                               </motion.div>
 
                               {/* Content */}
-                              <div className="text-center md:text-left space-y-4 md:space-y-6">
+                              <div className="text-center md:text-left space-y-3 md:space-y-4">
                                   <h2 className="font-headline text-4xl md:text-5xl font-bold text-primary">
                                       Beauty for Ashes
                                   </h2>
-                                  <p className="text-lg text-muted-foreground">
+                                  <p className="text-base md:text-lg text-muted-foreground">
                                       Stream the album now on your favorite platform.
                                   </p>
 
-                                  <div className="flex justify-center md:justify-start items-center gap-6 pt-2">
+                                  <div className="flex justify-center md:justify-start items-center gap-4 md:gap-6 pt-2">
                                       {streamingPlatforms.map((platform) => {
                                           const Icon = Icons[platform.icon as IconName];
                                           return (
@@ -87,8 +87,8 @@ export function DiscographySection() {
                           </div>
                     </motion.div>
                     
-                    <div className="text-center space-y-4 mt-12 md:mt-16">
-                        <p className="text-lg text-muted-foreground">
+                    <div className="text-center space-y-4 mt-10 md:mt-16">
+                        <p className="text-base md:text-lg text-muted-foreground">
                             Click to Follow Eva Nyangasi and interact on...
                         </p>
                         <ScrollingLogos items={socialPlatforms} />
@@ -99,9 +99,9 @@ export function DiscographySection() {
                         whileInView={{ opacity: 1, y: 0 }}
                         viewport={{ once: true, margin: "-100px" }}
                         transition={{ duration: 0.8 }}
-                        className="text-center space-y-4 max-w-2xl mx-auto mt-12 md:mt-16"
+                        className="text-center space-y-3 max-w-2xl mx-auto mt-10 md:mt-16"
                     >
-                        <p className="text-lg text-muted-foreground">
+                        <p className="text-base md:text-lg text-muted-foreground">
                             Be part of the journey. Give feedback!
                         </p>
                         <Button asChild size="lg" className="rounded-full font-semibold text-base md:text-lg shadow-lg hover:shadow-xl hover:shadow-primary/20 transition-all hover:scale-105 group text-primary-foreground md:w-auto w-full">

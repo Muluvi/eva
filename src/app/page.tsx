@@ -25,7 +25,7 @@ function TestamentOfFaithSection() {
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true, margin: '-100px' }}
                     transition={{ duration: 0.8 }}
-                    className="max-w-3xl mx-auto text-center space-y-6"
+                    className="max-w-3xl mx-auto text-center space-y-4 md:space-y-6"
                 >
                     <h3 className="font-headline text-xl md:text-2xl font-bold text-foreground flex items-center justify-center gap-3">
                         <BookOpenText className="w-6 h-6 text-primary" />

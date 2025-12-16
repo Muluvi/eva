@@ -41,7 +41,7 @@ export function BiographySection() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: '-100px' }}
           transition={{ duration: 0.8 }}
-          className="text-center mb-12"
+          className="text-center mb-10 md:mb-12"
         >
           <h2 className="font-headline text-3xl md:text-5xl font-bold text-primary mb-4">
             About Eva
@@ -50,7 +50,7 @@ export function BiographySection() {
         </motion.div>
 
         {/* Main Content Grid */}
-        <div className="grid lg:grid-cols-5 gap-8 md:gap-12 lg:gap-16 items-center mb-12 md:mb-16">
+        <div className="grid lg:grid-cols-5 gap-8 md:gap-12 lg:gap-16 items-center mb-10 md:mb-16">
           {/* Left Column - Image */}
           {profileImage && (
             <motion.div
@@ -105,7 +105,7 @@ export function BiographySection() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: '-100px' }}
           transition={{ duration: 0.8 }}
-          className="relative p-6 md:p-12 bg-gradient-to-br from-primary/10 to-accent/10 rounded-2xl border border-primary/20 max-w-4xl mx-auto text-center"
+          className="relative p-6 md:p-10 bg-gradient-to-br from-primary/10 to-accent/10 rounded-2xl border border-primary/20 max-w-4xl mx-auto text-center"
         >
           <Quote className="absolute top-4 left-4 w-6 h-6 md:w-8 md:h-8 text-primary/30" />
           <Quote className="absolute bottom-4 right-4 w-6 h-6 md:w-8 md:h-8 text-primary/30" />

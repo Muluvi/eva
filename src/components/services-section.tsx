@@ -75,7 +75,7 @@ const ServiceCard = ({ service }: { service: typeof artistData.services[0] }) =>
           transform: 'translateZ(75px)',
           transformStyle: 'preserve-3d',
         }}
-        className="relative p-8 bg-card/50 backdrop-blur-sm rounded-3xl border border-border/50 group-hover:border-accent/50 transition-all shadow-lg group-hover:shadow-2xl group-hover:shadow-accent/20 overflow-hidden h-full flex flex-col"
+        className="relative p-6 md:p-8 bg-card/50 backdrop-blur-sm rounded-3xl border border-border/50 group-hover:border-accent/50 transition-all shadow-lg group-hover:shadow-2xl group-hover:shadow-accent/20 overflow-hidden h-full flex flex-col"
       >
         <motion.div
           className="absolute inset-0 pointer-events-none"
@@ -107,18 +107,18 @@ const ServiceCard = ({ service }: { service: typeof artistData.services[0] }) =>
         />
 
         {/* Icon */}
-        <div className="relative z-10 mb-6" style={{ transform: "translateZ(50px)" }}>
-          <div className="w-16 h-16 bg-gradient-to-br from-primary/10 to-accent/10 rounded-2xl flex items-center justify-center group-hover:from-primary/20 group-hover:to-accent/20 transition-all duration-300 ring-1 ring-inset ring-border/50">
-            <Icon className="w-8 h-8 text-primary group-hover:text-accent transition-colors" />
+        <div className="relative z-10 mb-4" style={{ transform: "translateZ(50px)" }}>
+          <div className="w-14 h-14 md:w-16 md:h-16 bg-gradient-to-br from-primary/10 to-accent/10 rounded-2xl flex items-center justify-center group-hover:from-primary/20 group-hover:to-accent/20 transition-all duration-300 ring-1 ring-inset ring-border/50">
+            <Icon className="w-7 h-7 md:w-8 md:h-8 text-primary group-hover:text-accent transition-colors" />
           </div>
         </div>
 
         {/* Content */}
-        <div className="relative z-10 space-y-4 flex-grow" style={{ transform: "translateZ(40px)" }}>
-          <h3 className="font-headline text-xl md:text-2xl font-bold text-foreground">
+        <div className="relative z-10 space-y-3 flex-grow" style={{ transform: "translateZ(40px)" }}>
+          <h3 className="font-headline text-xl font-bold text-foreground">
             {service.title}
           </h3>
-          <p className="text-sm md:text-base text-muted-foreground leading-relaxed">
+          <p className="text-sm text-muted-foreground leading-relaxed">
             {service.description}
           </p>
         </div>
@@ -150,7 +150,7 @@ export function ServicesSection() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: '-100px' }}
           transition={{ duration: 0.8 }}
-          className="text-center mb-12"
+          className="text-center mb-10 md:mb-12"
         >
           <h2 className="font-headline text-3xl md:text-5xl font-bold text-primary">
             Ministry Services
@@ -170,7 +170,7 @@ export function ServicesSection() {
         >
           <Carousel
             plugins={[plugin.current]}
-            className="w-full max-w-md md:max-w-4xl mx-auto"
+            className="w-full max-w-xs md:max-w-4xl mx-auto"
             onMouseEnter={plugin.current.stop}
             onMouseLeave={plugin.current.reset}
             opts={{
@@ -180,7 +180,7 @@ export function ServicesSection() {
             <CarouselContent>
               {artistData.services.map((service, idx) => (
                 <CarouselItem key={idx} className="md:basis-1/2 lg:basis-1/3">
-                  <div className="p-4" style={{ perspective: '1000px' }}>
+                  <div className="p-1 md:p-4" style={{ perspective: '1000px' }}>
                     <ServiceCard service={service} />
                   </div>
                 </CarouselItem>
@@ -197,7 +197,7 @@ export function ServicesSection() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: '-100px' }}
           transition={{ duration: 0.8, delay: 0.2 }}
-          className="text-center mt-12"
+          className="text-center mt-10 md:mt-12"
         >
           <p className="text-base md:text-lg text-muted-foreground mb-6">
             Interested in booking Eva for your event?

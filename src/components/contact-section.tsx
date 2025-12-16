@@ -56,12 +56,12 @@ export function ContactSection() {
         >
             <div className="absolute inset-0 bg-gradient-to-br from-accent/10 to-transparent rounded-3xl opacity-0 group-hover:opacity-100 transition-opacity" />
             
-            <div className="relative z-10 space-y-6 text-center">
-                <h3 className="font-bold text-xl md:text-2xl text-foreground mb-4">
+            <div className="relative z-10 space-y-4 md:space-y-6 text-center">
+                <h3 className="font-bold text-xl md:text-2xl text-foreground">
                   Contact & Management
                 </h3>
                 
-                <div className="space-y-4">
+                <div className="space-y-3 md:space-y-4">
                     <a href={`mailto:${artistData.contact.email}`} className="flex items-center justify-center gap-3 text-accent font-medium transition-colors hover:text-accent-foreground text-sm md:text-base">
                         <Mail className="w-5 h-5" />
                         <span>{artistData.contact.email}</span>
