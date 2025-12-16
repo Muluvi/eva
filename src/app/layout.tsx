@@ -3,7 +3,6 @@ import './globals.css';
 import { Toaster } from '@/components/ui/toaster';
 import { ScrollProgress } from '@/components/scroll-progress';
 import { Alegreya, Inter } from 'next/font/google';
-import { FloatingBookingButton } from '@/components/floating-booking-button';
 
 const alegreya = Alegreya({
   subsets: ['latin'],
@@ -37,7 +36,6 @@ export default function RootLayout({
       <body className={`antialiased ${alegreya.variable} ${inter.variable}`}>
           <ScrollProgress />
           {children}
-          <FloatingBookingButton />
           <Toaster />
       </body>
     </html>
