@@ -11,27 +11,7 @@ import React from 'react';
 import { Button } from './ui/button';
 import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
-
-const SocialIcon = ({ platform }: { platform: typeof artistData.socialMedia[0] }) => {
-    const Icon = Icons[platform.icon as IconName];
-
-    return (
-        <motion.a
-            key={platform.name}
-            href={platform.url}
-            target="_blank"
-            rel="noopener noreferrer"
-            whileHover={{ scale: 1.1, y: -8, transition: { type: 'spring', stiffness: 300 } }}
-            whileTap={{ scale: 0.95 }}
-            className="group relative w-16 h-16 md:w-20 md:h-20 flex items-center justify-center rounded-full bg-card/50 backdrop-blur-sm border border-border/50 transition-all duration-300 hover:border-accent/50 shadow-lg hover:shadow-2xl hover:shadow-accent/20"
-            aria-label={`Follow on ${platform.name}`}
-        >
-            <div className="absolute inset-0 bg-gradient-to-br from-primary/10 to-accent/10 rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-            <Icon className="h-8 md:h-10 text-foreground drop-shadow-lg group-hover:text-accent transition-colors duration-300" />
-        </motion.a>
-    );
-};
-
+import { ScrollingLogos } from './scrolling-logos';
 
 export function DiscographySection() {
     const albumImage = getPlaceholderImage('album-1');
@@ -105,15 +85,11 @@ export function DiscographySection() {
                     
                     <Separator className="my-12 bg-border/50" />
 
-                    <div className="text-center space-y-8 max-w-2xl mx-auto">
+                    <div className="text-center space-y-4">
                         <p className="text-lg text-muted-foreground">
                             Click to Follow Eva Nyangasi and interact on...
                         </p>
-                        <div className="flex justify-center items-center gap-4 md:gap-6 flex-wrap">
-                           {socialPlatforms.map((platform) => (
-                                <SocialIcon key={platform.name} platform={platform} />
-                            ))}
-                        </div>
+                        <ScrollingLogos items={socialPlatforms} />
                     </div>
 
                     <Separator className="my-12 bg-border/50" />
