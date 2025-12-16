@@ -1,5 +1,7 @@
 
+'use client';
 
+import { useState } from 'react';
 import { HeroSection } from '@/components/hero-section';
 import { BiographySection } from '@/components/biography-section';
 import { DiscographySection } from '@/components/discography-section';
@@ -9,7 +11,7 @@ import { Footer } from '@/components/footer';
 import { Header } from '@/components/header';
 import { artistData } from '@/lib/data';
 import { ParallaxSection } from '@/components/parallax-section';
-import { VideoSectionManager } from '@/components/video-section-manager';
+import { SingleVideoSection } from '@/components/video-section';
 import { BookOpenText } from 'lucide-react';
 
 function TestamentOfFaithSection() {
@@ -32,16 +34,42 @@ function TestamentOfFaithSection() {
 }
 
 export default function Home() {
+  const [currentlyPlayingVideo, setCurrentlyPlayingVideo] = useState<string | null>(null);
+  const videos = artistData.videos;
+
   return (
     <>
       <Header />
       <main>
         <HeroSection />
-        <VideoSectionManager videos={artistData.videos} />
+        <SingleVideoSection
+          video={videos[0]}
+          isPlaying={currentlyPlayingVideo === videos[0].id}
+          onPlay={() => setCurrentlyPlayingVideo(videos[0].id)}
+          isPriority={true}
+        />
         <BiographySection />
+        <SingleVideoSection
+          video={videos[1]}
+          isPlaying={currentlyPlayingVideo === videos[1].id}
+          onPlay={() => setCurrentlyPlayingVideo(videos[1].id)}
+          isPriority={false}
+        />
         <ParallaxSection imageId="parallax-1" />
         <TestamentOfFaithSection />
+        <SingleVideoSection
+          video={videos[2]}
+          isPlaying={currentlyPlayingVideo === videos[2].id}
+          onPlay={() => setCurrentlyPlayingVideo(videos[2].id)}
+          isPriority={false}
+        />
         <DiscographySection />
+        <SingleVideoSection
+          video={videos[3]}
+          isPlaying={currentlyPlayingVideo === videos[3].id}
+          onPlay={() => setCurrentlyPlayingVideo(videos[3].id)}
+          isPriority={false}
+        />
         <ServicesSection />
         <ContactSection />
       </main>
