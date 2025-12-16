@@ -20,7 +20,7 @@ export function DiscographySection() {
     const socialPlatforms = artistData.socialMedia;
 
     return (
-        <section id="sophomore-album" className="bg-secondary/30 relative overflow-hidden py-16 md:py-24">
+        <section id="sophomore-album" className="bg-secondary/30 relative overflow-hidden py-24 md:py-32">
              <div className="absolute top-1/4 right-0 w-96 h-96 bg-primary/5 rounded-full blur-3xl -translate-x-1/2" />
             <div className="absolute bottom-1/4 left-0 w-96 h-96 bg-accent/5 rounded-full blur-3xl translate-x-1/2" />
             

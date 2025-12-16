@@ -40,12 +40,14 @@ export default function Home() {
       <Header />
       <main>
         <HeroSection />
-        <SingleVideoSection
-          video={videos[0]}
-          isPlaying={currentlyPlayingVideo === videos[0].id}
-          onPlay={() => setCurrentlyPlayingVideo(videos[0].id)}
-          isPriority={true}
-        />
+        <div id="videos">
+          <SingleVideoSection
+            video={videos[0]}
+            isPlaying={currentlyPlayingVideo === videos[0].id}
+            onPlay={() => setCurrentlyPlayingVideo(videos[0].id)}
+            isPriority={true}
+          />
+        </div>
         <BiographySection />
         <SingleVideoSection
           video={videos[1]}
@@ -62,12 +64,6 @@ export default function Home() {
           isPriority={false}
         />
         <DiscographySection />
-        <SingleVideoSection
-          video={videos[3]}
-          isPlaying={currentlyPlayingVideo === videos[3].id}
-          onPlay={() => setCurrentlyPlayingVideo(videos[3].id)}
-          isPriority={false}
-        />
         <ServicesSection />
       </main>
     </>
