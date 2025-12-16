@@ -87,8 +87,8 @@ export function DiscographySection() {
                           </div>
                     </motion.div>
                     
-                    <div className="text-center space-y-3 mt-8 md:mt-16">
-                        <p className="text-base md:text-lg text-muted-foreground px-4">
+                    <div className="text-center space-y-2 mt-8 md:mt-12">
+                        <p className="text-base text-muted-foreground px-4">
                             Click to Follow Eva Nyangasi and interact on...
                         </p>
                         <ScrollingLogos items={socialPlatforms} />
@@ -99,7 +99,7 @@ export function DiscographySection() {
                         whileInView={{ opacity: 1, y: 0 }}
                         viewport={{ once: true, margin: "-100px" }}
                         transition={{ duration: 0.8 }}
-                        className="text-center space-y-3 max-w-2xl mx-auto mt-8 md:mt-16"
+                        className="text-center space-y-3 max-w-2xl mx-auto mt-6 md:mt-10"
                     >
                         <p className="text-base md:text-lg text-muted-foreground">
                             Be part of the journey. Give feedback!
