@@ -1,3 +1,4 @@
+
 'use client';
 
 import { motion } from 'framer-motion';
@@ -10,24 +11,23 @@ export function ContactSection() {
   const contactImage = getPlaceholderImage('contact-bg');
 
   return (
-    <section id="contact" className="relative w-full">
+    <section id="contact" className="relative w-full h-[60vh] md:h-[80vh] bg-black">
       {contactImage && (
-        <div className="relative w-full h-[60vh] md:h-[80vh]">
-          <Image
-            src={contactImage.imageUrl}
-            alt={contactImage.description}
-            data-ai-hint={contactImage.imageHint}
-            fill
-            className="w-full h-full object-cover"
-            quality={90}
-            sizes="100vw"
-          />
-          {/* Gradient Overlay */}
-          <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent" />
-        </div>
+        <Image
+          src={contactImage.imageUrl}
+          alt={contactImage.description}
+          data-ai-hint={contactImage.imageHint}
+          fill
+          className="object-cover"
+          quality={90}
+          sizes="100vw"
+        />
       )}
+      
+      {/* Gradient Overlay */}
+      <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent" />
 
-      {/* Centered Content Container Over Image */}
+      {/* Content Overlay */}
       <div className="absolute inset-0 flex items-end justify-center">
         <div className="container mx-auto px-4 md:px-6">
             <motion.div
@@ -35,9 +35,9 @@ export function ContactSection() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.5 }}
                 transition={{ duration: 0.8, ease: 'easeOut', delay: 0.3 }}
-                className="py-12 md:py-16"
+                className="py-12 md:py-16 text-center text-white"
             >
-                <div className="relative z-10 space-y-2 text-center max-w-sm mx-auto">
+                <div className="relative z-10 space-y-2 max-w-sm mx-auto">
                     <h3 className="font-semibold text-base text-white/90">
                         Contact & Management
                     </h3>

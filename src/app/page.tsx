@@ -72,8 +72,8 @@ export default function Home() {
           isPriority={false}
         />
         <ServicesSection />
-        <ContactSection />
       </main>
+      <ContactSection />
       <Footer />
     </>
   );
