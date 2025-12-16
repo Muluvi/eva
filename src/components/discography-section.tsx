@@ -8,22 +8,38 @@ import { getPlaceholderImage } from '@/lib/placeholder-images';
 import { Icons, IconName } from './icons';
 import { Separator } from './ui/separator';
 import React from 'react';
-import {
-  Carousel,
-  CarouselContent,
-  CarouselItem,
-} from '@/components/ui/carousel';
-import Autoplay from 'embla-carousel-autoplay';
 
+const containerVariants = {
+  hidden: { opacity: 0 },
+  visible: {
+    opacity: 1,
+    transition: {
+      staggerChildren: 0.1,
+      delayChildren: 0.2,
+    },
+  },
+};
+
+const itemVariants = {
+  hidden: { opacity: 0, y: 20, scale: 0.95 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    scale: 1,
+    transition: {
+      type: 'spring',
+      stiffness: 150,
+      damping: 15,
+    },
+  },
+};
 
 export function DiscographySection() {
     const albumImage = getPlaceholderImage('album-1');
     const streamingPlatforms = artistData.streamingPlatforms.filter(p => 
         ['Spotify', 'Apple Music', 'YouTube'].includes(p.name)
     );
-    const socialPlatforms = artistData.socialMedia.filter(p =>
-        ['X', 'Facebook', 'Instagram', 'Tiktok', 'YouTube'].includes(p.name)
-    );
+    const socialPlatforms = artistData.socialMedia;
 
     const mouseX = useMotionValue(0);
     const mouseY = useMotionValue(0);
@@ -51,10 +67,6 @@ export function DiscographySection() {
         mouseX.set(0);
         mouseY.set(0);
     };
-
-    const autoplayPlugin = React.useRef(
-        Autoplay({ delay: 2000, stopOnInteraction: true })
-    );
 
     return (
         <section id="sophomore-album" className="bg-secondary/30 relative overflow-hidden py-16 md:py-24">
@@ -108,16 +120,18 @@ export function DiscographySection() {
                                       {streamingPlatforms.map((platform) => {
                                           const Icon = Icons[platform.icon as IconName];
                                           return (
-                                              <a
+                                              <motion.a
                                                   key={platform.name}
                                                   href={platform.url}
                                                   target="_blank"
                                                   rel="noopener noreferrer"
-                                                  className="transform transition-transform hover:scale-110"
+                                                  whileHover={{ scale: 1.15, transition: { type: 'spring', stiffness: 300 } }}
+                                                  whileTap={{ scale: 0.95 }}
+                                                  className="transform transition-transform"
                                                   aria-label={`Listen on ${platform.name}`}
                                               >
-                                                  <Icon className="h-10 text-foreground" />
-                                              </a>
+                                                  <Icon className="h-8 md:h-10 text-foreground drop-shadow-lg hover:drop-shadow-[0_0_8px_hsl(var(--accent))]" />
+                                              </motion.a>
                                           );
                                       })}
                                   </div>
@@ -128,44 +142,35 @@ export function DiscographySection() {
                     
                     <Separator className="my-12 bg-border/50" />
 
-                    <div className="text-center space-y-4 max-w-md mx-auto">
+                    <div className="text-center space-y-6 max-w-2xl mx-auto">
                         <p className="text-lg text-muted-foreground">
                             Click to Follow Eva Nyangasi and interact on...
                         </p>
                         <motion.div
-                          initial={{ opacity: 0, y: 50 }}
-                          whileInView={{ opacity: 1, y: 0 }}
+                          variants={containerVariants}
+                          initial="hidden"
+                          whileInView="visible"
                           viewport={{ once: true, margin: '-50px' }}
-                          transition={{ duration: 0.8 }}
-                          className="bg-card/40 backdrop-blur-sm rounded-2xl border border-border/30 p-4 ring-1 ring-inset ring-accent/10"
+                          className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-4"
                         >
-                           <Carousel
-                                plugins={[autoplayPlugin.current]}
-                                className="w-full"
-                                opts={{
-                                    align: "start",
-                                    loop: true,
-                                }}
-                            >
-                                <CarouselContent>
-                                    {socialPlatforms.map((platform, index) => {
-                                        const Icon = Icons[platform.icon as IconName];
-                                        return (
-                                            <CarouselItem key={index} className="basis-1/2 md:basis-1/3 flex justify-center">
-                                                <a
-                                                    href={platform.url}
-                                                    target="_blank"
-                                                    rel="noopener noreferrer"
-                                                    className="group p-3 rounded-lg hover:bg-accent/10 transition-all duration-300 flex justify-center"
-                                                    aria-label={`Follow on ${platform.name}`}
-                                                >
-                                                    <Icon className="h-10 w-24 object-contain drop-shadow-lg transition-all duration-300 group-hover:drop-shadow-[0_0_8px_hsl(var(--accent))] group-hover:scale-105" />
-                                                </a>
-                                            </CarouselItem>
-                                        );
-                                    })}
-                                </CarouselContent>
-                            </Carousel>
+                           {socialPlatforms.map((platform) => {
+                                const Icon = Icons[platform.icon as IconName];
+                                return (
+                                    <motion.a
+                                        key={platform.name}
+                                        href={platform.url}
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        variants={itemVariants}
+                                        whileHover={{ y: -5, transition: { type: 'spring', stiffness: 300 } }}
+                                        whileTap={{ scale: 0.95 }}
+                                        className="group p-4 bg-card/40 backdrop-blur-sm rounded-2xl border border-border/30 hover:border-accent/50 transition-all duration-300 flex justify-center items-center aspect-square"
+                                        aria-label={`Follow on ${platform.name}`}
+                                    >
+                                        <Icon className="h-12 w-auto object-contain drop-shadow-lg transition-all duration-300 group-hover:drop-shadow-[0_0_8px_hsl(var(--accent))]" />
+                                    </motion.a>
+                                );
+                            })}
                         </motion.div>
                     </div>
                 </motion.div>
@@ -173,4 +178,3 @@ export function DiscographySection() {
         </section>
     );
 }
-
