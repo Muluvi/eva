@@ -11,7 +11,7 @@ export function ContactSection() {
     const contactImage = getPlaceholderImage('contact-bg');
 
   return (
-    <section id="contact" className="relative overflow-hidden bg-background py-16 md:py-24">
+    <section id="contact" className="relative overflow-hidden bg-background pt-16 md:pt-24">
       <div className="container mx-auto px-4 md:px-6 relative z-10">
         {/* Section Header */}
         <motion.div
@@ -30,6 +30,7 @@ export function ContactSection() {
           <div className="w-24 h-1 bg-accent mx-auto mt-6" />
         </motion.div>
         
+      </div>
         {/* Image Container */}
         {contactImage && (
             <motion.div
@@ -37,7 +38,7 @@ export function ContactSection() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: '-100px' }}
                 transition={{ duration: 0.8, ease: 'easeOut' }}
-                className="relative aspect-video max-w-4xl mx-auto rounded-3xl overflow-hidden shadow-2xl shadow-primary/10 border border-border/30 mb-12 md:mb-16"
+                className="relative aspect-video w-full overflow-hidden shadow-2xl shadow-primary/10 border-y border-border/30"
             >
                 <Image
                 src={contactImage.imageUrl}
@@ -46,19 +47,20 @@ export function ContactSection() {
                 fill
                 className="object-cover"
                 quality={90}
-                sizes="(max-width: 1024px) 100vw, 50vw"
+                sizes="100vw"
                 />
-                 <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent" />
+                 <div className="absolute inset-0 bg-gradient-to-t from-background via-background/50 to-transparent" />
             </motion.div>
         )}
 
+      <div className="container mx-auto px-4 md:px-6 relative z-10 -mt-16">
         {/* Contact Content */}
         <motion.div 
             initial={{ opacity: 0, y: 50 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.5 }}
             transition={{ duration: 0.8, ease: 'easeOut' }}
-            className="space-y-8"
+            className="space-y-8 py-16 md:py-24"
         >
             {/* Contact Card */}
             <motion.div
@@ -103,3 +105,4 @@ export function ContactSection() {
     </section>
   );
 }
+
