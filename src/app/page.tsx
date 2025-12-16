@@ -1,4 +1,5 @@
 
+
 'use client';
 
 import { HeroSection } from '@/components/hero-section';
@@ -13,6 +14,7 @@ import { artistData } from '@/lib/data';
 import { Separator } from '@/components/ui/separator';
 import { ParallaxSection } from '@/components/parallax-section';
 import { SingleVideoSection } from '@/components/video-section';
+import { GallerySection } from '@/components/gallery-section';
 
 function TestamentOfFaithSection() {
     return (
@@ -64,6 +66,8 @@ export default function Home() {
         <SingleVideoSection videoId="fFGvWgeHDzk" />
         <SectionSeparator />
         <DiscographySection />
+        <SectionSeparator />
+        <GallerySection />
         <SectionSeparator />
         <SingleVideoSection videoId="gcBIZUwD1lI" />
         <SectionSeparator />
