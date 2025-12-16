@@ -10,6 +10,7 @@ import { Header } from '@/components/header';
 import { artistData } from '@/lib/data';
 import { ParallaxSection } from '@/components/parallax-section';
 import { SingleVideoSection } from '@/components/video-section';
+import { FaithTestimonySection } from '@/components/faith-testimony-section';
 
 export default function Home() {
   const [currentlyPlayingVideo, setCurrentlyPlayingVideo] = useState<string | null>(null);
@@ -29,6 +30,7 @@ export default function Home() {
             />
         </div>
         <BiographySection />
+        <FaithTestimonySection />
         <SingleVideoSection
           video={videos[1]}
           isPlaying={currentlyPlayingVideo === videos[1].id}
