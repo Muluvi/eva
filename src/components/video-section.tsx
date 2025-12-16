@@ -21,7 +21,7 @@ export function SingleVideoSection({ videoId }: SingleVideoSectionProps) {
     target: containerRef,
     offset: ["start end", "end start"]
   });
-  const y = useTransform(scrollYProgress, [0, 1], ["-10%", "10%"]);
+  const y = useTransform(scrollYProgress, [0, 1], ["-5%", "5%"]);
 
 
   if (!video) return null;

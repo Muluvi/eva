@@ -18,7 +18,7 @@ export function ParallaxSection({ imageId }: ParallaxSectionProps) {
     offset: ['start end', 'end start'],
   });
 
-  const y = useTransform(scrollYProgress, [0, 1], ['-10%', '10%']);
+  const y = useTransform(scrollYProgress, [0, 1], ['-5%', '5%']);
 
   if (!image) return null;
 
