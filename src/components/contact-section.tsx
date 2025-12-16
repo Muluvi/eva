@@ -12,7 +12,7 @@ export function ContactSection() {
 
   return (
     <section id="contact" className="bg-background pt-16 md:pt-24">
-      {/* Image Container - Full Width */}
+      {/* Full Width Image Container */}
       {contactImage && (
         <motion.div
             initial={{ opacity: 0, y: 30 }}
@@ -33,14 +33,14 @@ export function ContactSection() {
         </motion.div>
       )}
 
-      {/* Content Container Below Image */}
+      {/* Centered Content Container Below Image */}
       <div className="container mx-auto px-4 md:px-6">
         <motion.div 
             initial={{ opacity: 0, y: 50 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.5 }}
             transition={{ duration: 0.8, ease: 'easeOut' }}
-            className="py-12 md:py-16 relative z-10"
+            className="py-12 md:py-16"
         >
             {/* Contact Card */}
             <motion.div
