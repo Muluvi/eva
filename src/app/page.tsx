@@ -14,7 +14,6 @@ import { artistData } from '@/lib/data';
 import { Separator } from '@/components/ui/separator';
 import { ParallaxSection } from '@/components/parallax-section';
 import { SingleVideoSection } from '@/components/video-section';
-import { GallerySection } from '@/components/gallery-section';
 
 function TestamentOfFaithSection() {
     return (
@@ -57,7 +56,7 @@ export default function Home() {
         <SectionSeparator />
         <BiographySection />
         <SectionSeparator />
-        <ParallaxSection imageId="parallax-2" />
+        <ParallaxSection imageId="parallax-1" />
         <SectionSeparator />
         <SingleVideoSection videoId="wmtenin689Y" />
         <SectionSeparator />
@@ -66,8 +65,6 @@ export default function Home() {
         <SingleVideoSection videoId="fFGvWgeHDzk" />
         <SectionSeparator />
         <DiscographySection />
-        <SectionSeparator />
-        <GallerySection />
         <SectionSeparator />
         <SingleVideoSection videoId="gcBIZUwD1lI" />
         <SectionSeparator />
