@@ -7,10 +7,10 @@ import {
 import React from "react";
 import Image from "next/image";
 
-const createLogoComponent = (src: string, alt: string) => {
+const createLogoComponent = (src: string, alt: string, fixedWidth?: number) => {
     const Component = (props: LucideProps) => (
         <div style={{ width: props.width, height: props.height }} className={props.className}>
-            <Image src={src} alt={alt} width={Number(props.width) || 120} height={Number(props.height) || 40} />
+            <Image src={src} alt={alt} width={fixedWidth || Number(props.width) || 120} height={Number(props.height) || 40} />
         </div>
     );
     Component.displayName = alt;
@@ -25,7 +25,7 @@ export const Icons = {
   Apple: createLogoComponent("https://res.cloudinary.com/da5j0zjok/image/upload/v1765721099/Logo_1_trv9su.png", "Apple Music"),
   Spotify: createLogoComponent("https://storage.googleapis.com/pr-newsroom-wp/1/2018/11/Spotify_Logo_RGB_White.png", "Spotify"),
   Facebook: createLogoComponent("https://res.cloudinary.com/da5j0zjok/image/upload/v1765889247/AZsnL4dMdfGc81To27QzCg-AZsnL4dMtdFVyuKofEOY6Q_20251216_154319_0000_nq9hvp.png", "Facebook"),
-  X: createLogoComponent("https://res.cloudinary.com/da5j0zjok/image/upload/v1763590344/X_idVRwaKp9b_4_vpw8j2.png", "X"),
+  X: createLogoComponent("https://res.cloudinary.com/da5j0zjok/image/upload/v1763590344/X_idVRwaKp9b_4_vpw8j2.png", "X", 40),
 };
 
 export type IconName = keyof typeof Icons;
