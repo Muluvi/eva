@@ -35,9 +35,9 @@ export function ContactSection() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: '-100px' }}
           transition={{ duration: 0.8 }}
-          className="text-center mb-8"
+          className="text-center mb-10 md:mb-12"
         >
-          <h2 className="font-headline text-3xl md:text-5xl font-bold text-primary mb-4">
+          <h2 className="font-headline text-4xl md:text-5xl font-bold text-primary mb-4">
             Get In Touch
           </h2>
           <p className="text-base md:text-lg text-foreground/80 max-w-2xl mx-auto">
@@ -62,11 +62,11 @@ export function ContactSection() {
                 </h3>
                 
                 <div className="space-y-3 md:space-y-4">
-                    <a href={`mailto:${artistData.contact.email}`} className="flex items-center justify-center gap-3 text-accent font-medium transition-colors hover:text-accent-foreground text-sm md:text-base">
+                    <a href={`mailto:${artistData.contact.email}`} className="flex items-center justify-center gap-3 text-accent font-medium transition-colors hover:text-accent-foreground text-base md:text-lg">
                         <Mail className="w-5 h-5" />
                         <span>{artistData.contact.email}</span>
                     </a>
-                    <a href={`tel:${artistData.contact.phone}`} className="flex items-center justify-center gap-3 text-accent font-medium transition-colors hover:text-accent-foreground text-sm md:text-base">
+                    <a href={`tel:${artistData.contact.phone}`} className="flex items-center justify-center gap-3 text-accent font-medium transition-colors hover:text-accent-foreground text-base md:text-lg">
                         <Phone className="w-5 h-5" />
                         <span>{artistData.contact.phone}</span>
                     </a>
@@ -80,7 +80,7 @@ export function ContactSection() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: '-100px' }}
             transition={{ duration: 0.8, delay: 0.4 }}
-            className="text-center mt-8"
+            className="text-center mt-10 md:mt-12"
         >
             <div className="inline-flex items-center gap-3 px-4 py-2 md:px-6 md:py-3 bg-card/80 backdrop-blur-md rounded-full border border-border/50">
                 <MapPin className="w-4 h-4 md:w-5 md:h-5 text-accent" />

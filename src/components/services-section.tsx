@@ -115,10 +115,10 @@ const ServiceCard = ({ service }: { service: typeof artistData.services[0] }) =>
 
         {/* Content */}
         <div className="relative z-10 space-y-3 flex-grow" style={{ transform: "translateZ(40px)" }}>
-          <h3 className="font-headline text-xl font-bold text-foreground">
+          <h3 className="font-headline text-xl md:text-2xl font-bold text-foreground">
             {service.title}
           </h3>
-          <p className="text-sm text-muted-foreground leading-relaxed">
+          <p className="text-base text-muted-foreground leading-relaxed">
             {service.description}
           </p>
         </div>
@@ -150,9 +150,9 @@ export function ServicesSection() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: '-100px' }}
           transition={{ duration: 0.8 }}
-          className="text-center mb-10 md:mb-12"
+          className="text-center mb-10 md:mb-16"
         >
-          <h2 className="font-headline text-3xl md:text-5xl font-bold text-primary">
+          <h2 className="font-headline text-4xl md:text-5xl font-bold text-primary">
             Ministry Services
           </h2>
           <p className="text-base md:text-lg text-muted-foreground max-w-2xl mx-auto mt-4">
@@ -197,7 +197,7 @@ export function ServicesSection() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: '-100px' }}
           transition={{ duration: 0.8, delay: 0.2 }}
-          className="text-center mt-10 md:mt-12"
+          className="text-center mt-12 md:mt-16"
         >
           <p className="text-base md:text-lg text-muted-foreground mb-6">
             Interested in booking Eva for your event?

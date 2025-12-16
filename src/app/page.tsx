@@ -27,12 +27,12 @@ function TestamentOfFaithSection() {
                     transition={{ duration: 0.8 }}
                     className="max-w-3xl mx-auto text-center space-y-4 md:space-y-6"
                 >
-                    <h3 className="font-headline text-xl md:text-2xl font-bold text-foreground flex items-center justify-center gap-3">
+                    <h3 className="font-headline text-2xl md:text-3xl font-bold text-foreground flex items-center justify-center gap-3">
                         <BookOpenText className="w-6 h-6 text-primary" />
                         A Testament of Faith
                     </h3>
-                    <p className="text-muted-foreground leading-relaxed text-sm md:text-base">{artistData.biography.music}</p>
-                    <p className="text-muted-foreground leading-relaxed text-sm md:text-base">{artistData.biography.testimony}</p>
+                    <p className="text-muted-foreground leading-relaxed text-base md:text-lg">{artistData.biography.music}</p>
+                    <p className="text-muted-foreground leading-relaxed text-base md:text-lg">{artistData.biography.testimony}</p>
                 </motion.div>
             </div>
         </section>
