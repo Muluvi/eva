@@ -23,8 +23,10 @@ const socialListItemVariants = {
     opacity: 1,
     y: 0,
     transition: {
-      duration: 0.5,
-      ease: 'easeOut',
+      type: "spring",
+      stiffness: 150,
+      damping: 15,
+      mass: 0.5,
     },
   },
 };
@@ -160,7 +162,7 @@ export function DiscographySection() {
                                     className="group p-3 rounded-lg hover:bg-accent/10 transition-all duration-300 w-full flex justify-center"
                                     aria-label={`Follow on ${platform.name}`}
                                     variants={socialListItemVariants}
-                                    whileTap={{ scale: 0.95 }}
+                                    whileTap={{ scale: 0.95, transition: { type: 'spring', stiffness: 400, damping: 17 } }}
                                 >
                                     <Icon className="h-10 w-24 object-contain drop-shadow-lg transition-all duration-300 group-hover:drop-shadow-[0_0_8px_hsl(var(--accent))] group-hover:scale-105" />
                                 </motion.a>
@@ -173,4 +175,3 @@ export function DiscographySection() {
         </section>
     );
 }
-
