@@ -121,7 +121,7 @@ export function DiscographySection() {
                         <p className="text-lg text-muted-foreground">
                             Click to Follow Eva Nyangasi and interact on...
                         </p>
-                        <div className="bg-card/30 backdrop-blur-sm rounded-2xl border border-border/30 p-4 space-y-2">
+                        <div className="bg-card/30 backdrop-blur-sm rounded-2xl border border-border/30 p-4 flex flex-col items-center space-y-2">
                            {socialPlatforms.map((platform) => {
                              const Icon = Icons[platform.icon as IconName];
                              return (
@@ -130,13 +130,10 @@ export function DiscographySection() {
                                     href={platform.url}
                                     target="_blank"
                                     rel="noopener noreferrer"
-                                    className="group flex items-center p-3 rounded-lg hover:bg-accent/10 transition-all duration-300"
+                                    className="group p-3 rounded-lg hover:bg-accent/10 transition-all duration-300 w-full flex justify-center"
                                     aria-label={`Follow on ${platform.name}`}
                                 >
                                     <Icon className="h-10 w-24 object-contain drop-shadow-lg transition-all duration-300 group-hover:drop-shadow-[0_0_8px_hsl(var(--accent))] group-hover:scale-105" />
-                                    <span className="flex-grow text-left ml-4 text-lg font-medium text-foreground/80 group-hover:text-accent transition-colors">
-                                      {platform.name}
-                                    </span>
                                 </a>
                              )
                            })}
