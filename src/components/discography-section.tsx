@@ -8,6 +8,9 @@ import { getPlaceholderImage } from '@/lib/placeholder-images';
 import { Icons, IconName } from './icons';
 import { Separator } from './ui/separator';
 import React from 'react';
+import { Button } from './ui/button';
+import Link from 'next/link';
+import { ArrowRight } from 'lucide-react';
 
 const containerVariants = {
   hidden: { opacity: 0 },
@@ -166,6 +169,21 @@ export function DiscographySection() {
                             })}
                         </div>
                     </div>
+
+                    <Separator className="my-12 bg-border/50" />
+
+                    <div className="text-center space-y-6 max-w-2xl mx-auto">
+                        <p className="text-lg text-muted-foreground">
+                            Be part of the journey.
+                        </p>
+                        <Button asChild size="lg" className="rounded-full font-semibold text-lg shadow-lg hover:shadow-xl hover:shadow-primary/20 transition-all hover:scale-105 group">
+                          <Link href={artistData.fanEngagement.url} target="_blank" rel="noopener noreferrer">
+                              Join the Mailing List
+                              <ArrowRight className="w-5 h-5 ml-2 group-hover:translate-x-1 transition-transform" />
+                          </Link>
+                        </Button>
+                    </div>
+
                 </motion.div>
             </div>
         </section>
