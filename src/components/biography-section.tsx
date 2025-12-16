@@ -18,7 +18,7 @@ const containerVariants = {
 };
 
 const itemVariants = {
-  hidden: { opacity: 0, y: 30 },
+  hidden: { opacity: 0, y: 20 },
   visible: {
     opacity: 1,
     y: 0,
@@ -37,7 +37,7 @@ export function BiographySection() {
       <div className="container mx-auto px-4 md:px-6 relative z-10 py-16 md:py-24">
         {/* Section Header */}
         <motion.div
-          initial={{ opacity: 0, y: 30 }}
+          initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: '-100px' }}
           transition={{ duration: 0.8 }}
@@ -50,7 +50,7 @@ export function BiographySection() {
         </motion.div>
 
         {/* Main Content Grid */}
-        <div className="grid lg:grid-cols-5 gap-12 lg:gap-16 items-center mb-16">
+        <div className="grid lg:grid-cols-5 gap-8 md:gap-12 lg:gap-16 items-center mb-12 md:mb-16">
           {/* Left Column - Image */}
           {profileImage && (
             <motion.div
@@ -101,7 +101,7 @@ export function BiographySection() {
         </div>
         
         <motion.div
-          initial={{ opacity: 0, y: 30 }}
+          initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: '-100px' }}
           transition={{ duration: 0.8 }}

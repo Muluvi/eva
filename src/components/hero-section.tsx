@@ -23,7 +23,7 @@ const titleVariants = {
 };
 
 const letterVariants = {
-  hidden: { opacity: 0, y: 50 },
+  hidden: { opacity: 0, y: 30 },
   visible: {
     opacity: 1,
     y: 0,
@@ -82,7 +82,7 @@ export function HeroSection() {
       <div className="absolute inset-0 bg-gradient-to-r from-black/30 via-transparent to-black/30" />
 
       {/* Content */}
-      <div className="absolute inset-0 flex items-end justify-center pb-20 md:pb-32">
+      <div className="absolute inset-0 flex items-end justify-center pb-24 md:pb-32">
         <div className="container mx-auto px-4 text-center">
             {/* Main Title */}
             <motion.h1
@@ -107,4 +107,3 @@ export function HeroSection() {
     </section>
   );
 }
-

@@ -33,7 +33,7 @@ export function SingleVideoSection({ videoId }: SingleVideoSectionProps) {
     <section className="bg-background relative overflow-hidden py-12">
       <div className="container mx-auto px-4 md:px-6 relative z-10">
         <motion.div
-          initial={{ opacity: 0, y: 50 }}
+          initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: '-100px' }}
           transition={{ duration: 0.6 }}
