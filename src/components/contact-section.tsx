@@ -11,7 +11,7 @@ export function ContactSection() {
   const contactImage = getPlaceholderImage('contact-bg');
 
   return (
-    <section id="contact" className="pt-16 md:pt-24">
+    <section id="contact" className="bg-transparent pt-16 md:pt-24">
       {contactImage && (
         <motion.div
           initial={{ opacity: 0 }}
@@ -41,32 +41,32 @@ export function ContactSection() {
             transition={{ duration: 0.8, ease: 'easeOut' }}
             className="py-12 md:py-16"
         >
-            <div className="relative z-10 space-y-3 md:space-y-4 text-center max-w-2xl mx-auto">
-                <h3 className="font-bold text-lg md:text-xl text-foreground">
+            <div className="relative z-10 space-y-2 text-center max-w-lg mx-auto">
+                <h3 className="font-bold text-md text-foreground">
                 Contact & Management
                 </h3>
 
-                <div className="space-y-2 md:space-y-3">
+                <div className="space-y-1">
                 <a
                     href={`mailto:${artistData.contact.email}`}
-                    className="flex items-center justify-center gap-3 text-accent font-medium transition-colors hover:text-accent-foreground text-sm md:text-base"
+                    className="flex items-center justify-center gap-2 text-accent font-medium transition-colors hover:text-accent-foreground text-sm"
                 >
                     <Mail className="w-4 h-4" />
                     <span>{artistData.contact.email}</span>
                 </a>
                 <a
                     href={`tel:${artistData.contact.phone}`}
-                    className="flex items-center justify-center gap-3 text-accent font-medium transition-colors hover:text-accent-foreground text-sm md:text-base"
+                    className="flex items-center justify-center gap-2 text-accent font-medium transition-colors hover:text-accent-foreground text-sm"
                 >
                     <Phone className="w-4 h-4" />
                     <span>{artistData.contact.phone}</span>
                 </a>
                 </div>
 
-                <div className="flex justify-center pt-3">
-                  <div className="inline-flex items-center gap-2 px-4 py-2 bg-transparent rounded-full border border-border/30">
+                <div className="flex justify-center pt-2">
+                  <div className="inline-flex items-center gap-2 px-3 py-1 bg-transparent rounded-full border border-border/30">
                       <MapPin className="w-4 h-4 text-accent" />
-                      <span className="text-xs md:text-sm text-foreground font-medium">
+                      <span className="text-xs text-foreground font-medium">
                       Based in {artistData.contact.location}
                       </span>
                   </div>
