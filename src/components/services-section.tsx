@@ -27,11 +27,12 @@ const ServiceCard = ({ service }: { service: typeof artistData.services[0] }) =>
   const mouseX = useMotionValue(0);
   const mouseY = useMotionValue(0);
 
-  const springX = useSpring(mouseX, { stiffness: 100, damping: 20 });
-  const springY = useSpring(mouseY, { stiffness: 100, damping: 20 });
+  const springConfig = { stiffness: 150, damping: 20 };
+  const springX = useSpring(mouseX, springConfig);
+  const springY = useSpring(mouseY, springConfig);
 
-  const rotateX = useTransform(springY, [-0.5, 0.5], ['10deg', '-10deg']);
-  const rotateY = useTransform(springX, [-0.5, 0.5], ['-10deg', '10deg']);
+  const rotateX = useTransform(springY, [-0.5, 0.5], ['17.5deg', '-17.5deg']);
+  const rotateY = useTransform(springX, [-0.5, 0.5], ['-17.5deg', '17.5deg']);
 
   const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
     const rect = e.currentTarget.getBoundingClientRect();
@@ -49,6 +50,14 @@ const ServiceCard = ({ service }: { service: typeof artistData.services[0] }) =>
     mouseX.set(0);
     mouseY.set(0);
   };
+  
+  const glareX = useTransform(mouseX, [-0.6, 0.6], ["120%", "-20%"]);
+  const glareY = useTransform(mouseY, [-0.6, 0.6], ["120%", "-20%"]);
+  const glareOpacity = useTransform(
+    mouseY,
+    [-0.5, 0, 0.5],
+    [0.5, 0.1, 0.5]
+  );
 
   return (
     <motion.div
@@ -68,18 +77,44 @@ const ServiceCard = ({ service }: { service: typeof artistData.services[0] }) =>
         }}
         className="relative p-8 bg-card/50 backdrop-blur-sm rounded-3xl border border-border/50 group-hover:border-accent/50 transition-all shadow-lg group-hover:shadow-2xl group-hover:shadow-accent/20 overflow-hidden h-full flex flex-col"
       >
-        {/* Background Glow */}
-        <div className="absolute inset-0 bg-gradient-to-br from-primary/10 to-accent/10 opacity-0 group-hover:opacity-100 transition-opacity" />
+        <motion.div
+          className="absolute inset-0 pointer-events-none"
+          style={{
+            background: useTransform(
+              mouseY,
+              [-1, 1],
+              [
+                "linear-gradient(180deg, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0) 100%)",
+                "linear-gradient(180deg, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.1) 100%)",
+              ]
+            ),
+            opacity: useTransform(mouseY, [-0.5, 0, 0.5], [1, 0.5, 1]),
+            transformStyle: "preserve-3d",
+            transform: "translateZ(20px)",
+          }}
+        />
+        
+        <motion.div
+            className="absolute inset-[-100px] pointer-events-none"
+            style={{
+                x: glareX,
+                y: glareY,
+                background: "radial-gradient(ellipse at center, rgba(255,255,255,0.3) 0%, rgba(255,255,255,0) 60%)",
+                opacity: glareOpacity,
+                transformStyle: "preserve-3d",
+                transform: "translateZ(50px) rotate(45deg)",
+            }}
+        />
 
         {/* Icon */}
-        <div className="relative z-10 mb-6">
+        <div className="relative z-10 mb-6" style={{ transform: "translateZ(50px)" }}>
           <div className="w-16 h-16 bg-gradient-to-br from-primary/10 to-accent/10 rounded-2xl flex items-center justify-center group-hover:from-primary/20 group-hover:to-accent/20 transition-all duration-300 ring-1 ring-inset ring-border/50">
             <Icon className="w-8 h-8 text-primary group-hover:text-accent transition-colors" />
           </div>
         </div>
 
         {/* Content */}
-        <div className="relative z-10 space-y-4 flex-grow">
+        <div className="relative z-10 space-y-4 flex-grow" style={{ transform: "translateZ(40px)" }}>
           <h3 className="font-headline text-2xl font-bold text-foreground">
             {service.title}
           </h3>
@@ -87,9 +122,6 @@ const ServiceCard = ({ service }: { service: typeof artistData.services[0] }) =>
             {service.description}
           </p>
         </div>
-        
-        {/* Glow Effect */}
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-48 h-48 bg-primary rounded-full blur-3xl opacity-0 group-hover:opacity-20 transition-opacity duration-500" />
       </div>
     </motion.div>
   );
