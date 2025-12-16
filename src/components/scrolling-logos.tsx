@@ -49,7 +49,7 @@ export function ScrollingLogos({ items }: ScrollingLogosProps) {
                         aria-label={item.name}
                         style={{ height: '60px' }} 
                     >
-                        <Icon className="h-full w-auto object-contain drop-shadow-xl" />
+                        <Icon className="h-full w-auto object-contain drop-shadow-xl transition-all duration-300 hover:drop-shadow-[0_0_8px_hsl(var(--accent))] " />
                     </a>
                 );
             })}
