@@ -11,14 +11,14 @@ export function ContactSection() {
   const contactImage = getPlaceholderImage('contact-bg');
 
   return (
-    <section className="relative w-full h-[60vh] md:h-[80vh] bg-transparent mt-16 md:mt-24">
+    <section id="contact" className="relative w-full h-[60vh] md:h-[80vh] bg-transparent mt-32">
       {contactImage && (
         <Image
           src={contactImage.imageUrl}
           alt={contactImage.description}
           data-ai-hint={contactImage.imageHint}
           fill
-          className="object-cover"
+          className="object-cover object-top"
           quality={90}
           sizes="100vw"
         />
@@ -33,36 +33,36 @@ export function ContactSection() {
             <motion.div
                 initial={{ opacity: 0, y: 50 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.5 }}
-                transition={{ duration: 0.8, ease: 'easeOut', delay: 0.3 }}
+                viewport={{ once: true, amount: 0.3 }}
+                transition={{ duration: 0.8, ease: 'easeOut' }}
                 className="py-12 md:py-16 text-center text-white"
             >
-                <div className="relative z-10 space-y-2 max-w-sm mx-auto">
-                    <h3 className="font-semibold text-lg text-white/90">
+                <div className="relative z-10 space-y-1 max-w-sm mx-auto">
+                    <h3 className="font-semibold text-base text-white/90">
                         Contact & Management
                     </h3>
 
-                    <div className="space-y-1">
+                    <div className="space-y-0">
                     <a
                         href={`mailto:${artistData.contact.email}`}
-                        className="flex items-center justify-center gap-2 text-white/70 font-medium transition-colors hover:text-white text-base"
+                        className="flex items-center justify-center gap-2 text-white/70 font-medium transition-colors hover:text-white text-sm"
                     >
-                        <Mail className="w-4 h-4" />
+                        <Mail className="w-3 h-3" />
                         <span>{artistData.contact.email}</span>
                     </a>
                     <a
                         href={`tel:${artistData.contact.phone}`}
-                        className="flex items-center justify-center gap-2 text-white/70 font-medium transition-colors hover:text-white text-base"
+                        className="flex items-center justify-center gap-2 text-white/70 font-medium transition-colors hover:text-white text-sm"
                     >
-                        <Phone className="w-4 h-4" />
+                        <Phone className="w-3 h-3" />
                         <span>{artistData.contact.phone}</span>
                     </a>
                     </div>
 
-                    <div className="flex justify-center pt-2">
+                    <div className="flex justify-center pt-1">
                     <div className="inline-flex items-center gap-2 px-3 py-1 bg-white/10 backdrop-blur-sm rounded-full border border-white/20">
-                        <MapPin className="w-4 h-4 text-white/70" />
-                        <span className="text-sm text-white font-medium">
+                        <MapPin className="w-3 h-3 text-white/70" />
+                        <span className="text-xs text-white font-medium">
                         Based in {artistData.contact.location}
                         </span>
                     </div>
