@@ -45,7 +45,7 @@ export function ScrollingLogos({ items }: ScrollingLogosProps) {
                         key={`${item.name}-${index}`}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="flex-shrink-0 mx-10 flex items-center justify-center transition-all duration-300 transform group-hover:opacity-50 hover:!opacity-100 hover:scale-110"
+                        className="flex-shrink-0 mx-6 flex items-center justify-center transition-all duration-300 transform group-hover:opacity-50 hover:!opacity-100 hover:scale-110"
                         aria-label={item.name}
                         style={{ height: '60px' }} 
                     >
