@@ -20,7 +20,7 @@ const marqueeVariants = {
       x: {
         repeat: Infinity,
         repeatType: 'loop',
-        duration: 15,
+        duration: 20,
         ease: 'linear',
       },
     },
@@ -31,7 +31,7 @@ export function ScrollingLogos({ items }: ScrollingLogosProps) {
   const extendedItems = [...items, ...items];
 
   return (
-    <div className="relative w-full overflow-hidden py-8">
+    <div className="relative w-full overflow-hidden py-8 group">
         <motion.div
             className="flex whitespace-nowrap"
             variants={marqueeVariants}
@@ -45,7 +45,7 @@ export function ScrollingLogos({ items }: ScrollingLogosProps) {
                         key={`${item.name}-${index}`}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="flex-shrink-0 mx-10 flex items-center justify-center transition-all duration-300 transform hover:scale-110"
+                        className="flex-shrink-0 mx-10 flex items-center justify-center transition-all duration-300 transform group-hover:opacity-50 hover:!opacity-100 hover:scale-110"
                         aria-label={item.name}
                         style={{ height: '60px' }} 
                     >
@@ -56,8 +56,8 @@ export function ScrollingLogos({ items }: ScrollingLogosProps) {
         </motion.div>
         
         {/* Gradients for seamless loop */}
-        <div className="absolute inset-y-0 left-0 w-32 bg-gradient-to-r from-secondary/50 via-secondary/20 to-transparent" />
-        <div className="absolute inset-y-0 right-0 w-32 bg-gradient-to-l from-secondary/50 via-secondary/20 to-transparent" />
+        <div className="absolute inset-y-0 left-0 w-32 bg-gradient-to-r from-secondary/30 to-transparent" />
+        <div className="absolute inset-y-0 right-0 w-32 bg-gradient-to-l from-secondary/30 to-transparent" />
     </div>
   );
 }
