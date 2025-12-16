@@ -8,28 +8,12 @@ import { getPlaceholderImage } from '@/lib/placeholder-images';
 import { Icons, IconName } from './icons';
 import { Separator } from './ui/separator';
 import React from 'react';
-
-const socialListContainerVariants = {
-  visible: {
-    transition: {
-      staggerChildren: 0.1,
-    },
-  },
-};
-
-const socialListItemVariants = {
-  hidden: { opacity: 0, y: 20 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    transition: {
-      type: "spring",
-      stiffness: 150,
-      damping: 15,
-      mass: 0.5,
-    },
-  },
-};
+import {
+  Carousel,
+  CarouselContent,
+  CarouselItem,
+} from '@/components/ui/carousel';
+import Autoplay from 'embla-carousel-autoplay';
 
 
 export function DiscographySection() {
@@ -67,6 +51,10 @@ export function DiscographySection() {
         mouseX.set(0);
         mouseY.set(0);
     };
+
+    const autoplayPlugin = React.useRef(
+        Autoplay({ delay: 2000, stopOnInteraction: true })
+    );
 
     return (
         <section id="sophomore-album" className="bg-secondary/30 relative overflow-hidden py-16 md:py-24">
@@ -144,30 +132,40 @@ export function DiscographySection() {
                         <p className="text-lg text-muted-foreground">
                             Click to Follow Eva Nyangasi and interact on...
                         </p>
-                        <motion.div 
-                          initial="hidden"
-                          whileInView="visible"
+                        <motion.div
+                          initial={{ opacity: 0, y: 50 }}
+                          whileInView={{ opacity: 1, y: 0 }}
                           viewport={{ once: true, margin: '-50px' }}
-                          variants={socialListContainerVariants}
-                          className="bg-card/40 backdrop-blur-sm rounded-2xl border border-border/30 p-4 flex flex-col items-center space-y-2 ring-1 ring-inset ring-accent/10"
+                          transition={{ duration: 0.8 }}
+                          className="bg-card/40 backdrop-blur-sm rounded-2xl border border-border/30 p-4 ring-1 ring-inset ring-accent/10"
                         >
-                           {socialPlatforms.map((platform) => {
-                             const Icon = Icons[platform.icon as IconName];
-                             return (
-                                <motion.a
-                                    key={platform.name}
-                                    href={platform.url}
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    className="group p-3 rounded-lg hover:bg-accent/10 transition-all duration-300 w-full flex justify-center"
-                                    aria-label={`Follow on ${platform.name}`}
-                                    variants={socialListItemVariants}
-                                    whileTap={{ scale: 0.95, transition: { type: 'spring', stiffness: 400, damping: 17 } }}
-                                >
-                                    <Icon className="h-10 w-24 object-contain drop-shadow-lg transition-all duration-300 group-hover:drop-shadow-[0_0_8px_hsl(var(--accent))] group-hover:scale-105" />
-                                </motion.a>
-                             )
-                           })}
+                           <Carousel
+                                plugins={[autoplayPlugin.current]}
+                                className="w-full"
+                                opts={{
+                                    align: "start",
+                                    loop: true,
+                                }}
+                            >
+                                <CarouselContent>
+                                    {socialPlatforms.map((platform, index) => {
+                                        const Icon = Icons[platform.icon as IconName];
+                                        return (
+                                            <CarouselItem key={index} className="basis-1/2 md:basis-1/3 flex justify-center">
+                                                <a
+                                                    href={platform.url}
+                                                    target="_blank"
+                                                    rel="noopener noreferrer"
+                                                    className="group p-3 rounded-lg hover:bg-accent/10 transition-all duration-300 flex justify-center"
+                                                    aria-label={`Follow on ${platform.name}`}
+                                                >
+                                                    <Icon className="h-10 w-24 object-contain drop-shadow-lg transition-all duration-300 group-hover:drop-shadow-[0_0_8px_hsl(var(--accent))] group-hover:scale-105" />
+                                                </a>
+                                            </CarouselItem>
+                                        );
+                                    })}
+                                </CarouselContent>
+                            </Carousel>
                         </motion.div>
                     </div>
                 </motion.div>
@@ -175,3 +173,4 @@ export function DiscographySection() {
         </section>
     );
 }
+
