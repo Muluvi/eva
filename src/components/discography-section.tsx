@@ -125,7 +125,7 @@ export function DiscographySection() {
                                                   href={platform.url}
                                                   target="_blank"
                                                   rel="noopener noreferrer"
-                                                  whileHover={{ scale: 1.15, transition: { type: 'spring', stiffness: 300 } }}
+                                                  whileHover={{ scale: 1.15, y: -5, transition: { type: 'spring', stiffness: 300 } }}
                                                   whileTap={{ scale: 0.95 }}
                                                   className="transform transition-transform"
                                                   aria-label={`Listen on ${platform.name}`}

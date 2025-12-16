@@ -8,7 +8,32 @@ import Image from 'next/image';
 
 const heroImages = getHeroImages();
 const IMAGE_INTERVAL = 5000; // 5 seconds
-const TRANSITION_DURATION = 1.0; // 1 second for a faster cross-fade
+const TRANSITION_DURATION = 1.5;
+
+const title = "EVA NYANGASI";
+const titleVariants = {
+  hidden: { opacity: 0 },
+  visible: {
+    opacity: 1,
+    transition: {
+      staggerChildren: 0.1,
+      delayChildren: 0.5,
+    },
+  },
+};
+
+const letterVariants = {
+  hidden: { opacity: 0, y: 50 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: {
+      type: 'spring',
+      damping: 12,
+      stiffness: 100,
+    },
+  },
+};
 
 export function HeroSection() {
   const [currentImage, setCurrentImage] = useState(0);
@@ -27,10 +52,16 @@ export function HeroSection() {
       <AnimatePresence initial={false}>
         <motion.div
           key={currentImage}
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          exit={{ opacity: 0 }}
-          transition={{ duration: TRANSITION_DURATION, ease: 'easeInOut' }}
+          initial={{ opacity: 0, scale: 1.15 }}
+          animate={{
+            opacity: 1,
+            scale: 1,
+            transition: { duration: TRANSITION_DURATION, ease: 'easeIn' },
+          }}
+          exit={{ 
+            opacity: 0,
+            transition: { duration: TRANSITION_DURATION, ease: 'easeOut' }
+          }}
           className="absolute inset-0"
         >
           <Image
@@ -39,7 +70,7 @@ export function HeroSection() {
             data-ai-hint={heroImages[currentImage].imageHint}
             fill
             className="object-cover"
-            priority // Prioritize loading for all images in the carousel
+            priority
             quality={100}
             sizes="100vw"
           />
@@ -53,21 +84,24 @@ export function HeroSection() {
       {/* Content */}
       <div className="absolute inset-0 flex items-end justify-center pb-20 md:pb-32">
         <div className="container mx-auto px-4 text-center">
-          <motion.div
-            initial={{ opacity: 0, y: 50 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 1, delay: 0.5 }}
-          >
             {/* Main Title */}
             <motion.h1
+              variants={titleVariants}
+              initial="hidden"
+              animate="visible"
               className="font-headline text-5xl md:text-7xl lg:text-8xl font-bold text-white drop-shadow-[0_10px_25px_rgba(0,0,0,0.9)] tracking-tight"
-              initial={{ opacity: 0, y: 30 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 1, delay: 0.7 }}
+              aria-label={title}
             >
-              EVA NYANGASI
+              {title.split("").map((char, index) => (
+                <motion.span
+                  key={index}
+                  variants={letterVariants}
+                  className="inline-block"
+                >
+                  {char === " " ? "\u00A0" : char}
+                </motion.span>
+              ))}
             </motion.h1>
-          </motion.div>
         </div>
       </div>
     </section>
