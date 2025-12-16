@@ -1,13 +1,14 @@
 
 "use client";
 
-import { motion } from 'framer-motion';
+import { motion, useMotionValue, useSpring, useTransform } from 'framer-motion';
 import { artistData } from '@/lib/data';
 import Image from 'next/image';
 import { getPlaceholderImage } from '@/lib/placeholder-images';
 import { Icons, IconName } from './icons';
 import { Separator } from './ui/separator';
 import { ScrollingLogos } from './scrolling-logos';
+import React from 'react';
 
 export function DiscographySection() {
     const albumImage = getPlaceholderImage('album-1');
@@ -17,6 +18,33 @@ export function DiscographySection() {
     const socialPlatforms = artistData.socialMedia.filter(p =>
         ['X', 'Facebook', 'Instagram', 'Tiktok'].includes(p.name)
     );
+
+    const mouseX = useMotionValue(0);
+    const mouseY = useMotionValue(0);
+
+    const springConfig = { stiffness: 100, damping: 20 };
+    const springX = useSpring(mouseX, springConfig);
+    const springY = useSpring(mouseY, springConfig);
+
+    const rotateX = useTransform(springY, [-0.5, 0.5], ['7.5deg', '-7.5deg']);
+    const rotateY = useTransform(springX, [-0.5, 0.5], ['-7.5deg', '7.5deg']);
+
+    const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
+        const rect = e.currentTarget.getBoundingClientRect();
+        const width = rect.width;
+        const height = rect.height;
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+        const xPct = x / width - 0.5;
+        const yPct = y / height - 0.5;
+        mouseX.set(xPct);
+        mouseY.set(yPct);
+    };
+
+    const handleMouseLeave = () => {
+        mouseX.set(0);
+        mouseY.set(0);
+    };
 
     return (
         <section id="sophomore-album" className="bg-secondary/30 relative overflow-hidden py-16 md:py-24">
@@ -31,51 +59,62 @@ export function DiscographySection() {
                     transition={{ duration: 0.8 }}
                     className="max-w-4xl mx-auto"
                 >
-                    <div className="bg-card/50 backdrop-blur-sm p-8 rounded-3xl shadow-2xl border border-border/50">
-                      <div className="grid md:grid-cols-2 gap-8 md:gap-12 items-center">
-                          {/* Album Art */}
-                          <div className="relative aspect-square rounded-2xl overflow-hidden shadow-lg bg-black/20">
-                            {albumImage && (
-                              <Image
-                                  src={albumImage.imageUrl}
-                                  alt={albumImage.description}
-                                  data-ai-hint={albumImage.imageHint}
-                                  fill
-                                  className="object-contain p-4"
-                                  sizes="(max-width: 768px) 100vw, 50vw"
-                              />
-                            )}
-                          </div>
+                    <motion.div
+                        onMouseMove={handleMouseMove}
+                        onMouseLeave={handleMouseLeave}
+                        style={{
+                            rotateX,
+                            rotateY,
+                            transformStyle: 'preserve-3d',
+                        }}
+                        className="w-full"
+                    >
+                        <div style={{transform: "translateZ(20px)"}} className="bg-card/50 backdrop-blur-sm p-8 rounded-3xl shadow-2xl border border-border/50">
+                          <div className="grid md:grid-cols-2 gap-8 md:gap-12 items-center">
+                              {/* Album Art */}
+                              <div className="relative aspect-square rounded-2xl overflow-hidden shadow-lg bg-black/20">
+                                {albumImage && (
+                                  <Image
+                                      src={albumImage.imageUrl}
+                                      alt={albumImage.description}
+                                      data-ai-hint={albumImage.imageHint}
+                                      fill
+                                      className="object-contain p-4"
+                                      sizes="(max-width: 768px) 100vw, 50vw"
+                                  />
+                                )}
+                              </div>
 
-                          {/* Content */}
-                          <div className="text-center md:text-left space-y-6">
-                              <h2 className="font-headline text-4xl md:text-5xl font-bold text-primary">
-                                  Beauty for Ashes
-                              </h2>
-                              <p className="text-lg text-muted-foreground">
-                                  Stream the album now on your favorite platform.
-                              </p>
+                              {/* Content */}
+                              <div className="text-center md:text-left space-y-6">
+                                  <h2 className="font-headline text-4xl md:text-5xl font-bold text-primary">
+                                      Beauty for Ashes
+                                  </h2>
+                                  <p className="text-lg text-muted-foreground">
+                                      Stream the album now on your favorite platform.
+                                  </p>
 
-                              <div className="flex justify-center md:justify-start items-center gap-6 pt-4">
-                                  {streamingPlatforms.map((platform) => {
-                                      const Icon = Icons[platform.icon as IconName];
-                                      return (
-                                          <a
-                                              key={platform.name}
-                                              href={platform.url}
-                                              target="_blank"
-                                              rel="noopener noreferrer"
-                                              className="transform transition-transform hover:scale-110"
-                                              aria-label={`Listen on ${platform.name}`}
-                                          >
-                                              <Icon className="h-10 text-foreground" />
-                                          </a>
-                                      );
-                                  })}
+                                  <div className="flex justify-center md:justify-start items-center gap-6 pt-4">
+                                      {streamingPlatforms.map((platform) => {
+                                          const Icon = Icons[platform.icon as IconName];
+                                          return (
+                                              <a
+                                                  key={platform.name}
+                                                  href={platform.url}
+                                                  target="_blank"
+                                                  rel="noopener noreferrer"
+                                                  className="transform transition-transform hover:scale-110"
+                                                  aria-label={`Listen on ${platform.name}`}
+                                              >
+                                                  <Icon className="h-10 text-foreground" />
+                                              </a>
+                                          );
+                                      })}
+                                  </div>
                               </div>
                           </div>
-                      </div>
-                    </div>
+                        </div>
+                    </motion.div>
                     
                     <Separator className="my-12 bg-border/50" />
 
