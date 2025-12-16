@@ -11,6 +11,7 @@ import { artistData } from '@/lib/data';
 import { ParallaxSection } from '@/components/parallax-section';
 import { SingleVideoSection } from '@/components/video-section';
 import { BookOpenText } from 'lucide-react';
+import { Separator } from '@/components/ui/separator';
 
 function TestamentOfFaithSection() {
     return (
@@ -41,12 +42,12 @@ export default function Home() {
       <main>
         <HeroSection />
         <div id="videos">
-          <SingleVideoSection
-            video={videos[0]}
-            isPlaying={currentlyPlayingVideo === videos[0].id}
-            onPlay={() => setCurrentlyPlayingVideo(videos[0].id)}
-            isPriority={true}
-          />
+            <SingleVideoSection
+                video={videos[0]}
+                isPlaying={currentlyPlayingVideo === videos[0].id}
+                onPlay={() => setCurrentlyPlayingVideo(videos[0].id)}
+                isPriority={true}
+            />
         </div>
         <BiographySection />
         <SingleVideoSection

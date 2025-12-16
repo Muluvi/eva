@@ -36,8 +36,10 @@ export default function RootLayout({
     <html lang="en" className="dark" suppressHydrationWarning>
       <body className={`antialiased ${alegreya.variable} ${inter.variable}`}>
           <ScrollProgress />
-          {children}
-          <ContactSection />
+          <main>
+            {children}
+            <ContactSection />
+          </main>
           <Toaster />
       </body>
     </html>
