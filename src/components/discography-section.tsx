@@ -146,13 +146,7 @@ export function DiscographySection() {
                         <p className="text-lg text-muted-foreground">
                             Click to Follow Eva Nyangasi and interact on...
                         </p>
-                        <motion.div
-                          variants={containerVariants}
-                          initial="hidden"
-                          whileInView="visible"
-                          viewport={{ once: true, margin: '-50px' }}
-                          className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-4"
-                        >
+                        <div className="flex justify-center items-center gap-6 pt-4">
                            {socialPlatforms.map((platform) => {
                                 const Icon = Icons[platform.icon as IconName];
                                 return (
@@ -161,17 +155,16 @@ export function DiscographySection() {
                                         href={platform.url}
                                         target="_blank"
                                         rel="noopener noreferrer"
-                                        variants={itemVariants}
-                                        whileHover={{ y: -5, transition: { type: 'spring', stiffness: 300 } }}
+                                        whileHover={{ scale: 1.15, y: -5, transition: { type: 'spring', stiffness: 300 } }}
                                         whileTap={{ scale: 0.95 }}
-                                        className="group p-4 bg-card/40 backdrop-blur-sm rounded-2xl border border-border/30 hover:border-accent/50 transition-all duration-300 flex justify-center items-center aspect-square"
+                                        className="transform transition-transform"
                                         aria-label={`Follow on ${platform.name}`}
                                     >
-                                        <Icon className="h-12 w-auto object-contain drop-shadow-lg transition-all duration-300 group-hover:drop-shadow-[0_0_8px_hsl(var(--accent))]" />
+                                        <Icon className="h-8 md:h-10 text-foreground drop-shadow-lg hover:drop-shadow-[0_0_8px_hsl(var(--accent))]" />
                                     </motion.a>
                                 );
                             })}
-                        </motion.div>
+                        </div>
                     </div>
                 </motion.div>
             </div>
