@@ -96,7 +96,7 @@ export function HeroSection() {
       <div className="absolute inset-0 bg-gradient-to-r from-black/30 via-transparent to-black/30" />
 
       {/* Content */}
-      <div className="absolute inset-0 flex items-end justify-center text-center pb-20 md:pb-24">
+      <div className="absolute inset-0 flex items-end justify-center text-center pb-24 md:pb-28">
         <div className="container mx-auto px-4">
             {/* Main Title */}
             <motion.h1
