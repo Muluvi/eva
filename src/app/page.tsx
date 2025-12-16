@@ -11,18 +11,17 @@ import { Footer } from '@/components/footer';
 import { Header } from '@/components/header';
 import { motion } from 'framer-motion';
 import { artistData } from '@/lib/data';
-import { Separator } from '@/components/ui/separator';
 import { ParallaxSection } from '@/components/parallax-section';
 import { SingleVideoSection } from '@/components/video-section';
 import { useState } from 'react';
-import { BookOpenText, Disc3 } from 'lucide-react';
+import { BookOpenText } from 'lucide-react';
 
 function TestamentOfFaithSection() {
     return (
         <section className="bg-background py-16 md:py-24">
             <div className="container mx-auto px-4 md:px-6 relative z-10">
                 <motion.div 
-                    initial={{ opacity: 0, y: 30 }}
+                    initial={{ opacity: 0, y: 20 }}
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true, margin: '-100px' }}
                     transition={{ duration: 0.8 }}
@@ -40,19 +39,6 @@ function TestamentOfFaithSection() {
     );
 }
 
-function SectionSeparator() {
-    return (
-        <div className="bg-background py-4 md:py-8">
-            <div className="container mx-auto px-4 md:px-6 flex items-center justify-center gap-4">
-                <Separator className="bg-border/50 flex-1" />
-                <Disc3 className="w-5 h-5 text-accent animate-spin [animation-duration:5s]" />
-                <Separator className="bg-border/50 flex-1" />
-            </div>
-        </div>
-    );
-}
-
-
 export default function Home() {
   const [currentlyPlayingVideo, setCurrentlyPlayingVideo] = useState<string | null>(null);
 
@@ -66,35 +52,26 @@ export default function Home() {
           currentlyPlayingVideo={currentlyPlayingVideo}
           setCurrentlyPlayingVideo={setCurrentlyPlayingVideo}
         />
-        <SectionSeparator />
         <BiographySection />
-        <SectionSeparator />
         <ParallaxSection imageId="parallax-1" />
-        <SectionSeparator />
         <SingleVideoSection
           videoId="wmtenin689Y"
           currentlyPlayingVideo={currentlyPlayingVideo}
           setCurrentlyPlayingVideo={setCurrentlyPlayingVideo}
         />
-        <SectionSeparator />
         <TestamentOfFaithSection />
-        <SectionSeparator />
         <SingleVideoSection
           videoId="fFGvWgeHDzk"
           currentlyPlayingVideo={currentlyPlayingVideo}
           setCurrentlyPlayingVideo={setCurrentlyPlayingVideo}
         />
-        <SectionSeparator />
         <DiscographySection />
-        <SectionSeparator />
         <SingleVideoSection
           videoId="gcBIZUwD1lI"
           currentlyPlayingVideo={currentlyPlayingVideo}
           setCurrentlyPlayingVideo={setCurrentlyPlayingVideo}
         />
-        <SectionSeparator />
         <ServicesSection />
-        <SectionSeparator />
         <ContactSection />
       </main>
       <Footer />

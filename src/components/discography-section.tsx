@@ -6,7 +6,6 @@ import { artistData } from '@/lib/data';
 import Image from 'next/image';
 import { getPlaceholderImage } from '@/lib/placeholder-images';
 import { Icons, IconName } from './icons';
-import { Separator } from './ui/separator';
 import React from 'react';
 import { Button } from './ui/button';
 import Link from 'next/link';
@@ -34,7 +33,7 @@ export function DiscographySection() {
                     className="max-w-4xl mx-auto"
                 >
                     <motion.div
-                        className="w-full bg-card/50 backdrop-blur-sm p-8 rounded-3xl shadow-2xl border border-border/50"
+                        className="w-full bg-card/50 backdrop-blur-sm p-6 md:p-8 rounded-3xl shadow-2xl border border-border/50"
                     >
                           <div className="grid md:grid-cols-2 gap-8 md:gap-12 items-center">
                               {/* Album Art */}
@@ -74,7 +73,7 @@ export function DiscographySection() {
                                                   href={platform.url}
                                                   target="_blank"
                                                   rel="noopener noreferrer"
-                                                  whileHover={{ scale: 1.15, y: -5, transition: { type: 'spring', stiffness: 300 } }}
+                                                  whileHover={{ scale: 1.2, y: -5, transition: { type: 'spring', stiffness: 300 } }}
                                                   whileTap={{ scale: 0.95 }}
                                                   className="transform transition-transform"
                                                   aria-label={`Listen on ${platform.name}`}
@@ -88,23 +87,19 @@ export function DiscographySection() {
                           </div>
                     </motion.div>
                     
-                    <Separator className="my-12 bg-border/50" />
-
-                    <div className="text-center space-y-4">
+                    <div className="text-center space-y-4 mt-16">
                         <p className="text-lg text-muted-foreground">
                             Click to Follow Eva Nyangasi and interact on...
                         </p>
                         <ScrollingLogos items={socialPlatforms} />
                     </div>
 
-                    <Separator className="my-12 bg-border/50" />
-
                     <motion.div 
                         initial={{ opacity: 0, y: 20 }}
                         whileInView={{ opacity: 1, y: 0 }}
                         viewport={{ once: true, margin: "-100px" }}
                         transition={{ duration: 0.8 }}
-                        className="text-center space-y-6 max-w-2xl mx-auto"
+                        className="text-center space-y-6 max-w-2xl mx-auto mt-16"
                     >
                         <p className="text-lg text-muted-foreground">
                             Be part of the journey. Give feedback!

@@ -22,7 +22,7 @@ export function SingleVideoSection({ videoId, currentlyPlayingVideo, setCurrentl
     target: containerRef,
     offset: ["start end", "end start"]
   });
-  const y = useTransform(scrollYProgress, [0, 1], ["-5%", "5%"]);
+  const y = useTransform(scrollYProgress, [0, 1], ["-2%", "2%"]);
 
 
   if (!video) return null;
@@ -33,10 +33,10 @@ export function SingleVideoSection({ videoId, currentlyPlayingVideo, setCurrentl
   const isPlaying = currentlyPlayingVideo === video.id;
 
   return (
-    <section className="bg-background relative overflow-hidden py-12 md:py-16">
+    <section className="bg-background relative overflow-hidden py-16 md:py-24">
       <div className="container mx-auto px-4 md:px-6 relative z-10">
         <motion.div
-          initial={{ opacity: 0, y: 30 }}
+          initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: '-100px' }}
           transition={{ duration: 0.6 }}

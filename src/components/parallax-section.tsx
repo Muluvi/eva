@@ -18,14 +18,14 @@ export function ParallaxSection({ imageId }: ParallaxSectionProps) {
     offset: ['start end', 'end start'],
   });
 
-  const y = useTransform(scrollYProgress, [0, 1], ['-5%', '5%']);
+  const y = useTransform(scrollYProgress, [0, 1], ['-2%', '2%']);
 
   if (!image) return null;
 
   return (
     <section 
       ref={containerRef}
-      className="bg-background py-12"
+      className="bg-background py-16 md:py-24"
       aria-label={image.description}
     >
       <div className="container mx-auto px-4 md:px-6">
