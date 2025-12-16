@@ -42,7 +42,7 @@ export function Header() {
       className={cn(
         'fixed top-0 left-0 right-0 z-40 transition-all duration-300',
         showHeaderBg
-          ? 'bg-background/95 backdrop-blur-xl shadow-lg'
+          ? 'bg-background/80 backdrop-blur-lg shadow-md'
           : 'bg-transparent'
       )}
     >
@@ -53,25 +53,17 @@ export function Header() {
 
         <nav className="hidden md:flex items-center gap-6 justify-center">
           {navItems.map((item) => (
-            <motion.div key={item.href} className="relative">
-              <Link
-                href={item.href}
-                className={cn(
-                  'text-sm font-medium transition-colors relative',
-                  showHeaderBg ? 'text-foreground/80 hover:text-primary' : 'text-white/90 hover:text-white'
-                )}
-                style={{ textShadow: showHeaderBg ? 'none' : '1px 1px 4px rgba(0,0,0,0.7)'}}
-              >
-                {item.label}
-                <motion.div
-                  className="absolute bottom-[-4px] left-0 right-0 h-[2px] bg-primary"
-                  initial={{ scaleX: 0 }}
-                  whileHover={{ scaleX: 1 }}
-                  transition={{ duration: 0.3, ease: 'easeOut' }}
-                  style={{ originX: 0.5 }}
-                />
-              </Link>
-            </motion.div>
+            <Link
+              key={item.href}
+              href={item.href}
+              className={cn(
+                'text-sm font-medium transition-colors',
+                showHeaderBg ? 'text-foreground/70 hover:text-primary' : 'text-white/80 hover:text-white'
+              )}
+              style={{ textShadow: showHeaderBg ? 'none' : '1px 1px 4px rgba(0,0,0,0.5)'}}
+            >
+              {item.label}
+            </Link>
           ))}
         </nav>
 
@@ -98,7 +90,7 @@ export function Header() {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ ease: 'easeOut' }}
-          className="md:hidden bg-background/98 backdrop-blur-lg border-t border-border"
+          className="md:hidden bg-background/95 backdrop-blur-md border-t border-border shadow-2xl"
         >
           <nav className="container mx-auto px-4 py-6 flex flex-col gap-4">
             {navItems.map((item, index) => (

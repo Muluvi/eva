@@ -11,7 +11,7 @@ export function ContactSection() {
   const contactImage = getPlaceholderImage('contact-bg');
 
   return (
-    <section id="contact" className="relative w-full h-[70vh] md:h-[80vh]">
+    <section id="contact" className="relative w-full h-[70vh] md:h-[80vh] bg-background">
       {contactImage && (
         <Image
           src={contactImage.imageUrl}
