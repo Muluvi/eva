@@ -34,14 +34,14 @@ export function DiscographySection() {
                     <div className="bg-card/50 backdrop-blur-sm p-8 rounded-3xl shadow-2xl border border-border/50">
                       <div className="grid md:grid-cols-2 gap-8 md:gap-12 items-center">
                           {/* Album Art */}
-                          <div className="relative aspect-square rounded-2xl overflow-hidden shadow-lg">
+                          <div className="relative aspect-square rounded-2xl overflow-hidden shadow-lg bg-black/20">
                             {albumImage && (
                               <Image
                                   src={albumImage.imageUrl}
                                   alt={albumImage.description}
                                   data-ai-hint={albumImage.imageHint}
                                   fill
-                                  className="object-cover"
+                                  className="object-contain p-4"
                                   sizes="(max-width: 768px) 100vw, 50vw"
                               />
                             )}

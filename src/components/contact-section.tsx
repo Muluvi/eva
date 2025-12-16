@@ -20,7 +20,7 @@ export function ContactSection() {
             alt={contactImage.description}
             data-ai-hint={contactImage.imageHint}
             fill
-            className="object-cover"
+            className="object-contain"
             quality={90}
             />
             <div className="absolute inset-0 bg-gradient-to-b from-background via-background/70 to-background" />

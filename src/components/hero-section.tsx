@@ -38,7 +38,7 @@ export function HeroSection() {
             alt={heroImages[currentImage].description}
             data-ai-hint={heroImages[currentImage].imageHint}
             fill
-            className="object-cover"
+            className="object-contain"
             priority // Prioritize loading for all images in the carousel
             quality={100}
             sizes="100vw"

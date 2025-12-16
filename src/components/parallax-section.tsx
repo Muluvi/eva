@@ -19,13 +19,13 @@ export function ParallaxSection({ imageId }: ParallaxSectionProps) {
       aria-label={image.description}
     >
       <div className="container mx-auto px-4 md:px-6">
-        <div className="relative h-[60vh] md:h-[80vh] rounded-3xl overflow-hidden shadow-2xl shadow-accent/20 border-4 border-card/60">
+        <div className="relative h-[60vh] md:h-[80vh] rounded-3xl overflow-hidden shadow-2xl shadow-accent/20 border-4 border-card/60 bg-black">
           <Image
             src={image.imageUrl}
             alt={image.description}
             data-ai-hint={image.imageHint}
             fill
-            className="object-cover"
+            className="object-contain"
             sizes="100vw"
             quality={100}
             priority

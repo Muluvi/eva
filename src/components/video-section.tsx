@@ -44,14 +44,14 @@ export function SingleVideoSection({ videoId }: SingleVideoSectionProps) {
           ) : (
             <div
               onClick={() => setPlayingVideo(video.id)}
-              className="relative aspect-video rounded-2xl overflow-hidden cursor-pointer bg-card shadow-xl hover:shadow-2xl hover:shadow-accent/20 transition-all border-2 border-transparent hover:border-accent/50"
+              className="relative aspect-video rounded-2xl overflow-hidden cursor-pointer bg-black shadow-xl hover:shadow-2xl hover:shadow-accent/20 transition-all border-2 border-transparent hover:border-accent/50"
             >
               <Image
                 src={thumbnail.imageUrl}
                 alt={video.title}
                 data-ai-hint={thumbnail.imageHint}
                 fill
-                className="object-cover group-hover:scale-105 transition-transform duration-500"
+                className="object-contain group-hover:scale-105 transition-transform duration-500"
                 sizes="(max-width: 768px) 100vw, (max-width: 1024px) 896px, 50vw"
                 quality={95}
               />

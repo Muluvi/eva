@@ -66,7 +66,7 @@ export function BiographySection() {
                     alt={profileImage.description}
                     data-ai-hint={profileImage.imageHint}
                     fill
-                    className="object-cover"
+                    className="object-contain"
                     sizes="(max-width: 1024px) 100vw, 40vw"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/30 to-transparent" />
