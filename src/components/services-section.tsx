@@ -115,10 +115,10 @@ const ServiceCard = ({ service }: { service: typeof artistData.services[0] }) =>
 
         {/* Content */}
         <div className="relative z-10 space-y-4 flex-grow" style={{ transform: "translateZ(40px)" }}>
-          <h3 className="font-headline text-2xl font-bold text-foreground">
+          <h3 className="font-headline text-xl md:text-2xl font-bold text-foreground">
             {service.title}
           </h3>
-          <p className="text-muted-foreground leading-relaxed">
+          <p className="text-sm md:text-base text-muted-foreground leading-relaxed">
             {service.description}
           </p>
         </div>
@@ -134,7 +134,7 @@ export function ServicesSection() {
   );
 
   return (
-    <section id="services" className="bg-background relative overflow-hidden py-24">
+    <section id="services" className="bg-background relative overflow-hidden py-16 md:py-24">
       {/* Background Pattern */}
       <div className="absolute inset-0 opacity-5">
         <div className="absolute inset-0" style={{
@@ -152,10 +152,10 @@ export function ServicesSection() {
           transition={{ duration: 0.8 }}
           className="text-center mb-12"
         >
-          <h2 className="font-headline text-5xl font-bold text-primary">
+          <h2 className="font-headline text-4xl md:text-5xl font-bold text-primary">
             Ministry Services
           </h2>
-          <p className="text-lg text-muted-foreground max-w-2xl mx-auto mt-4">
+          <p className="text-base md:text-lg text-muted-foreground max-w-2xl mx-auto mt-4">
             Available for worship leading, speaking engagements, and special performances
           </p>
           <div className="w-24 h-1 bg-accent mx-auto mt-6" />
@@ -170,7 +170,7 @@ export function ServicesSection() {
         >
           <Carousel
             plugins={[plugin.current]}
-            className="w-full max-w-4xl mx-auto"
+            className="w-full max-w-md md:max-w-4xl mx-auto"
             onMouseEnter={plugin.current.stop}
             onMouseLeave={plugin.current.reset}
             opts={{
@@ -199,7 +199,7 @@ export function ServicesSection() {
           transition={{ duration: 0.8, delay: 0.2 }}
           className="text-center mt-12"
         >
-          <p className="text-lg text-muted-foreground mb-6">
+          <p className="text-base md:text-lg text-muted-foreground mb-6">
             Interested in booking Eva for your event?
           </p>
           <Button asChild size="lg" className="rounded-full font-semibold text-lg shadow-lg hover:shadow-xl hover:shadow-accent/20 transition-all hover:scale-105">

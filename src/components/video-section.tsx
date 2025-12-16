@@ -1,9 +1,9 @@
 
 "use client";
 
-import { motion } from 'framer-motion';
+import { motion, useScroll, useTransform } from 'framer-motion';
 import { Play, Youtube } from 'lucide-react';
-import { useState } from 'react';
+import { useState, useRef } from 'react';
 import { artistData } from '@/lib/data';
 import Image from 'next/image';
 import { getPlaceholderImage } from '@/lib/placeholder-images';
@@ -15,6 +15,14 @@ type SingleVideoSectionProps = {
 export function SingleVideoSection({ videoId }: SingleVideoSectionProps) {
   const [playingVideo, setPlayingVideo] = useState<string | null>(null);
   const video = artistData.videos.find(v => v.id === videoId);
+
+  const containerRef = useRef<HTMLDivElement>(null);
+  const { scrollYProgress } = useScroll({
+    target: containerRef,
+    offset: ["start end", "end start"]
+  });
+  const y = useTransform(scrollYProgress, [0, 1], ["-10%", "10%"]);
+
 
   if (!video) return null;
 
@@ -43,18 +51,21 @@ export function SingleVideoSection({ videoId }: SingleVideoSectionProps) {
             </div>
           ) : (
             <div
+              ref={containerRef}
               onClick={() => setPlayingVideo(video.id)}
               className="relative aspect-video rounded-2xl overflow-hidden cursor-pointer bg-black shadow-xl hover:shadow-2xl hover:shadow-accent/20 transition-all border-2 border-transparent hover:border-accent/50"
             >
-              <Image
-                src={thumbnail.imageUrl}
-                alt={video.title}
-                data-ai-hint={thumbnail.imageHint}
-                fill
-                className="object-contain group-hover:scale-105 transition-transform duration-500"
-                sizes="(max-width: 768px) 100vw, (max-width: 1024px) 896px, 50vw"
-                quality={95}
-              />
+              <motion.div className="absolute inset-0" style={{ y }}>
+                <Image
+                  src={thumbnail.imageUrl}
+                  alt={video.title}
+                  data-ai-hint={thumbnail.imageHint}
+                  fill
+                  className="object-cover group-hover:scale-105 transition-transform duration-500"
+                  sizes="(max-width: 768px) 100vw, (max-width: 1024px) 896px, 50vw"
+                  quality={95}
+                />
+              </motion.div>
               <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/40 to-transparent" />
               <div className="absolute inset-0 flex items-center justify-center">
                 <motion.div

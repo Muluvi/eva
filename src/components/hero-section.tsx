@@ -38,7 +38,7 @@ export function HeroSection() {
             alt={heroImages[currentImage].description}
             data-ai-hint={heroImages[currentImage].imageHint}
             fill
-            className="object-contain"
+            className="object-cover"
             priority // Prioritize loading for all images in the carousel
             quality={100}
             sizes="100vw"
@@ -60,7 +60,7 @@ export function HeroSection() {
           >
             {/* Main Title */}
             <motion.h1
-              className="font-headline text-6xl md:text-7xl lg:text-8xl font-bold text-white drop-shadow-[0_10px_25px_rgba(0,0,0,0.9)] tracking-tight"
+              className="font-headline text-5xl md:text-7xl lg:text-8xl font-bold text-white drop-shadow-[0_10px_25px_rgba(0,0,0,0.9)] tracking-tight"
               initial={{ opacity: 0, y: 30 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 1, delay: 0.7 }}

@@ -34,7 +34,7 @@ export function BiographySection() {
       <div className="absolute top-0 right-0 w-96 h-96 bg-primary/5 rounded-full blur-3xl" />
       <div className="absolute bottom-0 left-0 w-96 h-96 bg-accent/5 rounded-full blur-3xl" />
 
-      <div className="container mx-auto px-4 md:px-6 relative z-10 py-24">
+      <div className="container mx-auto px-4 md:px-6 relative z-10 py-16 md:py-24">
         {/* Section Header */}
         <motion.div
           initial={{ opacity: 0, y: 30 }}
@@ -43,7 +43,7 @@ export function BiographySection() {
           transition={{ duration: 0.8 }}
           className="text-center mb-12"
         >
-          <h2 className="font-headline text-5xl font-bold text-primary mb-4">
+          <h2 className="font-headline text-4xl md:text-5xl font-bold text-primary mb-4">
             About Eva
           </h2>
           <div className="w-24 h-1 bg-accent mx-auto" />
@@ -66,7 +66,7 @@ export function BiographySection() {
                     alt={profileImage.description}
                     data-ai-hint={profileImage.imageHint}
                     fill
-                    className="object-contain"
+                    className="object-cover"
                     sizes="(max-width: 1024px) 100vw, 40vw"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/30 to-transparent" />
@@ -83,13 +83,13 @@ export function BiographySection() {
             className="space-y-6 lg:col-span-3"
           >
             <motion.div variants={itemVariants}>
-              <p className="text-lg text-muted-foreground leading-relaxed">
+              <p className="text-base md:text-lg text-muted-foreground leading-relaxed">
                 {artistData.biography.short}
               </p>
             </motion.div>
 
             <motion.div variants={itemVariants} className="space-y-4">
-              <h3 className="font-headline text-2xl font-bold text-foreground flex items-center gap-3">
+              <h3 className="font-headline text-xl md:text-2xl font-bold text-foreground flex items-center gap-3">
                 <Music className="w-7 h-7 text-primary" />
                 The Journey
               </h3>
@@ -105,11 +105,11 @@ export function BiographySection() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: '-100px' }}
           transition={{ duration: 0.8 }}
-          className="relative p-8 md:p-12 bg-gradient-to-br from-primary/10 to-accent/10 rounded-2xl border border-primary/20 max-w-4xl mx-auto text-center"
+          className="relative p-6 md:p-12 bg-gradient-to-br from-primary/10 to-accent/10 rounded-2xl border border-primary/20 max-w-4xl mx-auto text-center"
         >
-          <Quote className="absolute top-4 left-4 md:top-6 md:left-6 w-8 h-8 text-primary/30" />
-          <Quote className="absolute bottom-4 right-4 md:bottom-6 md:right-6 w-8 h-8 text-primary/30" />
-          <p className="text-xl md:text-2xl font-medium text-foreground italic leading-relaxed">
+          <Quote className="absolute top-4 left-4 w-6 h-6 md:w-8 md:h-8 text-primary/30" />
+          <Quote className="absolute bottom-4 right-4 w-6 h-6 md:w-8 md:h-8 text-primary/30" />
+          <p className="text-lg md:text-2xl font-medium text-foreground italic leading-relaxed">
             "{artistData.biography.quote}"
           </p>
         </motion.div>

@@ -20,7 +20,7 @@ export function ContactSection() {
             alt={contactImage.description}
             data-ai-hint={contactImage.imageHint}
             fill
-            className="object-contain"
+            className="object-cover"
             quality={90}
             />
             <div className="absolute inset-0 bg-gradient-to-b from-background via-background/70 to-background" />
@@ -28,7 +28,7 @@ export function ContactSection() {
         </div>
       )}
 
-      <div className="container mx-auto px-4 md:px-6 relative z-10 py-24">
+      <div className="container mx-auto px-4 md:px-6 relative z-10 py-16 md:py-24">
         {/* Section Header */}
         <motion.div
           initial={{ opacity: 0, y: 30 }}
@@ -37,10 +37,10 @@ export function ContactSection() {
           transition={{ duration: 0.8 }}
           className="text-center mb-8"
         >
-          <h2 className="font-headline text-5xl font-bold text-primary mb-4">
+          <h2 className="font-headline text-4xl md:text-5xl font-bold text-primary mb-4">
             Get In Touch
           </h2>
-          <p className="text-lg text-foreground/80 max-w-2xl mx-auto">
+          <p className="text-base md:text-lg text-foreground/80 max-w-2xl mx-auto">
             Let's connect for bookings, press inquiries, or general questions
           </p>
           <div className="w-24 h-1 bg-accent mx-auto mt-6" />
@@ -52,21 +52,21 @@ export function ContactSection() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: '-100px' }}
             transition={{ duration: 0.6 }}
-            className="group relative p-8 max-w-2xl mx-auto bg-card/80 backdrop-blur-md rounded-3xl border border-border/50 hover:border-accent/50 transition-all shadow-xl hover:shadow-2xl hover:shadow-accent/20"
+            className="group relative p-6 md:p-8 max-w-2xl mx-auto bg-card/80 backdrop-blur-md rounded-3xl border border-border/50 hover:border-accent/50 transition-all shadow-xl hover:shadow-2xl hover:shadow-accent/20"
         >
             <div className="absolute inset-0 bg-gradient-to-br from-accent/10 to-transparent rounded-3xl opacity-0 group-hover:opacity-100 transition-opacity" />
             
             <div className="relative z-10 space-y-6 text-center">
-                <h3 className="font-bold text-2xl text-foreground mb-4">
+                <h3 className="font-bold text-xl md:text-2xl text-foreground mb-4">
                   Contact & Management
                 </h3>
                 
                 <div className="space-y-4">
-                    <a href={`mailto:${artistData.contact.email}`} className="flex items-center justify-center gap-3 text-accent font-medium transition-colors hover:text-accent-foreground">
+                    <a href={`mailto:${artistData.contact.email}`} className="flex items-center justify-center gap-3 text-accent font-medium transition-colors hover:text-accent-foreground text-sm md:text-base">
                         <Mail className="w-5 h-5" />
                         <span>{artistData.contact.email}</span>
                     </a>
-                    <a href={`tel:${artistData.contact.phone}`} className="flex items-center justify-center gap-3 text-accent font-medium transition-colors hover:text-accent-foreground">
+                    <a href={`tel:${artistData.contact.phone}`} className="flex items-center justify-center gap-3 text-accent font-medium transition-colors hover:text-accent-foreground text-sm md:text-base">
                         <Phone className="w-5 h-5" />
                         <span>{artistData.contact.phone}</span>
                     </a>
@@ -82,9 +82,9 @@ export function ContactSection() {
             transition={{ duration: 0.8, delay: 0.4 }}
             className="text-center mt-8"
         >
-            <div className="inline-flex items-center gap-3 px-6 py-3 bg-card/80 backdrop-blur-md rounded-full border border-border/50">
-                <MapPin className="w-5 h-5 text-accent" />
-                <span className="text-foreground font-medium">Based in {artistData.contact.location}</span>
+            <div className="inline-flex items-center gap-3 px-4 py-2 md:px-6 md:py-3 bg-card/80 backdrop-blur-md rounded-full border border-border/50">
+                <MapPin className="w-4 h-4 md:w-5 md:h-5 text-accent" />
+                <span className="text-sm md:text-base text-foreground font-medium">Based in {artistData.contact.location}</span>
             </div>
         </motion.div>
       </div>

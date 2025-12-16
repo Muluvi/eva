@@ -3,6 +3,8 @@
 
 import { getPlaceholderImage } from '@/lib/placeholder-images';
 import Image from 'next/image';
+import { useScroll, useTransform, motion } from 'framer-motion';
+import { useRef } from 'react';
 
 type ParallaxSectionProps = {
   imageId: string;
@@ -10,26 +12,36 @@ type ParallaxSectionProps = {
 
 export function ParallaxSection({ imageId }: ParallaxSectionProps) {
   const image = getPlaceholderImage(imageId);
+  const containerRef = useRef<HTMLElement>(null);
+  const { scrollYProgress } = useScroll({
+    target: containerRef,
+    offset: ['start end', 'end start'],
+  });
+
+  const y = useTransform(scrollYProgress, [0, 1], ['-10%', '10%']);
 
   if (!image) return null;
 
   return (
     <section 
+      ref={containerRef}
       className="bg-background py-12"
       aria-label={image.description}
     >
       <div className="container mx-auto px-4 md:px-6">
         <div className="relative h-[60vh] md:h-[80vh] rounded-3xl overflow-hidden shadow-2xl shadow-accent/20 border-4 border-card/60 bg-black">
-          <Image
-            src={image.imageUrl}
-            alt={image.description}
-            data-ai-hint={image.imageHint}
-            fill
-            className="object-contain"
-            sizes="100vw"
-            quality={100}
-            priority
-          />
+          <motion.div className="absolute inset-0" style={{ y }}>
+            <Image
+              src={image.imageUrl}
+              alt={image.description}
+              data-ai-hint={image.imageHint}
+              fill
+              className="object-cover"
+              sizes="100vw"
+              quality={100}
+              priority
+            />
+          </motion.div>
         </div>
       </div>
     </section>

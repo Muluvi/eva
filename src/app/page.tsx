@@ -17,7 +17,7 @@ import { SingleVideoSection } from '@/components/video-section';
 
 function TestamentOfFaithSection() {
     return (
-        <section className="bg-background py-24">
+        <section className="bg-background py-16 md:py-24">
             <div className="container mx-auto px-4 md:px-6 relative z-10">
                 <motion.div 
                     initial={{ opacity: 0, y: 30 }}
@@ -26,9 +26,9 @@ function TestamentOfFaithSection() {
                     transition={{ duration: 0.8 }}
                     className="max-w-3xl mx-auto text-center space-y-6"
                 >
-                    <h3 className="font-headline text-2xl font-bold text-foreground">A Testament of Faith</h3>
-                    <p className="text-muted-foreground leading-relaxed">{artistData.biography.music}</p>
-                    <p className="text-muted-foreground leading-relaxed">{artistData.biography.testimony}</p>
+                    <h3 className="font-headline text-xl md:text-2xl font-bold text-foreground">A Testament of Faith</h3>
+                    <p className="text-muted-foreground leading-relaxed text-sm md:text-base">{artistData.biography.music}</p>
+                    <p className="text-muted-foreground leading-relaxed text-sm md:text-base">{artistData.biography.testimony}</p>
                 </motion.div>
             </div>
         </section>
