@@ -24,15 +24,7 @@ export function FloatingBookingButton() {
       >
         <div className="absolute inset-0 bg-gradient-to-r from-accent to-primary opacity-0 group-hover:opacity-100 transition-opacity" />
         <motion.div
-            animate={{
-                y: ["0%", "-20%", "0%"],
-            }}
-            transition={{
-                duration: 3,
-                ease: "easeInOut",
-                repeat: Infinity,
-                repeatDelay: 1
-            }}
+            className="animate-float"
         >
           <Music className="w-8 h-8 relative z-10" />
         </motion.div>

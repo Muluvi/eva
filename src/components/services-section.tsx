@@ -66,7 +66,7 @@ const ServiceCard = ({ service }: { service: typeof artistData.services[0] }) =>
       style={{
         rotateY,
         rotateX,
-        transformStyle: 'preserve-3d',
+        transformStyle: 'preserve-d',
       }}
       className="group relative h-full w-full"
     >
@@ -89,7 +89,7 @@ const ServiceCard = ({ service }: { service: typeof artistData.services[0] }) =>
               ]
             ),
             opacity: useTransform(mouseY, [-0.5, 0, 0.5], [1, 0.5, 1]),
-            transformStyle: "preserve-3d",
+            transformStyle: "preserve-d",
             transform: "translateZ(20px)",
           }}
         />
@@ -101,7 +101,7 @@ const ServiceCard = ({ service }: { service: typeof artistData.services[0] }) =>
                 y: glareY,
                 background: "radial-gradient(ellipse at center, rgba(255,255,255,0.3) 0%, rgba(255,255,255,0) 60%)",
                 opacity: glareOpacity,
-                transformStyle: "preserve-3d",
+                transformStyle: "preserve-d",
                 transform: "translateZ(50px) rotate(45deg)",
             }}
         />

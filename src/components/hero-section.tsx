@@ -5,6 +5,7 @@ import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { getHeroImages } from '@/lib/placeholder-images';
 import Image from 'next/image';
+import { artistData } from '@/lib/data';
 
 const heroImages = getHeroImages();
 const IMAGE_INTERVAL = 5000; // 5 seconds
@@ -16,7 +17,7 @@ const titleVariants = {
   visible: {
     opacity: 1,
     transition: {
-      staggerChildren: 0.1,
+      staggerChildren: 0.08,
       delayChildren: 0.5,
     },
   },
@@ -33,6 +34,19 @@ const letterVariants = {
       stiffness: 100,
     },
   },
+};
+
+const subtitleVariants = {
+    hidden: { opacity: 0, y: 20 },
+    visible: {
+        opacity: 1,
+        y: 0,
+        transition: {
+            delay: 1.5,
+            duration: 0.8,
+            ease: 'easeOut',
+        },
+    },
 };
 
 export function HeroSection() {
@@ -82,14 +96,14 @@ export function HeroSection() {
       <div className="absolute inset-0 bg-gradient-to-r from-black/30 via-transparent to-black/30" />
 
       {/* Content */}
-      <div className="absolute inset-0 flex items-end justify-center pb-24 md:pb-32">
-        <div className="container mx-auto px-4 text-center">
+      <div className="absolute inset-0 flex items-center justify-center text-center">
+        <div className="container mx-auto px-4">
             {/* Main Title */}
             <motion.h1
               variants={titleVariants}
               initial="hidden"
               animate="visible"
-              className="font-headline text-5xl md:text-7xl lg:text-8xl font-bold text-white drop-shadow-[0_10px_25px_rgba(0,0,0,0.9)] tracking-tight"
+              className="font-headline text-5xl md:text-7xl lg:text-8xl font-extrabold text-white drop-shadow-[0_10px_25px_rgba(0,0,0,0.9)] tracking-tight"
               aria-label={title}
             >
               {title.split("").map((char, index) => (
@@ -102,6 +116,16 @@ export function HeroSection() {
                 </motion.span>
               ))}
             </motion.h1>
+
+            {/* Subtitle */}
+            <motion.p 
+                variants={subtitleVariants}
+                initial="hidden"
+                animate="visible"
+                className="mt-4 text-base md:text-xl font-light text-white/80 tracking-wider drop-shadow-[0_5px_15px_rgba(0,0,0,0.8)]"
+            >
+                Gospel Artist & Worship Leader
+            </motion.p>
         </div>
       </div>
     </section>
