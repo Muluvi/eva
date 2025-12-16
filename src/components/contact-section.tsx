@@ -30,7 +30,6 @@ export function ContactSection() {
                 quality={90}
                 sizes="100vw"
             />
-             <div className="absolute inset-0 bg-gradient-to-t from-background via-background/50 to-transparent" />
         </motion.div>
       )}
 
@@ -41,7 +40,7 @@ export function ContactSection() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.5 }}
             transition={{ duration: 0.8, ease: 'easeOut' }}
-            className="pb-12 md:pb-16 -mt-24 md:-mt-32 relative z-10"
+            className="py-12 md:py-16 relative z-10"
         >
             {/* Contact Card */}
             <motion.div
