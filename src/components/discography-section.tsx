@@ -7,7 +7,6 @@ import Image from 'next/image';
 import { getPlaceholderImage } from '@/lib/placeholder-images';
 import { Icons, IconName } from './icons';
 import { Separator } from './ui/separator';
-import { ScrollingLogos } from './scrolling-logos';
 import React from 'react';
 
 export function DiscographySection() {
@@ -16,7 +15,7 @@ export function DiscographySection() {
         ['Spotify', 'Apple Music', 'YouTube'].includes(p.name)
     );
     const socialPlatforms = artistData.socialMedia.filter(p =>
-        ['X', 'Facebook', 'Instagram', 'Tiktok'].includes(p.name)
+        ['X', 'Facebook', 'Instagram', 'Tiktok', 'YouTube'].includes(p.name)
     );
 
     const mouseX = useMotionValue(0);
@@ -118,12 +117,29 @@ export function DiscographySection() {
                     
                     <Separator className="my-12 bg-border/50" />
 
-                    <div className="text-center space-y-4">
+                    <div className="text-center space-y-4 max-w-md mx-auto">
                         <p className="text-lg text-muted-foreground">
                             Click to Follow Eva Nyangasi and interact on...
                         </p>
-                        <div className="relative bg-card/30 backdrop-blur-sm rounded-2xl border border-border/30 overflow-hidden">
-                           <ScrollingLogos items={socialPlatforms} />
+                        <div className="bg-card/30 backdrop-blur-sm rounded-2xl border border-border/30 p-4 space-y-2">
+                           {socialPlatforms.map((platform) => {
+                             const Icon = Icons[platform.icon as IconName];
+                             return (
+                                <a
+                                    key={platform.name}
+                                    href={platform.url}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="group flex items-center p-3 rounded-lg hover:bg-accent/10 transition-all duration-300"
+                                    aria-label={`Follow on ${platform.name}`}
+                                >
+                                    <Icon className="h-10 w-24 object-contain drop-shadow-lg transition-all duration-300 group-hover:drop-shadow-[0_0_8px_hsl(var(--accent))] group-hover:scale-105" />
+                                    <span className="flex-grow text-left ml-4 text-lg font-medium text-foreground/80 group-hover:text-accent transition-colors">
+                                      {platform.name}
+                                    </span>
+                                </a>
+                             )
+                           })}
                         </div>
                     </div>
                 </motion.div>

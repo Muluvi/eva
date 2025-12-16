@@ -20,7 +20,7 @@ const marqueeVariants = {
       x: {
         repeat: Infinity,
         repeatType: 'loop',
-        duration: 20,
+        duration: 15,
         ease: 'linear',
       },
     },
@@ -45,11 +45,11 @@ export function ScrollingLogos({ items }: ScrollingLogosProps) {
                         key={`${item.name}-${index}`}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="flex-shrink-0 mx-6 flex items-center justify-center transition-all duration-300 transform group-hover:opacity-50 hover:!opacity-100 hover:scale-110"
+                        className="flex-shrink-0 mx-6 flex items-center justify-center transition-all duration-300 transform group-hover:opacity-30 hover:!opacity-100 hover:scale-110"
                         aria-label={item.name}
-                        style={{ height: '60px' }} 
+                        style={{ height: '50px' }} 
                     >
-                        <Icon className="h-full w-auto object-contain drop-shadow-xl transition-all duration-300 hover:drop-shadow-[0_0_8px_hsl(var(--accent))] " />
+                        <Icon className="h-full w-auto object-contain drop-shadow-xl transition-all duration-300 hover:drop-shadow-[0_0_8px_hsl(var(--accent))]" />
                     </a>
                 );
             })}
