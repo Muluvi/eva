@@ -32,16 +32,16 @@ export default function Home() {
         <BiographySection />
         <FaithTestimonySection />
         <SingleVideoSection
-          video={videos[1]}
-          isPlaying={currentlyPlayingVideo === videos[1].id}
-          onPlay={() => setCurrentlyPlayingVideo(videos[1].id)}
+          video={videos[2]}
+          isPlaying={currentlyPlayingVideo === videos[2].id}
+          onPlay={() => setCurrentlyPlayingVideo(videos[2].id)}
           isPriority={false}
         />
         <ParallaxSection imageId="parallax-1" />
         <SingleVideoSection
-          video={videos[2]}
-          isPlaying={currentlyPlayingVideo === videos[2].id}
-          onPlay={() => setCurrentlyPlayingVideo(videos[2].id)}
+          video={videos[1]}
+          isPlaying={currentlyPlayingVideo === videos[1].id}
+          onPlay={() => setCurrentlyPlayingVideo(videos[1].id)}
           isPriority={false}
         />
         <DiscographySection />

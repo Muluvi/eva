@@ -30,7 +30,7 @@ const itemVariants = {
 export function BiographySection() {
   const profileImage = getPlaceholderImage(artistData.images.profileId);
   return (
-    <section id="biography" className="relative overflow-hidden bg-background py-24 md:py-32">
+    <section id="biography" className="relative overflow-hidden bg-background py-20 md:py-28">
       {/* Decorative Background Elements */}
       <div className="absolute top-0 right-0 w-96 h-96 bg-primary/5 rounded-full blur-3xl" />
       <div className="absolute bottom-0 left-0 w-96 h-96 bg-accent/5 rounded-full blur-3xl" />

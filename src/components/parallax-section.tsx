@@ -25,7 +25,7 @@ export function ParallaxSection({ imageId }: ParallaxSectionProps) {
   return (
     <section 
       ref={containerRef}
-      className="bg-background py-12 md:py-20"
+      className="bg-background py-16 md:py-24"
       aria-label={image.description}
     >
       <div className="container mx-auto px-4 md:px-6">
