@@ -72,9 +72,7 @@ export default function Home() {
           isPriority={false}
         />
         <ServicesSection />
-        <div className="container mx-auto px-4 md:px-6">
-          <Separator className="bg-border/50" />
-        </div>
+        <Separator className="bg-border/50" />
         <ContactSection />
       </main>
       <Footer />
