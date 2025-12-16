@@ -11,15 +11,8 @@ export function ContactSection() {
 
   return (
     <section id="contact" className="relative w-full">
-      {/* Full-width image */}
       {contactImage && (
-        <motion.div
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          viewport={{ once: true, amount: 0.2 }}
-          transition={{ duration: 1.2, ease: 'easeOut' }}
-          className="relative w-full h-[60vh] md:h-[80vh]"
-        >
+        <div className="relative w-full h-[60vh] md:h-[80vh]">
           <Image
             src={contactImage.imageUrl}
             alt={contactImage.description}
@@ -31,7 +24,7 @@ export function ContactSection() {
           />
           {/* Gradient Overlay */}
           <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent" />
-        </motion.div>
+        </div>
       )}
 
       {/* Centered Content Container Over Image */}
@@ -45,7 +38,7 @@ export function ContactSection() {
                 className="py-12 md:py-16"
             >
                 <div className="relative z-10 space-y-2 text-center max-w-sm mx-auto">
-                    <h3 className="font-bold text-md text-white/90">
+                    <h3 className="font-semibold text-base text-white/90">
                         Contact & Management
                     </h3>
 
