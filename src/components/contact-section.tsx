@@ -11,7 +11,7 @@ export function ContactSection() {
     const contactImage = getPlaceholderImage('contact-bg');
 
   return (
-    <section id="contact" className="relative overflow-hidden bg-background pt-16 md:pt-24">
+    <section id="contact" className="bg-background pt-16 md:pt-24">
       {/* Image Container - Full Width */}
       {contactImage && (
         <motion.div
