@@ -72,7 +72,6 @@ export default function Home() {
           isPriority={false}
         />
         <ServicesSection />
-        <Separator className="bg-border/50" />
         <ContactSection />
       </main>
       <Footer />
