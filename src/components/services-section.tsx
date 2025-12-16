@@ -134,7 +134,7 @@ export function ServicesSection() {
   );
 
   return (
-    <section id="services" className="bg-background relative overflow-hidden py-24 md:pt-32 md:pb-24">
+    <section id="services" className="bg-background relative overflow-hidden pt-24 md:pt-32 pb-12 md:pb-16">
       {/* Background Pattern */}
       <div className="absolute inset-0 opacity-5">
         <div className="absolute inset-0" style={{
