@@ -1,7 +1,7 @@
 
 "use client";
 
-import { motion, useMotionValue, useSpring, useTransform } from 'framer-motion';
+import { motion } from 'framer-motion';
 import { artistData } from '@/lib/data';
 import Image from 'next/image';
 import { getPlaceholderImage } from '@/lib/placeholder-images';
@@ -12,61 +12,8 @@ import { Button } from './ui/button';
 import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
 
-const containerVariants = {
-  hidden: { opacity: 0 },
-  visible: {
-    opacity: 1,
-    transition: {
-      staggerChildren: 0.1,
-      delayChildren: 0.2,
-    },
-  },
-};
-
-const itemVariants = {
-  hidden: { opacity: 0, y: 20, scale: 0.95 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    scale: 1,
-    transition: {
-      type: 'spring',
-      stiffness: 150,
-      damping: 15,
-    },
-  },
-};
-
 const SocialIcon = ({ platform }: { platform: typeof artistData.socialMedia[0] }) => {
     const Icon = Icons[platform.icon as IconName];
-
-    const mouseX = useMotionValue(0);
-    const mouseY = useMotionValue(0);
-
-    const springConfig = { stiffness: 150, damping: 20 };
-    const springX = useSpring(mouseX, springConfig);
-    const springY = useSpring(mouseY, springConfig);
-
-    const rotateX = useTransform(springY, [-0.5, 0.5], ['15deg', '-15deg']);
-    const rotateY = useTransform(springX, [-0.5, 0.5], ['-15deg', '15deg']);
-    const scale = useTransform(springY, [-0.5, 0.5], [1.15, 1.15]);
-
-    const handleMouseMove = (e: React.MouseEvent<HTMLAnchorElement>) => {
-        const rect = e.currentTarget.getBoundingClientRect();
-        const width = rect.width;
-        const height = rect.height;
-        const mouseXVal = e.clientX - rect.left;
-        const mouseYVal = e.clientY - rect.top;
-        const xPct = mouseXVal / width - 0.5;
-        const yPct = mouseYVal / height - 0.5;
-        mouseX.set(xPct);
-        mouseY.set(yPct);
-    };
-
-    const handleMouseLeave = () => {
-        mouseX.set(0);
-        mouseY.set(0);
-    };
 
     return (
         <motion.a
@@ -74,23 +21,13 @@ const SocialIcon = ({ platform }: { platform: typeof artistData.socialMedia[0] }
             href={platform.url}
             target="_blank"
             rel="noopener noreferrer"
-            onMouseMove={handleMouseMove}
-            onMouseLeave={handleMouseLeave}
-            style={{
-                rotateX,
-                rotateY,
-                transformStyle: 'preserve-3d',
-                perspective: '1000px',
-            }}
             whileHover={{ scale: 1.1, y: -8, transition: { type: 'spring', stiffness: 300 } }}
             whileTap={{ scale: 0.95 }}
             className="group relative w-16 h-16 md:w-20 md:h-20 flex items-center justify-center rounded-full bg-card/50 backdrop-blur-sm border border-border/50 transition-all duration-300 hover:border-accent/50 shadow-lg hover:shadow-2xl hover:shadow-accent/20"
             aria-label={`Follow on ${platform.name}`}
         >
             <div className="absolute inset-0 bg-gradient-to-br from-primary/10 to-accent/10 rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-            <div style={{ transform: "translateZ(20px)" }}>
-                <Icon className="h-8 md:h-10 text-foreground drop-shadow-lg group-hover:text-accent transition-colors duration-300" />
-            </div>
+            <Icon className="h-8 md:h-10 text-foreground drop-shadow-lg group-hover:text-accent transition-colors duration-300" />
         </motion.a>
     );
 };
@@ -102,33 +39,6 @@ export function DiscographySection() {
         ['Spotify', 'Apple Music', 'YouTube'].includes(p.name)
     );
     const socialPlatforms = artistData.socialMedia;
-
-    const mouseX = useMotionValue(0);
-    const mouseY = useMotionValue(0);
-
-    const springConfig = { stiffness: 100, damping: 20 };
-    const springX = useSpring(mouseX, springConfig);
-    const springY = useSpring(mouseY, springConfig);
-
-    const rotateX = useTransform(springY, [-0.5, 0.5], ['7.5deg', '-7.5deg']);
-    const rotateY = useTransform(springX, [-0.5, 0.5], ['-7.5deg', '7.5deg']);
-
-    const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
-        const rect = e.currentTarget.getBoundingClientRect();
-        const width = rect.width;
-        const height = rect.height;
-        const x = e.clientX - rect.left;
-        const y = e.clientY - rect.top;
-        const xPct = x / width - 0.5;
-        const yPct = y / height - 0.5;
-        mouseX.set(xPct);
-        mouseY.set(yPct);
-    };
-
-    const handleMouseLeave = () => {
-        mouseX.set(0);
-        mouseY.set(0);
-    };
 
     return (
         <section id="sophomore-album" className="bg-secondary/30 relative overflow-hidden py-16 md:py-24">
@@ -144,16 +54,8 @@ export function DiscographySection() {
                     className="max-w-4xl mx-auto"
                 >
                     <motion.div
-                        onMouseMove={handleMouseMove}
-                        onMouseLeave={handleMouseLeave}
-                        style={{
-                            rotateX,
-                            rotateY,
-                            transformStyle: 'preserve-3d',
-                        }}
-                        className="w-full"
+                        className="w-full bg-card/50 backdrop-blur-sm p-8 rounded-3xl shadow-2xl border border-border/50"
                     >
-                        <div style={{transform: "translateZ(20px)"}} className="bg-card/50 backdrop-blur-sm p-8 rounded-3xl shadow-2xl border border-border/50">
                           <div className="grid md:grid-cols-2 gap-8 md:gap-12 items-center">
                               {/* Album Art */}
                               <div className="relative aspect-square rounded-2xl overflow-hidden shadow-lg bg-black/20">
@@ -199,7 +101,6 @@ export function DiscographySection() {
                                   </div>
                               </div>
                           </div>
-                        </div>
                     </motion.div>
                     
                     <Separator className="my-12 bg-border/50" />
