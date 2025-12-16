@@ -2,15 +2,15 @@
 'use client';
 
 import { motion } from 'framer-motion';
-import { Heart } from 'lucide-react';
+import { Heart, User, Disc3, Video, Mail } from 'lucide-react';
 import Link from 'next/link';
 
 export function Footer() {
   const navItems = [
-    { href: '#biography', label: 'Biography' },
-    { href: '#sophomore-album', label: 'Music & Connection' },
-    { href: '#videos', label: 'Videos' },
-    { href: '#contact', label: 'Contact' },
+    { href: '#biography', label: 'Biography', icon: User },
+    { href: '#sophomore-album', label: 'Music & Connection', icon: Disc3 },
+    { href: '#videos', label: 'Videos', icon: Video },
+    { href: '#contact', label: 'Contact', icon: Mail },
   ];
 
   return (
@@ -52,16 +52,20 @@ export function Footer() {
             className="space-y-4"
           >
             <h4 className="font-bold text-white">Quick Links</h4>
-            <nav className="flex flex-col gap-2">
-              {navItems.map((item) => (
-                <Link
-                  key={item.label}
-                  href={item.href}
-                  className="text-white/70 hover:text-accent transition-colors text-sm"
-                >
-                  {item.label}
-                </Link>
-              ))}
+            <nav className="grid grid-cols-2 gap-2">
+              {navItems.map((item) => {
+                const Icon = item.icon;
+                return (
+                  <Link
+                    key={item.label}
+                    href={item.href}
+                    className="flex items-center gap-2 text-white/70 hover:text-accent transition-colors text-sm group"
+                  >
+                    <Icon className="w-4 h-4 text-white/50 group-hover:text-accent transition-colors" />
+                    <span>{item.label}</span>
+                  </Link>
+                );
+              })}
             </nav>
           </motion.div>
         </div>

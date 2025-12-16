@@ -15,6 +15,7 @@ import { Separator } from '@/components/ui/separator';
 import { ParallaxSection } from '@/components/parallax-section';
 import { SingleVideoSection } from '@/components/video-section';
 import { useState } from 'react';
+import { BookOpenText, Disc3 } from 'lucide-react';
 
 function TestamentOfFaithSection() {
     return (
@@ -27,7 +28,10 @@ function TestamentOfFaithSection() {
                     transition={{ duration: 0.8 }}
                     className="max-w-3xl mx-auto text-center space-y-6"
                 >
-                    <h3 className="font-headline text-xl md:text-2xl font-bold text-foreground">A Testament of Faith</h3>
+                    <h3 className="font-headline text-xl md:text-2xl font-bold text-foreground flex items-center justify-center gap-3">
+                        <BookOpenText className="w-6 h-6 text-primary" />
+                        A Testament of Faith
+                    </h3>
                     <p className="text-muted-foreground leading-relaxed text-sm md:text-base">{artistData.biography.music}</p>
                     <p className="text-muted-foreground leading-relaxed text-sm md:text-base">{artistData.biography.testimony}</p>
                 </motion.div>
@@ -38,9 +42,11 @@ function TestamentOfFaithSection() {
 
 function SectionSeparator() {
     return (
-        <div className="bg-background">
-            <div className="container mx-auto px-4 md:px-6">
-                <Separator className="bg-border/50" />
+        <div className="bg-background py-4 md:py-8">
+            <div className="container mx-auto px-4 md:px-6 flex items-center justify-center gap-4">
+                <Separator className="bg-border/50 flex-1" />
+                <Disc3 className="w-5 h-5 text-accent animate-spin [animation-duration:5s]" />
+                <Separator className="bg-border/50 flex-1" />
             </div>
         </div>
     );
