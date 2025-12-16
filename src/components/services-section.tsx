@@ -190,22 +190,6 @@ export function ServicesSection() {
             <CarouselNext className="hidden md:flex" />
           </Carousel>
         </motion.div>
-
-        {/* CTA */}
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: '-100px' }}
-          transition={{ duration: 0.8, delay: 0.2 }}
-          className="text-center mt-12 md:mt-16"
-        >
-          <p className="text-base md:text-lg text-muted-foreground mb-6">
-            Interested in booking Eva for your event?
-          </p>
-          <Button asChild size="lg" className="rounded-full font-semibold text-lg shadow-lg hover:shadow-xl hover:shadow-accent/20 transition-all hover:scale-105">
-            <Link href="#contact">Get in Touch</Link>
-          </Button>
-        </motion.div>
       </div>
     </section>
   );
