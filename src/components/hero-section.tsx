@@ -70,7 +70,7 @@ export function HeroSection() {
             data-ai-hint={heroImages[currentImage].imageHint}
             fill
             className="object-cover"
-            priority
+            priority={currentImage === 0}
             quality={100}
             sizes="100vw"
           />

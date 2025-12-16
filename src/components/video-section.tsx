@@ -9,14 +9,13 @@ import Image from 'next/image';
 import { getPlaceholderImage } from '@/lib/placeholder-images';
 
 type SingleVideoSectionProps = {
-  videoId: 'VjxyMDtmWgg' | 'wmtenin689Y' | 'fFGvWgeHDzk' | 'gcBIZUwD1lI';
-  currentlyPlayingVideo: string | null;
-  setCurrentlyPlayingVideo: (id: string | null) => void;
+  video: typeof artistData.videos[0];
+  isPlaying: boolean;
+  onPlay: () => void;
+  isPriority: boolean;
 };
 
-export function SingleVideoSection({ videoId, currentlyPlayingVideo, setCurrentlyPlayingVideo }: SingleVideoSectionProps) {
-  const video = artistData.videos.find(v => v.id === videoId);
-
+export function SingleVideoSection({ video, isPlaying, onPlay, isPriority }: SingleVideoSectionProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll({
     target: containerRef,
@@ -24,13 +23,8 @@ export function SingleVideoSection({ videoId, currentlyPlayingVideo, setCurrentl
   });
   const y = useTransform(scrollYProgress, [0, 1], ["-2%", "2%"]);
 
-
-  if (!video) return null;
-
   const thumbnail = getPlaceholderImage(video.thumbnailId);
   if (!thumbnail) return null;
-
-  const isPlaying = currentlyPlayingVideo === video.id;
 
   return (
     <section className="bg-background relative overflow-hidden py-16 md:py-24">
@@ -55,7 +49,7 @@ export function SingleVideoSection({ videoId, currentlyPlayingVideo, setCurrentl
           ) : (
             <div
               ref={containerRef}
-              onClick={() => setCurrentlyPlayingVideo(video.id)}
+              onClick={onPlay}
               className="relative aspect-video rounded-2xl overflow-hidden cursor-pointer bg-black shadow-xl hover:shadow-2xl hover:shadow-accent/20 transition-all border-2 border-transparent hover:border-accent/50"
             >
               <motion.div className="absolute inset-0" style={{ y }}>
@@ -67,6 +61,7 @@ export function SingleVideoSection({ videoId, currentlyPlayingVideo, setCurrentl
                   className="object-cover group-hover:scale-105 transition-transform duration-500"
                   sizes="(max-width: 768px) 100vw, (max-width: 1024px) 896px, 50vw"
                   quality={95}
+                  priority={isPriority}
                 />
               </motion.div>
               <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/40 to-transparent" />

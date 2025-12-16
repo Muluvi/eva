@@ -104,8 +104,14 @@ export default {
           '50%': { transform: 'translateY(-10px)' },
         },
         'pulse-slow': {
-          '0%, 100%': { opacity: '0.75' },
-          '50%': { opacity: '0.25' },
+            '0%, 100%': {
+                transform: 'scale(1)',
+                opacity: '0.5'
+            },
+            '50%': {
+                transform: 'scale(1.5)',
+                opacity: '0'
+            }
         }
       },
       animation: {
