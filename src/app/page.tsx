@@ -6,14 +6,11 @@ import { HeroSection } from '@/components/hero-section';
 import { BiographySection } from '@/components/biography-section';
 import { DiscographySection } from '@/components/discography-section';
 import { ServicesSection } from '@/components/services-section';
-import { ContactSection } from '@/components/contact-section';
-import { Footer } from '@/components/footer';
 import { Header } from '@/components/header';
 import { artistData } from '@/lib/data';
 import { ParallaxSection } from '@/components/parallax-section';
 import { SingleVideoSection } from '@/components/video-section';
 import { BookOpenText } from 'lucide-react';
-import { Separator } from '@/components/ui/separator';
 
 function TestamentOfFaithSection() {
     return (
@@ -73,8 +70,6 @@ export default function Home() {
         />
         <ServicesSection />
       </main>
-      <ContactSection />
-      <Footer />
     </>
   );
 }
