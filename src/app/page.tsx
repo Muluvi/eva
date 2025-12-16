@@ -13,6 +13,7 @@ import { artistData } from '@/lib/data';
 import { ParallaxSection } from '@/components/parallax-section';
 import { SingleVideoSection } from '@/components/video-section';
 import { BookOpenText } from 'lucide-react';
+import { Separator } from '@/components/ui/separator';
 
 function TestamentOfFaithSection() {
     return (
@@ -71,6 +72,9 @@ export default function Home() {
           isPriority={false}
         />
         <ServicesSection />
+        <div className="container mx-auto px-4 md:px-6">
+          <Separator className="bg-border/50" />
+        </div>
         <ContactSection />
       </main>
       <Footer />
