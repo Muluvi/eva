@@ -89,7 +89,7 @@ export function HeroSection() {
               variants={titleVariants}
               initial="hidden"
               animate="visible"
-              className="font-headline text-6xl md:text-7xl lg:text-8xl font-bold text-white drop-shadow-[0_10px_25px_rgba(0,0,0,0.9)] tracking-tight"
+              className="font-headline text-5xl md:text-7xl lg:text-8xl font-bold text-white drop-shadow-[0_10px_25px_rgba(0,0,0,0.9)] tracking-tight"
               aria-label={title}
             >
               {title.split("").map((char, index) => (
