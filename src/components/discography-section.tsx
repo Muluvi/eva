@@ -56,7 +56,7 @@ export function DiscographySection() {
                               </motion.div>
 
                               {/* Content */}
-                              <div className="text-center md:text-left space-y-6">
+                              <div className="text-center md:text-left space-y-4 md:space-y-6">
                                   <h2 className="font-headline text-4xl md:text-5xl font-bold text-primary">
                                       Beauty for Ashes
                                   </h2>
@@ -64,7 +64,7 @@ export function DiscographySection() {
                                       Stream the album now on your favorite platform.
                                   </p>
 
-                                  <div className="flex justify-center md:justify-start items-center gap-6 pt-4">
+                                  <div className="flex justify-center md:justify-start items-center gap-6 pt-2">
                                       {streamingPlatforms.map((platform) => {
                                           const Icon = Icons[platform.icon as IconName];
                                           return (
@@ -87,7 +87,7 @@ export function DiscographySection() {
                           </div>
                     </motion.div>
                     
-                    <div className="text-center space-y-4 mt-16">
+                    <div className="text-center space-y-4 mt-12 md:mt-16">
                         <p className="text-lg text-muted-foreground">
                             Click to Follow Eva Nyangasi and interact on...
                         </p>
@@ -99,7 +99,7 @@ export function DiscographySection() {
                         whileInView={{ opacity: 1, y: 0 }}
                         viewport={{ once: true, margin: "-100px" }}
                         transition={{ duration: 0.8 }}
-                        className="text-center space-y-6 max-w-2xl mx-auto mt-16"
+                        className="text-center space-y-4 max-w-2xl mx-auto mt-12 md:mt-16"
                     >
                         <p className="text-lg text-muted-foreground">
                             Be part of the journey. Give feedback!
