@@ -11,7 +11,7 @@ export function ContactSection() {
   const contactImage = getPlaceholderImage('contact-bg');
 
   return (
-    <section id="contact" className="pt-0">
+    <section id="contact" className="pt-16 md:pt-24">
       {contactImage && (
         <motion.div
           initial={{ opacity: 0 }}
