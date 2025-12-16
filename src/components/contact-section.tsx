@@ -11,7 +11,7 @@ export function ContactSection() {
   const contactImage = getPlaceholderImage('contact-bg');
 
   return (
-    <section id="contact" className="relative w-full h-[60vh] md:h-[80vh] bg-black">
+    <section className="relative w-full h-[60vh] md:h-[80vh] bg-transparent mt-16 md:mt-24">
       {contactImage && (
         <Image
           src={contactImage.imageUrl}
@@ -38,21 +38,21 @@ export function ContactSection() {
                 className="py-12 md:py-16 text-center text-white"
             >
                 <div className="relative z-10 space-y-2 max-w-sm mx-auto">
-                    <h3 className="font-semibold text-base text-white/90">
+                    <h3 className="font-semibold text-lg text-white/90">
                         Contact & Management
                     </h3>
 
                     <div className="space-y-1">
                     <a
                         href={`mailto:${artistData.contact.email}`}
-                        className="flex items-center justify-center gap-2 text-white/70 font-medium transition-colors hover:text-white text-sm"
+                        className="flex items-center justify-center gap-2 text-white/70 font-medium transition-colors hover:text-white text-base"
                     >
                         <Mail className="w-4 h-4" />
                         <span>{artistData.contact.email}</span>
                     </a>
                     <a
                         href={`tel:${artistData.contact.phone}`}
-                        className="flex items-center justify-center gap-2 text-white/70 font-medium transition-colors hover:text-white text-sm"
+                        className="flex items-center justify-center gap-2 text-white/70 font-medium transition-colors hover:text-white text-base"
                     >
                         <Phone className="w-4 h-4" />
                         <span>{artistData.contact.phone}</span>
@@ -62,7 +62,7 @@ export function ContactSection() {
                     <div className="flex justify-center pt-2">
                     <div className="inline-flex items-center gap-2 px-3 py-1 bg-white/10 backdrop-blur-sm rounded-full border border-white/20">
                         <MapPin className="w-4 h-4 text-white/70" />
-                        <span className="text-xs text-white font-medium">
+                        <span className="text-sm text-white font-medium">
                         Based in {artistData.contact.location}
                         </span>
                     </div>
