@@ -24,7 +24,7 @@ export function ContactSection() {
             quality={90}
             />
             <div className="absolute inset-0 bg-gradient-to-b from-background via-background/70 to-background" />
-            <div className="absolute inset-0 bg-gradient-to-r from-primary/30 via-transparent to-accent/30 opacity-50" />
+            <div className="absolute inset-0 bg-gradient-to-r from-primary/30 via-transparent to-accent/30 opacity-20" />
         </div>
       )}
 

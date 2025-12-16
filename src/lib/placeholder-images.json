@@ -56,9 +56,9 @@
     },
     {
       "id": "contact-bg",
-      "description": "Abstract background for contact section",
-      "imageUrl": "https://images.unsplash.com/photo-1531297484001-80022131f5a1?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxhYnN0cmFjdCUyMGRhcmslMjBiYWNrZ3JvdW5kfGVufDB8fHx8MTc2NTQ4Mjk1NHww&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "abstract dark"
+      "description": "Eva Nyangasi performing on stage",
+      "imageUrl": "https://res.cloudinary.com/da5j0zjok/image/upload/v1765917442/1000320561_fc9cad2774ed29b066a18613251d8d8a_20251216_233701_0000_gvf3uw.jpg",
+      "imageHint": "singer stage"
     },
     {
       "id": "parallax-1",
