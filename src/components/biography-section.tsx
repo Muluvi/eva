@@ -13,6 +13,7 @@ const containerVariants = {
     opacity: 1,
     transition: {
       staggerChildren: 0.2,
+      ease: 'easeOut',
     },
   },
 };
@@ -40,7 +41,7 @@ export function BiographySection() {
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: '-100px' }}
-          transition={{ duration: 0.8 }}
+          transition={{ duration: 0.8, ease: 'easeOut' }}
           className="text-center mb-10 md:mb-16"
         >
           <h2 className="font-headline text-4xl sm:text-5xl font-bold text-primary mb-4">
@@ -57,7 +58,7 @@ export function BiographySection() {
                 initial={{ opacity: 0, scale: 0.95 }}
                 whileInView={{ opacity: 1, scale: 1 }}
                 viewport={{ once: true, margin: '-100px' }}
-                transition={{ duration: 0.8 }}
+                transition={{ duration: 0.8, ease: 'easeOut' }}
                 className="relative lg:col-span-2"
             >
                 <div className="relative aspect-[4/5] rounded-3xl overflow-hidden shadow-xl transition-all duration-300 hover:shadow-accent/20 border-2 border-card/60">
@@ -104,7 +105,7 @@ export function BiographySection() {
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: '-100px' }}
-          transition={{ duration: 0.8 }}
+          transition={{ duration: 0.8, ease: 'easeOut' }}
           className="relative p-6 md:p-10 bg-gradient-to-br from-primary/10 to-accent/10 rounded-2xl border border-primary/20 max-w-4xl mx-auto text-center"
         >
           <Quote className="absolute top-4 left-4 w-6 h-6 md:w-8 md:h-8 text-primary/30" />

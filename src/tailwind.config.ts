@@ -75,6 +75,9 @@ export default {
         md: 'calc(var(--radius) - 2px)',
         sm: 'calc(var(--radius) - 4px)',
       },
+      boxShadow: {
+        'inner-strong': 'inset 0 0 10px 5px rgba(0, 0, 0, 0.5)',
+      },
       keyframes: {
         'accordion-down': {
           from: {

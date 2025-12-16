@@ -149,7 +149,7 @@ export function ServicesSection() {
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: '-100px' }}
-          transition={{ duration: 0.8 }}
+          transition={{ duration: 0.8, ease: 'easeOut' }}
           className="text-center mb-10 md:mb-16"
         >
           <h2 className="font-headline text-4xl md:text-5xl font-bold text-primary">
@@ -166,7 +166,7 @@ export function ServicesSection() {
             initial={{ opacity: 0, y: 50 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: '-100px' }}
-            transition={{ duration: 0.6 }}
+            transition={{ duration: 0.6, ease: 'easeOut' }}
         >
           <Carousel
             plugins={[plugin.current]}

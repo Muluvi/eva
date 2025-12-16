@@ -19,6 +19,7 @@ const titleVariants = {
     transition: {
       staggerChildren: 0.08,
       delayChildren: 0.5,
+      ease: 'easeOut',
     },
   },
 };
@@ -32,6 +33,7 @@ const letterVariants = {
       type: 'spring',
       damping: 12,
       stiffness: 100,
+      ease: 'easeOut',
     },
   },
 };

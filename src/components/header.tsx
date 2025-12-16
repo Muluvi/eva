@@ -67,7 +67,7 @@ export function Header() {
                   className="absolute bottom-[-4px] left-0 right-0 h-[2px] bg-primary"
                   initial={{ scaleX: 0 }}
                   whileHover={{ scaleX: 1 }}
-                  transition={{ duration: 0.3 }}
+                  transition={{ duration: 0.3, ease: 'easeOut' }}
                   style={{ originX: 0.5 }}
                 />
               </Link>
@@ -97,6 +97,7 @@ export function Header() {
         <motion.div 
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
+          transition={{ ease: 'easeOut' }}
           className="md:hidden bg-background/98 backdrop-blur-lg border-t border-border"
         >
           <nav className="container mx-auto px-4 py-6 flex flex-col gap-4">
@@ -105,7 +106,7 @@ export function Header() {
                 key={item.href}
                 initial={{ opacity: 0, x: -20 }}
                 animate={{ opacity: 1, x: 0 }}
-                transition={{ delay: index * 0.05 }}
+                transition={{ delay: index * 0.05, ease: 'easeOut' }}
               >
                 <Link
                   href={item.href}

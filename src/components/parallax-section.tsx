@@ -38,9 +38,10 @@ export function ParallaxSection({ imageId }: ParallaxSectionProps) {
               fill
               className="object-cover"
               sizes="100vw"
-              quality={100}
+              quality={90}
               priority
             />
+             <div className="absolute inset-0 shadow-inner-strong" />
           </motion.div>
         </div>
       </div>
