@@ -12,7 +12,7 @@ export function ContactSection() {
 
   return (
     <section id="contact" className="relative overflow-hidden bg-background pt-16 md:pt-24">
-      {/* Image Container */}
+      {/* Image Container - Full Width */}
       {contactImage && (
         <motion.div
             initial={{ opacity: 0, y: 30 }}
@@ -30,7 +30,7 @@ export function ContactSection() {
                 quality={90}
                 sizes="100vw"
             />
-             <div className="absolute inset-0 bg-gradient-to-t from-background/20 via-transparent to-transparent" />
+             <div className="absolute inset-0 bg-gradient-to-t from-background via-background/50 to-transparent" />
         </motion.div>
       )}
 
