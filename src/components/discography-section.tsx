@@ -118,11 +118,13 @@ export function DiscographySection() {
                     
                     <Separator className="my-12 bg-border/50" />
 
-                    <div className="text-center space-y-2">
+                    <div className="text-center space-y-4">
                         <p className="text-lg text-muted-foreground">
                             Click to Follow Eva Nyangasi and interact on...
                         </p>
-                        <ScrollingLogos items={socialPlatforms} />
+                        <div className="relative bg-card/30 backdrop-blur-sm rounded-2xl border border-border/30 overflow-hidden">
+                           <ScrollingLogos items={socialPlatforms} />
+                        </div>
                     </div>
                 </motion.div>
             </div>
