@@ -174,11 +174,11 @@ export function DiscographySection() {
 
                     <div className="text-center space-y-6 max-w-2xl mx-auto">
                         <p className="text-lg text-muted-foreground">
-                            Be part of the journey.
+                            Be part of the journey. Give feedback!
                         </p>
-                        <Button asChild size="lg" className="rounded-full font-semibold text-lg shadow-lg hover:shadow-xl hover:shadow-primary/20 transition-all hover:scale-105 group">
+                        <Button asChild size="lg" className="rounded-full font-semibold text-base md:text-lg shadow-lg hover:shadow-xl hover:shadow-primary/20 transition-all hover:scale-105 group">
                           <Link href={artistData.fanEngagement.url} target="_blank" rel="noopener noreferrer">
-                              Join the Mailing List
+                              Submit Feedback
                               <ArrowRight className="w-5 h-5 ml-2 group-hover:translate-x-1 transition-transform" />
                           </Link>
                         </Button>

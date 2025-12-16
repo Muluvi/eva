@@ -152,7 +152,7 @@ export function ServicesSection() {
           transition={{ duration: 0.8 }}
           className="text-center mb-12"
         >
-          <h2 className="font-headline text-4xl md:text-5xl font-bold text-primary">
+          <h2 className="font-headline text-3xl md:text-5xl font-bold text-primary">
             Ministry Services
           </h2>
           <p className="text-base md:text-lg text-muted-foreground max-w-2xl mx-auto mt-4">

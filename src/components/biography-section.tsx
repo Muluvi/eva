@@ -43,7 +43,7 @@ export function BiographySection() {
           transition={{ duration: 0.8 }}
           className="text-center mb-12"
         >
-          <h2 className="font-headline text-4xl md:text-5xl font-bold text-primary mb-4">
+          <h2 className="font-headline text-3xl md:text-5xl font-bold text-primary mb-4">
             About Eva
           </h2>
           <div className="w-24 h-1 bg-accent mx-auto" />

@@ -37,7 +37,7 @@ export function ContactSection() {
           transition={{ duration: 0.8 }}
           className="text-center mb-8"
         >
-          <h2 className="font-headline text-4xl md:text-5xl font-bold text-primary mb-4">
+          <h2 className="font-headline text-3xl md:text-5xl font-bold text-primary mb-4">
             Get In Touch
           </h2>
           <p className="text-base md:text-lg text-foreground/80 max-w-2xl mx-auto">
