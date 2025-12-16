@@ -25,7 +25,6 @@ export const artistData = {
     socialMedia: [
         { name: 'Instagram', url: 'https://instagram.com/evanyangasimusic', icon: 'Instagram' as IconName },
         { name: 'Tiktok', url: 'https://www.tiktok.com/@evanyangasimusic', icon: 'Tiktok' as IconName },
-        { name: 'YouTube', url: 'https://youtube.com/@evanyangasimusic', icon: 'Youtube' as IconName },
         { name: 'Facebook', url: 'https://facebook.com/evanyangasimusic', icon: 'Facebook' as IconName },
         { name: 'X', url: 'https://x.com/evanyangasi', icon: 'X' as IconName },
     ],
