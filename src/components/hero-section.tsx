@@ -11,14 +11,15 @@ const heroImages = getHeroImages();
 const IMAGE_INTERVAL = 5000; // 5 seconds
 const TRANSITION_DURATION = 1.5;
 
-const title = "EVA NYANGASI";
+const titleWords = ["EVA", "NYANGASI"];
+
 const titleVariants = {
   hidden: { opacity: 0 },
   visible: {
     opacity: 1,
     transition: {
       staggerChildren: 0.08,
-      delayChildren: 0.5,
+      delayChildren: 0.2, // Faster delay
       ease: 'easeOut',
     },
   },
@@ -44,7 +45,7 @@ const subtitleVariants = {
         opacity: 1,
         y: 0,
         transition: {
-            delay: 1.5,
+            delay: 0.8, // Faster delay
             duration: 0.8,
             ease: 'easeOut',
         },
@@ -106,16 +107,21 @@ export function HeroSection() {
               initial="hidden"
               animate="visible"
               className="font-headline text-5xl sm:text-7xl md:text-8xl lg:text-9xl font-extrabold text-white drop-shadow-[0_10px_25px_rgba(0,0,0,0.9)] tracking-tight"
-              aria-label={title}
+              aria-label="EVA NYANGASI"
             >
-              {title.split("").map((char, index) => (
-                <motion.span
-                  key={index}
-                  variants={letterVariants}
-                  className="inline-block"
-                >
-                  {char === " " ? " " : char}
-                </motion.span>
+              {titleWords.map((word, wordIndex) => (
+                <span key={wordIndex} className="inline-block">
+                  {word.split("").map((char, charIndex) => (
+                    <motion.span
+                      key={charIndex}
+                      variants={letterVariants}
+                      className="inline-block"
+                    >
+                      {char}
+                    </motion.span>
+                  ))}
+                  {wordIndex < titleWords.length - 1 && ' '}
+                </span>
               ))}
             </motion.h1>
 
