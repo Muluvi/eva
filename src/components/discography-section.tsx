@@ -50,6 +50,7 @@ export function DiscographySection() {
                                       fill
                                       className="object-contain p-4"
                                       sizes="(max-width: 768px) 100vw, 50vw"
+                                      quality={100}
                                       style={{ transform: 'translateZ(20px)' }}
                                   />
                                 )}
