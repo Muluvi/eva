@@ -19,7 +19,7 @@ const titleVariants = {
     opacity: 1,
     transition: {
       staggerChildren: 0.08,
-      delayChildren: 0.2, // Faster delay
+      delayChildren: 0.2,
       ease: 'easeOut',
     },
   },
@@ -45,7 +45,7 @@ const subtitleVariants = {
         opacity: 1,
         y: 0,
         transition: {
-            delay: 0.8, // Faster delay
+            delay: 0.8,
             duration: 0.8,
             ease: 'easeOut',
         },
@@ -106,11 +106,11 @@ export function HeroSection() {
               variants={titleVariants}
               initial="hidden"
               animate="visible"
-              className="font-headline text-5xl sm:text-7xl md:text-8xl lg:text-9xl font-extrabold text-white drop-shadow-[0_10px_25px_rgba(0,0,0,0.9)] tracking-tight"
+              className="font-headline text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-extrabold text-white drop-shadow-[0_10px_25px_rgba(0,0,0,0.9)] tracking-tight"
               aria-label="EVA NYANGASI"
             >
               {titleWords.map((word, wordIndex) => (
-                <span key={wordIndex} className="inline-block">
+                <div key={wordIndex} className="inline-block md:block">
                   {word.split("").map((char, charIndex) => (
                     <motion.span
                       key={charIndex}
@@ -120,8 +120,8 @@ export function HeroSection() {
                       {char}
                     </motion.span>
                   ))}
-                  {wordIndex < titleWords.length - 1 && ' '}
-                </span>
+                  {wordIndex < titleWords.length - 1 && <span className='md:hidden'> </span>}
+                </div>
               ))}
             </motion.h1>
 
