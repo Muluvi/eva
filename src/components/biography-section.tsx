@@ -69,6 +69,7 @@ export function BiographySection() {
                     fill
                     className="object-cover"
                     sizes="(max-width: 1024px) 100vw, 40vw"
+                    quality={90}
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/30 to-transparent" />
                 </div>
