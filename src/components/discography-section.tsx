@@ -9,7 +9,7 @@ import { Icons, IconName } from './icons';
 import React from 'react';
 import { Button } from './ui/button';
 import Link from 'next/link';
-import { ArrowRight } from 'lucide-react';
+import { Pointer } from 'lucide-react';
 import { ScrollingLogos } from './scrolling-logos';
 
 export function DiscographySection() {
@@ -100,17 +100,33 @@ export function DiscographySection() {
                         whileInView={{ opacity: 1, y: 0 }}
                         viewport={{ once: true, margin: "-100px" }}
                         transition={{ duration: 0.8 }}
-                        className="text-center space-y-3 max-w-2xl mx-auto mt-6 md:mt-10"
+                        className="text-center space-y-4 max-w-2xl mx-auto mt-6 md:mt-10"
                     >
                         <p className="text-base md:text-lg text-muted-foreground">
                             Be part of the journey. Give feedback!
                         </p>
-                        <Button asChild size="lg" className="rounded-full font-semibold text-base md:text-lg shadow-lg hover:shadow-xl hover:shadow-primary/20 transition-all hover:scale-105 group text-primary-foreground md:w-auto w-full">
-                          <Link href={artistData.fanEngagement.url} target="_blank" rel="noopener noreferrer">
-                              Join the Mailing List
-                              <ArrowRight className="w-5 h-5 ml-2 group-hover:translate-x-1 transition-transform" />
-                          </Link>
-                        </Button>
+                        <Link href={artistData.fanEngagement.url} target="_blank" rel="noopener noreferrer" className="inline-block group">
+                            <motion.div
+                                className="relative inline-flex items-center gap-3 px-6 py-3 rounded-full font-semibold text-lg text-primary-foreground bg-primary shadow-lg transition-all"
+                                whileHover={{ scale: 1.1, y:-5, boxShadow: '0 10px 20px -5px hsla(var(--primary), 0.4)' }}
+                                whileTap={{ scale: 0.95 }}
+                                animate={{
+                                    boxShadow: [
+                                        "0 0 0 0 hsla(var(--primary), 0.0)",
+                                        "0 0 25px 0px hsla(var(--primary), 0.5)",
+                                        "0 0 0 0 hsla(var(--primary), 0.0)",
+                                    ],
+                                }}
+                                transition={{
+                                    duration: 3,
+                                    ease: "easeInOut",
+                                    repeat: Infinity,
+                                }}
+                            >
+                                <Pointer className="w-6 h-6 text-primary-foreground group-hover:animate-ping-once" fill="currentColor"/>
+                                <span>Click to Give Feedback</span>
+                            </motion.div>
+                        </Link>
                     </motion.div>
 
                 </motion.div>

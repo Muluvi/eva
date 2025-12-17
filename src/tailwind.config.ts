@@ -115,6 +115,12 @@ export default {
                 transform: 'scale(1.5)',
                 opacity: '0'
             }
+        },
+        'ping-once': {
+            '75%, 100%': {
+                transform: 'scale(1.5)',
+                opacity: '0'
+            }
         }
       },
       animation: {
@@ -122,6 +128,7 @@ export default {
         'accordion-up': 'accordion-up 0.2s ease-out',
         'float': 'float 4s ease-in-out infinite',
         'pulse-slow': 'pulse-slow 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+        'ping-once': 'ping-once 1s cubic-bezier(0, 0, 0.2, 1)',
       },
     },
   },
