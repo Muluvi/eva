@@ -7,7 +7,6 @@ import Image from 'next/image';
 import { getPlaceholderImage } from '@/lib/placeholder-images';
 import { Icons, IconName } from './icons';
 import React from 'react';
-import { Button } from './ui/button';
 import Link from 'next/link';
 import { Pointer } from 'lucide-react';
 import { ScrollingLogos } from './scrolling-logos';
@@ -20,10 +19,7 @@ export function DiscographySection() {
     const socialPlatforms = artistData.socialMedia;
 
     return (
-        <section id="sophomore-album" className="bg-secondary/30 relative overflow-hidden py-20 md:py-28">
-             <div className="absolute top-1/4 right-0 w-96 h-96 bg-primary/5 rounded-full blur-3xl -translate-x-1/2" />
-            <div className="absolute bottom-1/4 left-0 w-96 h-96 bg-accent/5 rounded-full blur-3xl translate-x-1/2" />
-            
+        <section id="sophomore-album" className="bg-background relative overflow-hidden py-20 md:py-28">
             <div className="container mx-auto px-4 md:px-6 relative z-10">
                 <motion.div
                     initial={{ opacity: 0, y: 50 }}
@@ -33,12 +29,12 @@ export function DiscographySection() {
                     className="max-w-4xl mx-auto"
                 >
                     <motion.div
-                        className="w-full bg-card/50 backdrop-blur-sm p-6 md:p-8 rounded-3xl shadow-2xl border border-border/50"
+                        className="w-full p-6 md:p-8"
                     >
                           <div className="grid md:grid-cols-2 gap-6 md:gap-12 items-center">
                               {/* Album Art */}
                               <motion.div 
-                                className="relative aspect-square rounded-2xl overflow-hidden shadow-lg bg-black/20"
+                                className="relative aspect-square rounded-2xl overflow-hidden"
                                 style={{ transformStyle: 'preserve-3d' }}
                                 whileHover={{ scale: 1.05, rotateY: 10, transition: { type: 'spring', stiffness: 300 } }}
                               >
@@ -79,7 +75,7 @@ export function DiscographySection() {
                                                   className="transform transition-transform"
                                                   aria-label={`Listen on ${platform.name}`}
                                               >
-                                                  <Icon className="h-8 md:h-10 text-foreground drop-shadow-lg hover:drop-shadow-[0_0_8px_hsl(var(--accent))]" />
+                                                  <Icon className="h-8 md:h-10 text-foreground drop-shadow-lg hover:drop-shadow-[0_0_8px_hsl(var(--primary))]" />
                                               </motion.a>
                                           );
                                       })}

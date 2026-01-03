@@ -14,7 +14,7 @@ export function ContactSection() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.3 }}
             transition={{ duration: 0.8, ease: 'easeOut' }}
-            className="p-8 md:p-12 bg-card/60 backdrop-blur-sm rounded-3xl max-w-2xl mx-auto text-center border border-border/50"
+            className="p-8 md:p-12 max-w-2xl mx-auto text-center"
         >
             <div className="relative z-10 space-y-4">
                 <h3 className="font-headline text-3xl font-bold text-primary">

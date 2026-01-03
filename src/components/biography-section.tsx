@@ -28,10 +28,6 @@ const itemVariants = {
 export function BiographySection() {
   return (
     <section id="biography" className="relative overflow-hidden bg-background py-20 md:py-28">
-      {/* Decorative Background Elements */}
-      <div className="absolute top-0 right-0 w-96 h-96 bg-primary/5 rounded-full blur-3xl" />
-      <div className="absolute bottom-0 left-0 w-96 h-96 bg-accent/5 rounded-full blur-3xl" />
-
       <div className="container mx-auto px-4 md:px-6 relative z-10">
         {/* Section Header */}
         <motion.div
@@ -44,7 +40,7 @@ export function BiographySection() {
           <h2 className="font-headline text-4xl sm:text-5xl font-bold text-primary mb-4">
             About Eva
           </h2>
-          <div className="w-24 h-1 bg-accent mx-auto" />
+          <div className="w-24 h-1 bg-primary mx-auto" />
         </motion.div>
 
         {/* Main Content */}
@@ -79,7 +75,7 @@ export function BiographySection() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: '-100px' }}
           transition={{ duration: 0.8, ease: 'easeOut' }}
-          className="relative p-6 md:p-10 bg-gradient-to-br from-primary/10 to-accent/10 rounded-2xl border border-primary/20 max-w-4xl mx-auto text-center mt-16"
+          className="relative p-6 md:p-10 max-w-4xl mx-auto text-center mt-16"
         >
           <Quote className="absolute top-4 left-4 w-6 h-6 md:w-8 md:h-8 text-primary/30" />
           <Quote className="absolute bottom-4 right-4 w-6 h-6 md:w-8 md:h-8 text-primary/30" />
