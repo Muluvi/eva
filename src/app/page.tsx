@@ -61,7 +61,9 @@ export default function Home() {
           <ContactSection />
         </ClientOnly>
       </main>
-      <Footer />
+      <ClientOnly>
+        <Footer />
+      </ClientOnly>
     </>
   );
 }
