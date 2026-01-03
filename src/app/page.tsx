@@ -8,7 +8,6 @@ import { DiscographySection } from '@/components/discography-section';
 import { ServicesSection } from '@/components/services-section';
 import { Header } from '@/components/header';
 import { artistData } from '@/lib/data';
-import { ParallaxSection } from '@/components/parallax-section';
 import { SingleVideoSection } from '@/components/video-section';
 import { FaithTestimonySection } from '@/components/faith-testimony-section';
 import { ContactSection } from '@/components/contact-section';
@@ -34,16 +33,10 @@ export default function Home() {
             />
         </div>
         
-        <ParallaxSection imageId="parallax-1" />
-
         <BiographySection />
-
-        <ParallaxSection imageId="bio-pic" />
 
         <FaithTestimonySection />
         
-        <ParallaxSection imageId="parallax-2" />
-
         <SingleVideoSection
           video={videos[2]}
           isPlaying={currentlyPlayingVideo === videos[2].id}
@@ -51,8 +44,6 @@ export default function Home() {
           isPriority={false}
         />
         
-        <ParallaxSection imageId="parallax-3" />
-
         <SingleVideoSection
           video={videos[1]}
           isPlaying={currentlyPlayingVideo === videos[1].id}
@@ -63,8 +54,6 @@ export default function Home() {
         <ClientOnly>
           <DiscographySection />
         </ClientOnly>
-
-        <ParallaxSection imageId="contact-bg" />
         
         <ServicesSection />
         

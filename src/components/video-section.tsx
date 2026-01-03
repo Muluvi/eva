@@ -1,31 +1,18 @@
 
 "use client";
 
-import { motion, useScroll, useTransform } from 'framer-motion';
+import { motion } from 'framer-motion';
 import { Play, Youtube } from 'lucide-react';
-import { useRef } from 'react';
 import { artistData } from '@/lib/data';
-import Image from 'next/image';
-import { getPlaceholderImage } from '@/lib/placeholder-images';
 
 type SingleVideoSectionProps = {
   video: typeof artistData.videos[0];
   isPlaying: boolean;
   onPlay: () => void;
-  isPriority: boolean;
+  isPriority: boolean; // This prop is no longer used for image priority but kept for structure
 };
 
-export function SingleVideoSection({ video, isPlaying, onPlay, isPriority }: SingleVideoSectionProps) {
-  const containerRef = useRef<HTMLDivElement>(null);
-  const { scrollYProgress } = useScroll({
-    target: containerRef,
-    offset: ["start end", "end start"]
-  });
-  const y = useTransform(scrollYProgress, [0, 1], ["-2%", "2%"]);
-
-  const thumbnail = getPlaceholderImage(video.thumbnailId);
-  if (!thumbnail) return null;
-
+export function SingleVideoSection({ video, isPlaying, onPlay }: SingleVideoSectionProps) {
   return (
     <section className="bg-background relative overflow-hidden py-16 md:py-24">
       <div className="container mx-auto px-4 md:px-6 relative z-10">
@@ -48,22 +35,9 @@ export function SingleVideoSection({ video, isPlaying, onPlay, isPriority }: Sin
             </div>
           ) : (
             <div
-              ref={containerRef}
               onClick={onPlay}
-              className="relative aspect-video rounded-2xl overflow-hidden cursor-pointer bg-black shadow-xl hover:shadow-2xl hover:shadow-accent/10 transition-all border-2 border-transparent hover:border-accent/30"
+              className="relative aspect-video rounded-2xl overflow-hidden cursor-pointer bg-black shadow-xl hover:shadow-2xl hover:shadow-accent/10 transition-all border-2 border-border/50 hover:border-accent/30"
             >
-              <motion.div className="absolute inset-0" style={{ y }}>
-                <Image
-                  src={thumbnail.imageUrl}
-                  alt={video.title}
-                  data-ai-hint={thumbnail.imageHint}
-                  fill
-                  className="object-cover group-hover:scale-105 transition-transform duration-500"
-                  sizes="(max-width: 768px) 100vw, (max-width: 1024px) 896px, 50vw"
-                  quality={95}
-                  priority={isPriority}
-                />
-              </motion.div>
               <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/40 to-transparent" />
               <div className="absolute inset-0 flex items-center justify-center">
                 <div className="relative">

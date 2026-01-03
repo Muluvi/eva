@@ -12,7 +12,6 @@ import { Pointer } from 'lucide-react';
 import { ScrollingLogos } from './scrolling-logos';
 
 export function DiscographySection() {
-    const albumImage = getPlaceholderImage('album-1');
     const streamingPlatforms = artistData.streamingPlatforms.filter(p => 
         ['Spotify', 'Apple Music', 'YouTube'].includes(p.name)
     );
@@ -31,55 +30,32 @@ export function DiscographySection() {
                     <motion.div
                         className="w-full p-6 md:p-8"
                     >
-                          <div className="grid md:grid-cols-2 gap-6 md:gap-12 items-center">
-                              {/* Album Art */}
-                              <motion.div 
-                                className="relative aspect-square rounded-2xl overflow-hidden"
-                                style={{ transformStyle: 'preserve-3d' }}
-                                whileHover={{ scale: 1.05, rotateY: 10, transition: { type: 'spring', stiffness: 300 } }}
-                              >
-                                {albumImage && (
-                                  <Image
-                                      src={albumImage.imageUrl}
-                                      alt={albumImage.description}
-                                      data-ai-hint={albumImage.imageHint}
-                                      fill
-                                      className="object-contain p-4"
-                                      sizes="(max-width: 768px) 100vw, 50vw"
-                                      quality={100}
-                                      style={{ transform: 'translateZ(20px)' }}
-                                  />
-                                )}
-                              </motion.div>
+                          <div className="text-center md:text-left space-y-3 md:space-y-4">
+                              <h2 className="font-headline text-4xl md:text-5xl font-bold text-primary">
+                                  Beauty for Ashes
+                              </h2>
+                              <p className="text-base md:text-lg text-muted-foreground">
+                                  Stream the album now on your favorite platform.
+                              </p>
 
-                              {/* Content */}
-                              <div className="text-center md:text-left space-y-3 md:space-y-4">
-                                  <h2 className="font-headline text-4xl md:text-5xl font-bold text-primary">
-                                      Beauty for Ashes
-                                  </h2>
-                                  <p className="text-base md:text-lg text-muted-foreground">
-                                      Stream the album now on your favorite platform.
-                                  </p>
-
-                                  <div className="flex justify-center md:justify-start items-center gap-4 md:gap-6 pt-2">
-                                      {streamingPlatforms.map((platform) => {
-                                          const Icon = Icons[platform.icon as IconName];
-                                          return (
-                                              <motion.a
-                                                  key={platform.name}
-                                                  href={platform.url}
-                                                  target="_blank"
-                                                  rel="noopener noreferrer"
-                                                  whileHover={{ scale: 1.2, y: -5, transition: { type: 'spring', stiffness: 300 } }}
-                                                  whileTap={{ scale: 0.95 }}
-                                                  className="transform transition-transform"
-                                                  aria-label={`Listen on ${platform.name}`}
-                                              >
-                                                  <Icon className="h-8 md:h-10 text-foreground drop-shadow-lg hover:drop-shadow-[0_0_8px_hsl(var(--primary))]" />
-                                              </motion.a>
-                                          );
-                                      })}
-                                  </div>
+                              <div className="flex justify-center md:justify-start items-center gap-4 md:gap-6 pt-2">
+                                  {streamingPlatforms.map((platform) => {
+                                      const Icon = Icons[platform.icon as IconName];
+                                      return (
+                                          <motion.a
+                                              key={platform.name}
+                                              href={platform.url}
+                                              target="_blank"
+                                              rel="noopener noreferrer"
+                                              whileHover={{ scale: 1.2, y: -5, transition: { type: 'spring', stiffness: 300 } }}
+                                              whileTap={{ scale: 0.95 }}
+                                              className="transform transition-transform"
+                                              aria-label={`Listen on ${platform.name}`}
+                                          >
+                                              <Icon className="h-8 md:h-10 text-foreground drop-shadow-lg hover:drop-shadow-[0_0_8px_hsl(var(--primary))]" />
+                                          </motion.a>
+                                      );
+                                  })}
                               </div>
                           </div>
                     </motion.div>
