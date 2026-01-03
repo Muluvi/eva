@@ -13,6 +13,7 @@ import { SingleVideoSection } from '@/components/video-section';
 import { FaithTestimonySection } from '@/components/faith-testimony-section';
 import { ContactSection } from '@/components/contact-section';
 import { ClientOnly } from '@/components/client-only';
+import { Footer } from '@/components/footer';
 
 export default function Home() {
   const [currentlyPlayingVideo, setCurrentlyPlayingVideo] = useState<string | null>(null);
@@ -52,10 +53,12 @@ export default function Home() {
         </ClientOnly>
         <ParallaxSection imageId="parallax-2" />
         <ServicesSection />
+        <ParallaxSection imageId="contact-bg" />
+        <ClientOnly>
+          <ContactSection />
+        </ClientOnly>
       </main>
-      <ClientOnly>
-        <ContactSection />
-      </ClientOnly>
+      <Footer />
     </>
   );
 }
