@@ -11,6 +11,8 @@ import { artistData } from '@/lib/data';
 import { ParallaxSection } from '@/components/parallax-section';
 import { SingleVideoSection } from '@/components/video-section';
 import { FaithTestimonySection } from '@/components/faith-testimony-section';
+import { ContactSection } from '@/components/contact-section';
+import { ClientOnly } from '@/components/client-only';
 
 export default function Home() {
   const [currentlyPlayingVideo, setCurrentlyPlayingVideo] = useState<string | null>(null);
@@ -45,10 +47,15 @@ export default function Home() {
           onPlay={() => setCurrentlyPlayingVideo(videos[1].id)}
           isPriority={false}
         />
-        <DiscographySection />
+        <ClientOnly>
+          <DiscographySection />
+        </ClientOnly>
         <ParallaxSection imageId="parallax-2" />
         <ServicesSection />
       </main>
+      <ClientOnly>
+        <ContactSection />
+      </ClientOnly>
     </>
   );
 }
