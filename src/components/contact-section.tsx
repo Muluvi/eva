@@ -1,27 +1,39 @@
 
 'use client';
 
-import { motion } from 'framer-motion';
+import { motion, useScroll, useTransform } from 'framer-motion';
 import { Mail, Phone, MapPin } from 'lucide-react';
 import { artistData } from '@/lib/data';
 import Image from 'next/image';
 import { getPlaceholderImage } from '@/lib/placeholder-images';
+import { useRef } from 'react';
 
 export function ContactSection() {
   const contactImage = getPlaceholderImage('contact-bg');
+  const containerRef = useRef<HTMLElement>(null);
+  const { scrollYProgress } = useScroll({
+    target: containerRef,
+    offset: ['start end', 'end start'],
+  });
+  const y = useTransform(scrollYProgress, [0, 1], ['-8%', '8%']);
 
   return (
-    <section id="contact" className="relative w-full h-[70vh] md:h-[80vh] bg-background">
+    <section ref={containerRef} id="contact" className="relative w-full h-[70vh] md:h-[80vh] bg-background overflow-hidden">
       {contactImage && (
-        <Image
-          src={contactImage.imageUrl}
-          alt={contactImage.description}
-          data-ai-hint={contactImage.imageHint}
-          fill
-          className="object-cover object-top"
-          quality={90}
-          sizes="100vw"
-        />
+        <motion.div
+          className="absolute inset-0"
+          style={{ y }}
+        >
+          <Image
+            src={contactImage.imageUrl}
+            alt={contactImage.description}
+            data-ai-hint={contactImage.imageHint}
+            fill
+            className="object-cover object-top"
+            quality={90}
+            sizes="100vw"
+          />
+        </motion.div>
       )}
       
       {/* Gradient Overlay */}
