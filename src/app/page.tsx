@@ -30,6 +30,7 @@ export default function Home() {
             />
         </div>
         <BiographySection />
+        <ParallaxSection imageId="bio-pic" />
         <FaithTestimonySection />
         <SingleVideoSection
           video={videos[2]}
@@ -45,6 +46,7 @@ export default function Home() {
           isPriority={false}
         />
         <DiscographySection />
+        <ParallaxSection imageId="parallax-2" />
         <ServicesSection />
       </main>
     </>
