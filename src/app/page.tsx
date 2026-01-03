@@ -24,6 +24,7 @@ export default function Home() {
       <Header />
       <main>
         <HeroSection />
+
         <div id="videos">
             <SingleVideoSection
                 video={videos[0]}
@@ -32,28 +33,41 @@ export default function Home() {
                 isPriority={true}
             />
         </div>
+        
+        <ParallaxSection imageId="parallax-1" />
+
         <BiographySection />
+
         <ParallaxSection imageId="bio-pic" />
+
         <FaithTestimonySection />
+        
+        <ParallaxSection imageId="parallax-2" />
+
         <SingleVideoSection
           video={videos[2]}
           isPlaying={currentlyPlayingVideo === videos[2].id}
           onPlay={() => setCurrentlyPlayingVideo(videos[2].id)}
           isPriority={false}
         />
-        <ParallaxSection imageId="parallax-1" />
+        
+        <ParallaxSection imageId="parallax-3" />
+
         <SingleVideoSection
           video={videos[1]}
           isPlaying={currentlyPlayingVideo === videos[1].id}
           onPlay={() => setCurrentlyPlayingVideo(videos[1].id)}
           isPriority={false}
         />
+
         <ClientOnly>
           <DiscographySection />
         </ClientOnly>
-        <ParallaxSection imageId="parallax-2" />
-        <ServicesSection />
+
         <ParallaxSection imageId="contact-bg" />
+        
+        <ServicesSection />
+        
         <ClientOnly>
           <ContactSection />
         </ClientOnly>
