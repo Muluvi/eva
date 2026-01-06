@@ -21,6 +21,7 @@ export const artistData = {
       { name: 'Apple Music', url: 'https://music.apple.com/us/artist/eva-nyangasi/1351878778', icon: 'Apple' },
       { name: 'SoundCloud', url: 'https://m.soundcloud.com/evanyangasi', icon: 'Soundcloud' },
       { name: 'YouTube', url: 'https://www.youtube.com/channel/UC9g_3y4s_A8bF7nZ-z8yEdw', icon: 'Youtube' },
+      { name: 'Mixcloud', url: 'https://www.mixcloud.com/evanyangasi/', icon: 'Mixcloud' as IconName },
     ],
     socialMedia: [
         { name: 'Instagram', url: 'https://instagram.com/evanyangasimusic', icon: 'Instagram' as IconName },
