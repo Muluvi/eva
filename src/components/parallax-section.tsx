@@ -35,7 +35,7 @@ export function ParallaxSection({ imageId }: ParallaxSectionProps) {
           fill
           className="object-cover"
           sizes="100vw"
-          quality={90}
+          quality={100}
         />
       </motion.div>
       <div className="absolute inset-0 bg-gradient-to-b from-background via-transparent to-background" />

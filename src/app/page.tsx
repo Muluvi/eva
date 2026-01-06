@@ -35,13 +35,15 @@ export default function Home() {
             />
         </div>
         
-        <ParallaxSection imageId="bio-pic" />
+        <ParallaxSection imageId="parallax-2" />
 
         <BiographySection />
         
-        <ParallaxSection imageId="parallax-2" />
+        <ParallaxSection imageId="parallax-3" />
 
         <FaithTestimonySection />
+        
+        <ParallaxSection imageId="parallax-4" />
         
         <SingleVideoSection
           video={videos[2]}
@@ -49,7 +51,7 @@ export default function Home() {
           onPlay={() => setCurrentlyPlayingVideo(videos[2].id)}
         />
         
-        <ParallaxSection imageId="parallax-3" />
+        <ParallaxSection imageId="parallax-5" />
         
         <SingleVideoSection
           video={videos[1]}
@@ -57,18 +59,16 @@ export default function Home() {
           onPlay={() => setCurrentlyPlayingVideo(videos[1].id)}
         />
 
-        <ParallaxSection imageId="contact-bg" />
+        <ParallaxSection imageId="parallax-6" />
 
         <ClientOnly>
           <DiscographySection />
         </ClientOnly>
 
-        <ParallaxSection imageId="hero-3" />
+        <ParallaxSection imageId="parallax-7" />
         
         <ServicesSection />
         
-        <ParallaxSection imageId="hero-2" />
-
         <ClientOnly>
           <ContactSection />
         </ClientOnly>
