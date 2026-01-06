@@ -17,7 +17,7 @@ export function ParallaxSection({ imageId }: ParallaxSectionProps) {
     target: containerRef,
     offset: ["start end", "end start"]
   });
-  const y = useTransform(scrollYProgress, [0, 1], ["-10%", "10%"]);
+  const y = useTransform(scrollYProgress, [0, 1], ["-15%", "15%"]);
 
   if (!image) return null;
 
@@ -38,6 +38,7 @@ export function ParallaxSection({ imageId }: ParallaxSectionProps) {
           quality={90}
         />
       </motion.div>
+      <div className="absolute inset-0 bg-gradient-to-b from-background via-transparent to-background" />
     </section>
   );
 }

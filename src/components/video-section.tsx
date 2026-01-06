@@ -9,7 +9,6 @@ type SingleVideoSectionProps = {
   video: typeof artistData.videos[0];
   isPlaying: boolean;
   onPlay: () => void;
-  isPriority: boolean; // This prop is no longer used for image priority but kept for structure
 };
 
 export function SingleVideoSection({ video, isPlaying, onPlay }: SingleVideoSectionProps) {
