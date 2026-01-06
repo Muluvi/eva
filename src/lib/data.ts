@@ -98,22 +98,22 @@ export const artistData = {
         {
             id: 'VjxyMDtmWgg',
             title: 'MUNGU YU MWEMA',
-            thumbnailId: 'video-1'
+            thumbnailUrl: 'https://img.youtube.com/vi/VjxyMDtmWgg/maxresdefault.jpg'
         },
         {
             id: 'wmtenin689Y',
             title: 'BEAUTY FOR ASHES',
-            thumbnailId: 'video-3'
+            thumbnailUrl: 'https://img.youtube.com/vi/wmtenin689Y/maxresdefault.jpg'
         },
         {
             id: 'fFGvWgeHDzk',
             title: 'UMENIZUNGUKA',
-            thumbnailId: 'video-2'
+            thumbnailUrl: 'https://img.youtube.com/vi/fFGvWgeHDzk/maxresdefault.jpg'
         },
         {
             id: 'gcBIZUwD1lI',
             title: 'YESU WE',
-            thumbnailId: 'video-4'
+            thumbnailUrl: 'https://img.youtube.com/vi/gcBIZUwD1lI/maxresdefault.jpg'
         }
     ],
     services: [

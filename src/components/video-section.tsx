@@ -2,7 +2,7 @@
 "use client";
 
 import { motion } from 'framer-motion';
-import { Play, Youtube } from 'lucide-react';
+import Image from 'next/image';
 import { artistData } from '@/lib/data';
 
 type SingleVideoSectionProps = {
@@ -35,27 +35,17 @@ export function SingleVideoSection({ video, isPlaying, onPlay }: SingleVideoSect
           ) : (
             <div
               onClick={onPlay}
-              className="relative aspect-video rounded-2xl overflow-hidden cursor-pointer bg-black shadow-xl hover:shadow-2xl hover:shadow-accent/10 transition-all border-2 border-border/50 hover:border-accent/30"
+              className="relative aspect-video rounded-2xl overflow-hidden cursor-pointer bg-black shadow-xl hover:shadow-2xl hover:shadow-primary/20 transition-all border-2 border-border/50 hover:border-primary/30"
             >
-              <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/40 to-transparent" />
-              <div className="absolute inset-0 flex items-center justify-center">
-                <div className="relative">
-                  <motion.div
-                    whileHover={{ scale: 1.1,boxShadow: '0 0 35px hsla(var(--accent), 0.7)' }}
-                    whileTap={{ scale: 0.95 }}
-                    className="relative z-10 w-16 h-16 md:w-20 md:h-20 bg-primary/70 backdrop-blur-sm rounded-full flex items-center justify-center group-hover:bg-accent transition-all shadow-lg"
-                  >
-                    <Play className="w-8 h-8 md:w-10 md:h-10 text-primary-foreground ml-1 group-hover:text-accent-foreground" style={{filter: 'drop-shadow(0 2px 3px rgba(0,0,0,0.4))'}} fill="currentColor" />
-                  </motion.div>
-                  <div className="absolute inset-0 bg-accent rounded-full z-0 animate-pulse-slow group-hover:animate-none" />
-                </div>
-              </div>
-              <div className="absolute top-4 left-4">
-                <div className="w-10 h-10 bg-[#FF0000] rounded-lg flex items-center justify-center shadow-lg">
-                  <Youtube className="w-6 h-6 text-white" fill="currentColor" />
-                </div>
-              </div>
-              <div className="absolute inset-0 bg-accent/20 rounded-2xl blur-xl opacity-0 group-hover:opacity-30 transition-opacity" />
+              <Image
+                src={video.thumbnailUrl}
+                alt={`Thumbnail for ${video.title}`}
+                fill
+                className="object-cover transition-transform group-hover:scale-105"
+                sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                quality={100}
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent" />
             </div>
           )}
 

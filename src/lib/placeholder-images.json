@@ -25,30 +25,6 @@
       "imageHint": "album cover"
     },
     {
-      "id": "video-1",
-      "description": "Video thumbnail for MUNGU YU MWEMA",
-      "imageUrl": "https://img.youtube.com/vi/VjxyMDtmWgg/maxresdefault.jpg",
-      "imageHint": "gospel music"
-    },
-    {
-      "id": "video-2",
-      "description": "Video thumbnail for UMENIZUNGUKA",
-      "imageUrl": "https://img.youtube.com/vi/fFGvWgeHDzk/maxresdefault.jpg",
-      "imageHint": "live performance"
-    },
-    {
-      "id": "video-3",
-      "description": "Video thumbnail for BEAUTY FOR ASHES",
-      "imageUrl": "https://img.youtube.com/vi/wmtenin689Y/maxresdefault.jpg",
-      "imageHint": "worship video"
-    },
-    {
-      "id": "video-4",
-      "description": "Video thumbnail for YESU WE",
-      "imageUrl": "https://img.youtube.com/vi/gcBIZUwD1lI/maxresdefault.jpg",
-      "imageHint": "praise song"
-    },
-    {
       "id": "parallax-1",
       "description": "Eva Nyangasi portrait in purple",
       "imageUrl": "https://res.cloudinary.com/da5j0zjok/image/upload/v1765477720/WhatsApp_Image_2025-12-06_at_7.03.31_PM_1_jvmuei.jpg",
