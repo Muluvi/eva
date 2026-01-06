@@ -13,6 +13,7 @@ import { ContactSection } from '@/components/contact-section';
 import { ClientOnly } from '@/components/client-only';
 import { Footer } from '@/components/footer';
 import { ParallaxSection } from '@/components/parallax-section';
+import { BiographySection } from '@/components/biography-section';
 
 export default function Home() {
   const [currentlyPlayingVideo, setCurrentlyPlayingVideo] = useState<string | null>(null);
@@ -23,8 +24,6 @@ export default function Home() {
       <Header />
       <main>
         <HeroSection />
-
-        <ParallaxSection imageId="parallax-1" />
 
         <ClientOnly>
           <DiscographySection />
