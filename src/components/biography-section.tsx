@@ -30,8 +30,6 @@ export function BiographySection() {
     <section id="biography" className="relative overflow-hidden bg-background py-20 md:py-28">
       <div className="container mx-auto px-4 md:px-6 relative z-10">
         
-        <h1 className="text-red-500 text-3xl font-bold text-center">--- BIO SECTION STARTS HERE ---</h1>
-        
         {/* Section Header */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
