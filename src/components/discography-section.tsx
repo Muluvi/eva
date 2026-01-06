@@ -83,41 +83,6 @@ export function DiscographySection() {
                             </div>
                         </div>
                     </div>
-
-                    <motion.div 
-                        initial={{ opacity: 0, y: 20 }}
-                        whileInView={{ opacity: 1, y: 0 }}
-                        viewport={{ once: true, margin: "-100px" }}
-                        transition={{ duration: 0.8 }}
-                        className="text-center space-y-4 max-w-2xl mx-auto mt-16 md:mt-20"
-                    >
-                        <p className="text-base md:text-lg text-muted-foreground">
-                            Be part of the journey. Give feedback!
-                        </p>
-                        <Link href={artistData.fanEngagement.url} target="_blank" rel="noopener noreferrer" className="inline-block group">
-                            <motion.div
-                                className="relative inline-flex items-center gap-3 px-6 py-3 rounded-full font-semibold text-lg text-primary-foreground bg-primary shadow-lg transition-all"
-                                whileHover={{ scale: 1.1, y:-5, boxShadow: '0 10px 20px -5px hsla(var(--primary), 0.4)' }}
-                                whileTap={{ scale: 0.95 }}
-                                animate={{
-                                    boxShadow: [
-                                        "0 0 0 0 hsla(var(--primary), 0.0)",
-                                        "0 0 25px 0px hsla(var(--primary), 0.5)",
-                                        "0 0 0 0 hsla(var(--primary), 0.0)",
-                                    ],
-                                }}
-                                transition={{
-                                    duration: 3,
-                                    ease: "easeInOut",
-                                    repeat: Infinity,
-                                }}
-                            >
-                                <Pointer className="w-6 h-6 text-primary-foreground group-hover:animate-ping-once" fill="currentColor"/>
-                                <span>Click to Give Feedback</span>
-                            </motion.div>
-                        </Link>
-                    </motion.div>
-
                 </motion.div>
             </div>
         </section>
