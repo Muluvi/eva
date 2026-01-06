@@ -27,16 +27,6 @@ export default function Home() {
 
         <ParallaxSection imageId="parallax-1" />
 
-        <div id="videos">
-            <SingleVideoSection
-                video={videos[0]}
-                isPlaying={currentlyPlayingVideo === videos[0].id}
-                onPlay={() => setCurrentlyPlayingVideo(videos[0].id)}
-            />
-        </div>
-        
-        <ParallaxSection imageId="parallax-2" />
-
         <BiographySection />
         
         <ParallaxSection imageId="parallax-3" />
@@ -44,6 +34,16 @@ export default function Home() {
         <ClientOnly>
           <DiscographySection />
         </ClientOnly>
+
+        <ParallaxSection imageId="parallax-2" />
+
+        <div id="videos">
+            <SingleVideoSection
+                video={videos[0]}
+                isPlaying={currentlyPlayingVideo === videos[0].id}
+                onPlay={() => setCurrentlyPlayingVideo(videos[0].id)}
+            />
+        </div>
         
         <ParallaxSection imageId="parallax-4" />
 
