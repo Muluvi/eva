@@ -25,46 +25,63 @@ export function DiscographySection() {
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true, margin: '-100px' }}
                     transition={{ duration: 0.8 }}
-                    className="max-w-4xl mx-auto"
+                    className="max-w-6xl mx-auto"
                 >
-                    <motion.div
-                        className="w-full p-6 md:p-8"
-                    >
-                          <div className="text-center md:text-left space-y-3 md:space-y-4">
-                              <h2 className="font-headline text-4xl md:text-5xl font-bold text-primary">
-                                  Beauty for Ashes
-                              </h2>
-                              <p className="text-base md:text-lg text-muted-foreground">
-                                  Stream the album now on your favorite platform.
-                              </p>
+                    <div className="grid md:grid-cols-2 gap-8 md:gap-12 items-center">
+                        <motion.div
+                            initial={{ opacity: 0, x: -50 }}
+                            whileInView={{ opacity: 1, x: 0 }}
+                            viewport={{ once: true, margin: '-100px' }}
+                            transition={{ duration: 0.8 }}
+                            className="w-full"
+                        >
+                            <iframe
+                                src="https://open.spotify.com/embed/album/3a1I4m5zJbA3a8TJp7T3aV?utm_source=generator&theme=0"
+                                width="100%"
+                                height="450"
+                                frameBorder="0"
+                                allowFullScreen
+                                allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+                                loading="lazy"
+                                className="rounded-xl shadow-2xl shadow-primary/10 border border-border"
+                            ></iframe>
+                        </motion.div>
 
-                              <div className="flex justify-center md:justify-start items-center gap-4 md:gap-6 pt-2">
-                                  {streamingPlatforms.map((platform) => {
-                                      const Icon = Icons[platform.icon as IconName];
-                                      return (
-                                          <motion.a
-                                              key={platform.name}
-                                              href={platform.url}
-                                              target="_blank"
-                                              rel="noopener noreferrer"
-                                              whileHover={{ scale: 1.2, y: -5, transition: { type: 'spring', stiffness: 300 } }}
-                                              whileTap={{ scale: 0.95 }}
-                                              className="transform transition-transform"
-                                              aria-label={`Listen on ${platform.name}`}
-                                          >
-                                              <Icon className="h-8 md:h-10 text-foreground drop-shadow-lg hover:drop-shadow-[0_0_8px_hsl(var(--primary))]" />
-                                          </motion.a>
-                                      );
-                                  })}
-                              </div>
-                          </div>
-                    </motion.div>
-                    
-                    <div className="text-center space-y-2 mt-8 md:mt-12">
-                        <p className="text-base text-muted-foreground px-4">
-                            Click to Follow Eva Nyangasi and interact on...
-                        </p>
-                        <ScrollingLogos items={socialPlatforms} />
+                        <div className="text-center md:text-left">
+                            <h2 className="font-headline text-4xl md:text-5xl font-bold text-primary">
+                                Beauty for Ashes
+                            </h2>
+                            <p className="text-base md:text-lg text-muted-foreground mt-2">
+                                Stream the album now on your favorite platform.
+                            </p>
+
+                            <div className="flex justify-center md:justify-start items-center gap-4 md:gap-6 pt-4">
+                                {streamingPlatforms.map((platform) => {
+                                    const Icon = Icons[platform.icon as IconName];
+                                    return (
+                                        <motion.a
+                                            key={platform.name}
+                                            href={platform.url}
+                                            target="_blank"
+                                            rel="noopener noreferrer"
+                                            whileHover={{ scale: 1.2, y: -5, transition: { type: 'spring', stiffness: 300 } }}
+                                            whileTap={{ scale: 0.95 }}
+                                            className="transform transition-transform"
+                                            aria-label={`Listen on ${platform.name}`}
+                                        >
+                                            <Icon className="h-8 md:h-10 text-foreground drop-shadow-lg hover:drop-shadow-[0_0_8px_hsl(var(--primary))]" />
+                                        </motion.a>
+                                    );
+                                })}
+                            </div>
+
+                            <div className="text-center md:text-left space-y-2 mt-10">
+                                <p className="text-base text-muted-foreground">
+                                    Click to Follow Eva Nyangasi and interact on...
+                                </p>
+                                <ScrollingLogos items={socialPlatforms} />
+                            </div>
+                        </div>
                     </div>
 
                     <motion.div 
@@ -72,7 +89,7 @@ export function DiscographySection() {
                         whileInView={{ opacity: 1, y: 0 }}
                         viewport={{ once: true, margin: "-100px" }}
                         transition={{ duration: 0.8 }}
-                        className="text-center space-y-4 max-w-2xl mx-auto mt-6 md:mt-10"
+                        className="text-center space-y-4 max-w-2xl mx-auto mt-16 md:mt-20"
                     >
                         <p className="text-base md:text-lg text-muted-foreground">
                             Be part of the journey. Give feedback!
@@ -106,3 +123,4 @@ export function DiscographySection() {
         </section>
     );
 }
+
