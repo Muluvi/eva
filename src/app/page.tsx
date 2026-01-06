@@ -3,7 +3,6 @@
 
 import { useState } from 'react';
 import { HeroSection } from '@/components/hero-section';
-import { BiographySection } from '@/components/biography-section';
 import { DiscographySection } from '@/components/discography-section';
 import { ServicesSection } from '@/components/services-section';
 import { Header } from '@/components/header';
@@ -26,10 +25,6 @@ export default function Home() {
         <HeroSection />
 
         <ParallaxSection imageId="parallax-1" />
-
-        <BiographySection />
-        
-        <ParallaxSection imageId="parallax-3" />
 
         <ClientOnly>
           <DiscographySection />
