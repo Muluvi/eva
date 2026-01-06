@@ -3,12 +3,7 @@
 
 import { motion } from 'framer-motion';
 import { artistData } from '@/lib/data';
-import Image from 'next/image';
-import { getPlaceholderImage } from '@/lib/placeholder-images';
 import { Icons, IconName } from './icons';
-import React from 'react';
-import Link from 'next/link';
-import { Pointer } from 'lucide-react';
 import { ScrollingLogos } from './scrolling-logos';
 
 export function DiscographySection() {

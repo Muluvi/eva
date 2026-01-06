@@ -140,9 +140,6 @@ export const artistData = {
       email: 'evanyangasi@gmail.com',
       phone: '+254 714 606 847',
       location: 'Kisumu, Kenya'
-    },
-    fanEngagement: {
-      url: 'https://docs.google.com/forms/d/e/1FAIpQLSevjK7Q51bV-gGJfDS9OUVL6-LHqjVAVwR7azvtipRs47FF4A/viewform'
     }
 };
 
