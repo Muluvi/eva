@@ -17,28 +17,29 @@ export function ParallaxSection({ imageId }: ParallaxSectionProps) {
     target: containerRef,
     offset: ["start end", "end start"]
   });
-  const y = useTransform(scrollYProgress, [0, 1], ["-15%", "15%"]);
+  const y = useTransform(scrollYProgress, [0, 1], ["-100px", "100px"]);
 
   if (!image) return null;
 
   return (
     <section 
       ref={containerRef}
-      className="relative w-full h-[60vh] md:h-[80vh] overflow-hidden"
+      className="relative w-full overflow-hidden"
       aria-label={image.description}
     >
-      <motion.div className="absolute inset-0" style={{ y }}>
+      <motion.div style={{ y }} className="relative">
         <Image
           src={image.imageUrl}
           alt={image.description}
           data-ai-hint={image.imageHint}
-          fill
-          className="object-cover"
+          width={1920}
+          height={1080}
+          className="w-full h-auto"
           sizes="100vw"
           quality={100}
         />
+        <div className="absolute inset-0 bg-gradient-to-b from-background via-transparent to-background" />
       </motion.div>
-      <div className="absolute inset-0 bg-gradient-to-b from-background via-transparent to-background" />
     </section>
   );
 }
