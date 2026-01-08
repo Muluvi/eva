@@ -7,7 +7,6 @@ import { motion } from "framer-motion";
 import { Carousel, CarouselContent, CarouselItem, type CarouselApi } from "@/components/ui/carousel";
 import { artistData } from "@/lib/data";
 import Image from "next/image";
-import { Button } from "./ui/button";
 import { PlayCircle } from "lucide-react";
 import Autoplay from "embla-carousel-autoplay";
 
@@ -53,7 +52,7 @@ export function VideoCarouselSection({
   const selectedVideo = videos[current];
 
   return (
-    <section className="bg-background relative overflow-hidden py-16 md:py-24">
+    <section id="videos" className="bg-background relative overflow-hidden py-16 md:py-24">
       <div className="container mx-auto px-4 md:px-6 relative z-10">
         
         <motion.div
@@ -133,6 +132,8 @@ export function VideoCarouselSection({
                       alt={`Thumbnail for ${video.title}`}
                       fill
                       className="object-cover transition-transform group-hover:scale-105"
+                      sizes="33vw"
+                      quality={90}
                     />
                     <div className="absolute inset-0 bg-black/30" />
                     <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2">
@@ -151,4 +152,3 @@ export function VideoCarouselSection({
     </section>
   );
 }
-
