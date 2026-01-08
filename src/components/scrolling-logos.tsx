@@ -33,7 +33,7 @@ export function ScrollingLogos({ items }: ScrollingLogosProps) {
   return (
     <div className="relative w-full overflow-hidden py-4 group">
         <motion.div
-            className="flex whitespace-nowrap group-hover:[animation-play-state:paused]"
+            className="flex items-center whitespace-nowrap group-hover:[animation-play-state:paused]"
             variants={marqueeVariants}
             animate="animate"
         >
@@ -47,25 +47,12 @@ export function ScrollingLogos({ items }: ScrollingLogosProps) {
                         rel="noopener noreferrer"
                         className="flex-shrink-0 mx-4 flex items-center justify-center transition-all duration-300 transform"
                         aria-label={item.name}
-                        style={{ height: '70px' }} // Increased height for more presence
                         whileHover={{ 
-                            scale: 1.3, // Increased scale on hover
-                            y: -8, 
+                            scale: 1.1,
                             transition: { type: 'spring', stiffness: 300 } 
                         }}
                     >
-                        <motion.div 
-                            className="relative h-full"
-                            animate={{ y: ["0%", "-15%", "0%"] }}
-                            transition={{
-                                duration: 3,
-                                ease: "easeInOut",
-                                repeat: Infinity,
-                                delay: index * 0.2
-                            }}
-                        >
-                            <Icon className="h-full w-auto object-contain drop-shadow-xl transition-all duration-300 hover:drop-shadow-[0_0_15px_hsl(var(--primary))]" />
-                        </motion.div>
+                        <Icon className="h-16 w-auto object-contain drop-shadow-xl transition-all duration-300 hover:drop-shadow-[0_0_15px_hsl(var(--primary))]" />
                     </motion.a>
                 );
             })}
