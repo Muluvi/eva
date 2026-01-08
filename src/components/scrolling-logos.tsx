@@ -40,20 +40,16 @@ export function ScrollingLogos({ items }: ScrollingLogosProps) {
             {extendedItems.map((item, index) => {
                 const Icon = Icons[item.icon as IconName];
                 return (
-                    <motion.a
+                    <a
                         href={item.url}
                         key={`${item.name}-${index}`}
                         target="_blank"
                         rel="noopener noreferrer"
                         className="flex-shrink-0 mx-4 flex items-center justify-center transition-all duration-300 transform"
                         aria-label={item.name}
-                        whileHover={{ 
-                            scale: 1.1,
-                            transition: { type: 'spring', stiffness: 300 } 
-                        }}
                     >
-                        <Icon className="h-16 w-auto object-contain drop-shadow-xl transition-all duration-300 hover:drop-shadow-[0_0_15px_hsl(var(--primary))]" />
-                    </motion.a>
+                        <Icon className="h-12 w-auto object-contain drop-shadow-xl transition-all duration-300 hover:scale-110 hover:drop-shadow-[0_0_15px_hsl(var(--primary))]" />
+                    </a>
                 );
             })}
         </motion.div>

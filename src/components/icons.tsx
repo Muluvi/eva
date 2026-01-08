@@ -10,7 +10,7 @@ import Image from "next/image";
 const createLogoComponent = (src: string, alt: string, fixedWidth?: number) => {
     const Component = (props: LucideProps) => (
         <div style={{ width: props.width, height: props.height }} className={props.className}>
-            <Image src={src} alt={alt} width={fixedWidth || Number(props.width) || 120} height={Number(props.height) || 40} />
+            <Image src={src} alt={alt} width={fixedWidth || Number(props.width) || 160} height={Number(props.height) || 40} />
         </div>
     );
     Component.displayName = alt;
