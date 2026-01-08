@@ -41,6 +41,7 @@ export function ParallaxSection({ imageId }: ParallaxSectionProps) {
             />
         </motion.div>
         <div className="absolute inset-0 z-10 bg-gradient-to-t from-background/70 via-transparent to-background/70" />
+        <div className="absolute inset-0 z-10 bg-gradient-to-b from-black/50 via-transparent to-black/50" />
     </section>
   );
 }
