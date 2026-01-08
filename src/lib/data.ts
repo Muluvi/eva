@@ -89,6 +89,11 @@ export const artistData = {
             id: 'gcBIZUwD1lI',
             title: 'YESU WE',
             thumbnailUrl: 'https://img.youtube.com/vi/gcBIZUwD1lI/maxresdefault.jpg'
+        },
+        {
+            id: '4hDFP9vYjl4',
+            title: 'YESU WE',
+            thumbnailUrl: 'https://img.youtube.com/vi/4hDFP9vYjl4/maxresdefault.jpg'
         }
     ],
     services: [
@@ -132,4 +137,3 @@ export const allSocials = [
     { name: 'Tiktok', url: 'https://www.tiktok.com/@evanyangasimusic', icon: 'Tiktok' as IconName },
     { name: 'X', url: 'https://x.com/evanyangasi', icon: 'X' as IconName },
 ];
-

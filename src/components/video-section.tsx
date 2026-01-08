@@ -4,6 +4,7 @@
 import { motion } from 'framer-motion';
 import Image from 'next/image';
 import { artistData } from '@/lib/data';
+import { PlayCircle } from 'lucide-react';
 
 type SingleVideoSectionProps = {
   video: typeof artistData.videos[0];
@@ -46,6 +47,9 @@ export function SingleVideoSection({ video, isPlaying, onPlay }: SingleVideoSect
                 quality={100}
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent" />
+              <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2">
+                <PlayCircle className="w-20 h-20 text-white/70 group-hover:text-white transition-colors" />
+              </div>
             </div>
           )}
 
