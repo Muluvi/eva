@@ -29,7 +29,9 @@ export const Icons = {
   Mixcloud: createLogoComponent("https://res.cloudinary.com/da5j0zjok/image/upload/v1767368053/6e028600-2341-4632-9e46-78fffdae5809_20260102_183329_0000_araocz.png", "Mixcloud", 120, 40),
   FamilyRadio: createLogoComponent("https://res.cloudinary.com/da5j0zjok/image/upload/v1767881854/c4af9bc6-b80c-4f5a-8774-86f14e02e3ed_20260108_171416_0000_gmbve1.png", "Family Radio", 140, 30),
   TruthFM: createLogoComponent("https://res.cloudinary.com/da5j0zjok/image/upload/v1767881853/6c561a15-e999-47fa-8b12-6b6784dc4697_20260108_171638_0000_jsm0ft.png", "Truth FM", 140, 40),
-  ImaniRadio: createLogoComponent("https://res.cloudinary.com/da5j0zjok/image/upload/v1770289045/imani-radio-white_p2gssg.png", "Imani Radio", 120, 40),
+  CapitalFM: createLogoComponent("https://res.cloudinary.com/da5j0zjok/image/upload/v1763588378/capital-fm-kenya-seeklogo_sdttin.png", "Capital FM", 120, 40),
+  KBC: createLogoComponent("https://res.cloudinary.com/da5j0zjok/image/upload/v1763588323/img_2_1763587997117_dnvptc.jpg", "KBC", 120, 40),
+  NTV: createLogoComponent("https://res.cloudinary.com/da5j0zjok/image/upload/v1763588323/NTV_Kenya_idIsitgckX_1_n5sful.png", "NTV", 120, 40),
 };
 
 export type IconName = keyof typeof Icons;

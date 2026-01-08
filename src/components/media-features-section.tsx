@@ -16,10 +16,20 @@ const featuredOn = [
         icon: 'TruthFM'
     },
     {
-        name: 'Imani Radio',
-        url: '#', // Placeholder URL
-        icon: 'ImaniRadio'
+        name: 'Capital FM',
+        url: '#',
+        icon: 'CapitalFM'
     },
+    {
+        name: 'KBC',
+        url: '#',
+        icon: 'KBC'
+    },
+    {
+        name: 'NTV',
+        url: '#',
+        icon: 'NTV'
+    }
 ]
 
 export function MediaFeaturesSection() {
