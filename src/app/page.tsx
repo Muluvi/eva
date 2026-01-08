@@ -1,5 +1,4 @@
 
-
 'use client';
 
 import { useState } from 'react';
@@ -16,7 +15,6 @@ import { SocialGridSection } from '@/components/social-grid-section';
 import { DiscographySection } from '@/components/discography-section';
 import { BiographySection } from '@/components/biography-section';
 import { SingleVideoSection } from '@/components/video-section';
-import { GallerySection } from '@/components/gallery-section';
 import { ConnectSection } from '@/components/connect-section';
 import { MediaFeaturesSection } from '@/components/media-features-section';
 
@@ -97,10 +95,6 @@ export default function Home() {
         </ClientOnly>
 
         <ParallaxSection imageId="eva-1" />
-
-        <div id="videos">
-          <GallerySection />
-        </div>
         
         <ParallaxSection imageId="eva-2" />
         

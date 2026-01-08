@@ -5,7 +5,6 @@ import * as React from 'react';
 import { motion } from 'framer-motion';
 import { Mic2, HeartHandshake, Users, Church } from 'lucide-react';
 import { artistData } from '@/lib/data';
-import { PerformanceDetails } from './performance-details';
 
 const ServiceItem = ({ service, index }: { service: typeof artistData.services[0]; index: number }) => {
   const icons = {
@@ -66,7 +65,6 @@ export function ServicesSection() {
           ))}
         </div>
         
-        <PerformanceDetails />
       </div>
     </section>
   );
