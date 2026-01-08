@@ -22,8 +22,11 @@ export default function Home() {
 
   return (
     <>
-      <Header />
       <main>
+        <ClientOnly>
+          <Header />
+        </ClientOnly>
+        
         <HeroSection />
 
         <div id="videos">
