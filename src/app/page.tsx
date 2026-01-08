@@ -15,11 +15,15 @@ import { ParallaxSection } from '@/components/parallax-section';
 import { SocialGridSection } from '@/components/social-grid-section';
 import { DiscographySection } from '@/components/discography-section';
 import { BiographySection } from '@/components/biography-section';
-import { VideoCarouselSection } from '@/components/video-carousel-section';
+import { SingleVideoSection } from '@/components/video-section';
 import { GallerySection } from '@/components/gallery-section';
 
 export default function Home() {
   const [currentlyPlayingVideo, setCurrentlyPlayingVideo] = useState<string | null>(null);
+
+  const handlePlay = (videoId: string) => {
+    setCurrentlyPlayingVideo(currentlyPlayingVideo === videoId ? null : videoId);
+  };
 
   return (
     <>
@@ -30,32 +34,67 @@ export default function Home() {
         
         <HeroSection />
 
-        <div id="videos">
-          <VideoCarouselSection
-            videos={artistData.videos}
-            currentlyPlayingId={currentlyPlayingVideo}
-            onPlayVideo={setCurrentlyPlayingVideo}
-          />
-        </div>
+        <SingleVideoSection 
+            video={artistData.videos[0]} 
+            isPlaying={currentlyPlayingVideo === artistData.videos[0].id}
+            onPlay={() => handlePlay(artistData.videos[0].id)}
+        />
         
-        <ParallaxSection imageId="eva-4" />
-
         <BiographySection />
         
-        <GallerySection />
-        
+        <ParallaxSection imageId="eva-2" />
+
         <ClientOnly>
-          <DiscographySection />
+            <SocialGridSection />
         </ClientOnly>
 
-        <FaithTestimonySection />
+        <ParallaxSection imageId="eva-3" />
+        
+        <SingleVideoSection 
+            video={artistData.videos[1]} 
+            isPlaying={currentlyPlayingVideo === artistData.videos[1].id}
+            onPlay={() => handlePlay(artistData.videos[1].id)}
+        />
+
+        <ClientOnly>
+            <DiscographySection />
+        </ClientOnly>
         
         <ParallaxSection imageId="eva-5" />
+
+        <SingleVideoSection 
+            video={artistData.videos[2]} 
+            isPlaying={currentlyPlayingVideo === artistData.videos[2].id}
+            onPlay={() => handlePlay(artistData.videos[2].id)}
+        />
+        
+        {/* Placeholder for Media Features */}
+        <section className="py-20 text-center">
+            <h2 className="text-3xl font-bold text-primary">Media Features</h2>
+            <p className="text-muted-foreground mt-4">Coming soon...</p>
+        </section>
+
+        <ParallaxSection imageId="eva-6" />
+
+        <SingleVideoSection 
+            video={artistData.videos[3]} 
+            isPlaying={currentlyPlayingVideo === artistData.videos[3].id}
+            onPlay={() => handlePlay(artistData.videos[3].id)}
+        />
         
         <ClientOnly>
-          <SocialGridSection />
-          <ServicesSection />
           <ContactSection />
+        </ClientOnly>
+
+        {/* --- Everything Else --- */}
+        <div id="videos">
+          <GallerySection />
+        </div>
+        
+        <FaithTestimonySection />
+        
+        <ClientOnly>
+          <ServicesSection />
           <Footer />
         </ClientOnly>
       </main>
