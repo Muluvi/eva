@@ -17,6 +17,7 @@ import { DiscographySection } from '@/components/discography-section';
 import { BiographySection } from '@/components/biography-section';
 import { SingleVideoSection } from '@/components/video-section';
 import { GallerySection } from '@/components/gallery-section';
+import { ConnectSection } from '@/components/connect-section';
 
 export default function Home() {
   const [currentlyPlayingVideo, setCurrentlyPlayingVideo] = useState<string | null>(null);
@@ -50,14 +51,18 @@ export default function Home() {
 
         <ParallaxSection imageId="eva-4" />
         
+        <ClientOnly>
+            <ConnectSection />
+        </ClientOnly>
+
+        <ParallaxSection imageId="eva-5" />
+        
         <SingleVideoSection 
             video={artistData.videos[1]} 
             isPlaying={currentlyPlayingVideo === artistData.videos[1].id}
             onPlay={() => handlePlay(artistData.videos[1].id)}
         />
         
-        <ParallaxSection imageId="eva-5" />
-
         <ClientOnly>
             <DiscographySection />
         </ClientOnly>

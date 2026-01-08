@@ -2,7 +2,7 @@
 "use client";
 
 import { motion } from 'framer-motion';
-import { allSocials } from '@/lib/data';
+import { artistData } from '@/lib/data';
 import { Icons, IconName } from './icons';
 import { ArrowRight } from 'lucide-react';
 
@@ -28,7 +28,7 @@ const itemVariants = {
 
 export function SocialGridSection() {
   return (
-    <section id="connect" className="bg-background py-20 md:py-28">
+    <section id="listen" className="bg-background py-20 md:py-28">
       <div className="container mx-auto px-4 md:px-6">
 
         <motion.div
@@ -39,10 +39,10 @@ export function SocialGridSection() {
             className="text-center mb-10 md:mb-16"
         >
             <h2 className="font-headline text-4xl sm:text-5xl font-bold text-primary mb-4">
-                Listen & Connect
+                Listen
             </h2>
             <p className="text-base md:text-lg text-muted-foreground max-w-2xl mx-auto">
-                Follow Eva's journey and ministry across all major platforms.
+                Stream Eva's music on your favorite platform.
             </p>
             <div className="w-24 h-1 bg-primary mx-auto mt-6" />
         </motion.div>
@@ -52,9 +52,9 @@ export function SocialGridSection() {
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true, margin: '-100px' }}
-          className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4 md:gap-6 max-w-4xl mx-auto"
+          className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-2 gap-4 md:gap-6 max-w-2xl mx-auto"
         >
-          {allSocials.map((platform) => {
+          {artistData.streamingPlatforms.map((platform) => {
             const Icon = Icons[platform.icon as IconName];
             return (
               <motion.a

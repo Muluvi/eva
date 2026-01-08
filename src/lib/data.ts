@@ -134,12 +134,6 @@ export const artistData = {
 };
 
 export const allSocials = [
-    { name: 'YouTube', url: 'https://youtube.com/@evanyangasimusic', icon: 'Youtube' as IconName },
-    { name: 'Spotify', url: 'https://open.spotify.com/album/2Khx0oRPE3h6VKjHN6ej0d', icon: 'Spotify' as IconName },
-    { name: 'Apple Music', url: 'https://music.apple.com/us/album/beauty-for-ashes/1351878781', icon: 'Apple' as IconName },
-    { name: 'SoundCloud', url: 'https://soundcloud.com/evanyangasi', icon: 'Soundcloud' as IconName },
-    { name: 'Instagram', url: 'https://instagram.com/evanyangasimusic', icon: 'Instagram' as IconName },
-    { name: 'Facebook', url: 'https://facebook.com/evanyangasimusic', icon: 'Facebook' as IconName },
-    { name: 'Tiktok', url: 'https://www.tiktok.com/@evanyangasimusic', icon: 'Tiktok' as IconName },
-    { name: 'X', url: 'https://x.com/evanyangasi', icon: 'X' as IconName },
+    ...artistData.streamingPlatforms,
+    ...artistData.socialMedia,
 ];
