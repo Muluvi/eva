@@ -41,7 +41,9 @@ export default function Home() {
 
         <BiographySection />
         
-        <DiscographySection />
+        <ClientOnly>
+          <DiscographySection />
+        </ClientOnly>
 
         <FaithTestimonySection />
         
