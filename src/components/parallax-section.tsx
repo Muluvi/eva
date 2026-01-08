@@ -24,7 +24,7 @@ export function ParallaxSection({ imageId }: ParallaxSectionProps) {
   return (
     <section 
       ref={containerRef}
-      className="relative h-[50vh] md:h-[60vh] w-full overflow-hidden"
+      className="relative h-screen md:h-[60vh] w-full overflow-hidden"
       aria-label={image.description}
     >
       <motion.div style={{ y, position: 'absolute', top: '-25%', left: 0, right: 0, height: '150%', width: '100%' }}>
@@ -37,7 +37,7 @@ export function ParallaxSection({ imageId }: ParallaxSectionProps) {
           sizes="100vw"
           quality={100}
         />
-        <div className="absolute inset-0 bg-gradient-to-b from-background/80 via-transparent to-background/80" />
+        <div className="absolute inset-0 bg-gradient-to-b from-background via-transparent to-background" />
       </motion.div>
     </section>
   );
