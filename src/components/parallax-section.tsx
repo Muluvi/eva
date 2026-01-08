@@ -17,7 +17,7 @@ export function ParallaxSection({ imageId }: ParallaxSectionProps) {
     target: containerRef,
     offset: ["start end", "end start"]
   });
-  const y = useTransform(scrollYProgress, [0, 1], ["-100px", "100px"]);
+  const y = useTransform(scrollYProgress, [0, 1], ["-20%", "20%"]);
 
   if (!image) return null;
 
@@ -27,7 +27,7 @@ export function ParallaxSection({ imageId }: ParallaxSectionProps) {
       className="relative h-[50vh] md:h-[60vh] w-full overflow-hidden"
       aria-label={image.description}
     >
-      <motion.div style={{ y }} className="relative h-[calc(100%_+_200px)] w-full">
+      <motion.div style={{ y, position: 'absolute', top: '-25%', left: 0, right: 0, height: '150%', width: '100%' }}>
         <Image
           src={image.imageUrl}
           alt={image.description}
@@ -37,7 +37,7 @@ export function ParallaxSection({ imageId }: ParallaxSectionProps) {
           sizes="100vw"
           quality={100}
         />
-        <div className="absolute inset-0 bg-gradient-to-b from-background via-transparent to-background" />
+        <div className="absolute inset-0 bg-gradient-to-b from-background/80 via-transparent to-background/80" />
       </motion.div>
     </section>
   );
