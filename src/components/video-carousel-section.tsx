@@ -59,19 +59,6 @@ export function VideoCarouselSection({
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: '-100px' }}
-          transition={{ duration: 0.8, ease: 'easeOut' }}
-          className="text-center mb-10 md:mb-16"
-        >
-          <h2 className="font-headline text-4xl sm:text-5xl font-bold text-primary mb-4">
-            Music Videos
-          </h2>
-          <div className="w-24 h-1 bg-primary mx-auto" />
-        </motion.div>
-
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: '-100px' }}
           transition={{ duration: 0.6 }}
           className="max-w-4xl mx-auto"
         >
