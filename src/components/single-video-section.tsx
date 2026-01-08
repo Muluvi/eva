@@ -1,0 +1,72 @@
+
+'use client';
+
+import { motion } from 'framer-motion';
+import Image from 'next/image';
+import { PlayCircle } from 'lucide-react';
+
+type Video = {
+  id: string;
+  title: string;
+  thumbnailUrl: string;
+};
+
+type SingleVideoSectionProps = {
+  video: Video;
+  isPlaying: boolean;
+  onPlay: () => void;
+};
+
+export function SingleVideoSection({
+  video,
+  isPlaying,
+  onPlay,
+}: SingleVideoSectionProps) {
+  if (!video) return null;
+
+  return (
+    <section className="bg-background relative overflow-hidden py-12 md:py-16">
+      <div className="container mx-auto px-4 md:px-6 relative z-10">
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: '-100px' }}
+          transition={{ duration: 0.6 }}
+          className="max-w-4xl mx-auto"
+        >
+          <div className="relative aspect-video rounded-2xl overflow-hidden shadow-xl shadow-black/30 border-2 border-border/50">
+            {isPlaying ? (
+              <iframe
+                src={`https://www.youtube.com/embed/${video.id}?autoplay=1`}
+                title={video.title}
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowFullScreen
+                className="absolute inset-0 w-full h-full"
+              />
+            ) : (
+              <div className="w-full h-full cursor-pointer" onClick={onPlay}>
+                <Image
+                  src={video.thumbnailUrl}
+                  alt={`Thumbnail for ${video.title}`}
+                  fill
+                  className="object-cover"
+                  sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                  quality={100}
+                />
+                <div className="absolute inset-0 bg-black/30 group" />
+                <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2">
+                  <PlayCircle className="w-16 h-16 text-white/70 group-hover:text-white transition-all" />
+                </div>
+                <div className="absolute bottom-3 left-4 right-4">
+                  <p className="font-semibold text-lg text-white truncate text-shadow-md">
+                    {video.title}
+                  </p>
+                </div>
+              </div>
+            )}
+          </div>
+        </motion.div>
+      </div>
+    </section>
+  );
+}

@@ -16,7 +16,7 @@ import { BiographySection } from '@/components/biography-section';
 import { ConnectSection } from '@/components/connect-section';
 import { MediaFeaturesSection } from '@/components/media-features-section';
 import { ParallaxSection } from '@/components/parallax-section';
-import { VideoCarouselSection } from '@/components/video-carousel-section';
+import { SingleVideoSection } from '@/components/single-video-section';
 
 export default function Home() {
   const [currentlyPlayingVideo, setCurrentlyPlayingVideo] = useState<string | null>(null);
@@ -35,16 +35,24 @@ export default function Home() {
         <HeroSection />
 
         <ClientOnly>
-          <VideoCarouselSection
-            videos={artistData.videos}
-            currentlyPlayingId={currentlyPlayingVideo}
-            onPlayVideo={handlePlay}
+          <SingleVideoSection
+            video={artistData.videos[0]}
+            isPlaying={currentlyPlayingVideo === artistData.videos[0].id}
+            onPlay={() => handlePlay(artistData.videos[0].id)}
           />
         </ClientOnly>
-
+        
         <BiographySection />
         
         <ParallaxSection imageId="eva-2" />
+        
+        <ClientOnly>
+            <SingleVideoSection
+                video={artistData.videos[1]}
+                isPlaying={currentlyPlayingVideo === artistData.videos[1].id}
+                onPlay={() => handlePlay(artistData.videos[1].id)}
+            />
+        </ClientOnly>
 
         <ClientOnly>
             <ConnectSection />
@@ -53,61 +61,60 @@ export default function Home() {
         <ParallaxSection imageId="eva-3" />
 
         <ClientOnly>
-          <VideoCarouselSection
-            videos={[...artistData.videos].reverse()} // Show videos in a different order
-            currentlyPlayingId={currentlyPlayingVideo}
-            onPlayVideo={handlePlay}
-          />
+            <SingleVideoSection
+                video={artistData.videos[2]}
+                isPlaying={currentlyPlayingVideo === artistData.videos[2].id}
+                onPlay={() => handlePlay(artistData.videos[2].id)}
+            />
         </ClientOnly>
-
-        <ParallaxSection imageId="eva-4" />
-
-        <ClientOnly>
-            <SocialGridSection />
-        </ClientOnly>
-
-        <ParallaxSection imageId="eva-5" />
-        
-        <ClientOnly>
-          <VideoCarouselSection
-            videos={[artistData.videos[2], artistData.videos[3], artistData.videos[0], artistData.videos[1], artistData.videos[4]]} // Different order again
-            currentlyPlayingId={currentlyPlayingVideo}
-            onPlayVideo={handlePlay}
-          />
-        </ClientOnly>
-        
-        <ParallaxSection imageId="eva-6" />
 
         <ClientOnly>
           <MediaFeaturesSection />
         </ClientOnly>
         
-        <ParallaxSection imageId="eva-7" />
+        <ParallaxSection imageId="eva-4" />
 
         <ClientOnly>
-          <VideoCarouselSection
-            videos={[artistData.videos[4], ...artistData.videos.slice(0,4)]} // And again
-            currentlyPlayingId={currentlyPlayingVideo}
-            onPlayVideo={handlePlay}
-          />
+            <SingleVideoSection
+                video={artistData.videos[3]}
+                isPlaying={currentlyPlayingVideo === artistData.videos[3].id}
+                onPlay={() => handlePlay(artistData.videos[3].id)}
+            />
+        </ClientOnly>
+
+        <ClientOnly>
+          <ServicesSection />
+        </ClientOnly>
+
+        <ParallaxSection imageId="eva-5" />
+        
+        <ClientOnly>
+            <SingleVideoSection
+                video={artistData.videos[4]}
+                isPlaying={currentlyPlayingVideo === artistData.videos[4].id}
+                onPlay={() => handlePlay(artistData.videos[4].id)}
+            />
+        </ClientOnly>
+
+        <ClientOnly>
+            <SocialGridSection />
         </ClientOnly>
         
-        <ParallaxSection imageId="eva-8" />
-        
+        <ParallaxSection imageId="eva-6" />
+
         <ClientOnly>
           <ContactSection />
         </ClientOnly>
 
-        {/* Other sections at the end */}
+        <ParallaxSection imageId="eva-7" />
+
         <ClientOnly>
             <DiscographySection />
         </ClientOnly>
         
-        <FaithTestimonySection />
+        <ParallaxSection imageId="eva-8" />
         
-        <ClientOnly>
-          <ServicesSection />
-        </ClientOnly>
+        <FaithTestimonySection />
         
         <ClientOnly>
           <Footer />

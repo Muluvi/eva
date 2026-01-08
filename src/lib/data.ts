@@ -51,6 +51,11 @@ export const artistData = {
             thumbnailUrl: 'https://img.youtube.com/vi/wmtenin689Y/maxresdefault.jpg'
         },
         {
+            id: '4hDFP9vYjl4',
+            title: 'YESU WE (LIVE)',
+            thumbnailUrl: 'https://img.youtube.com/vi/4hDFP9vYjl4/maxresdefault.jpg'
+        },
+        {
             id: 'fFGvWgeHDzk',
             title: 'UMENIZUNGUKA',
             thumbnailUrl: 'https://img.youtube.com/vi/fFGvWgeHDzk/maxresdefault.jpg'
@@ -60,11 +65,6 @@ export const artistData = {
             title: 'YESU WE',
             thumbnailUrl: 'https://img.youtube.com/vi/gcBIZUwD1lI/maxresdefault.jpg'
         },
-        {
-            id: '4hDFP9vYjl4',
-            title: 'YESU WE',
-            thumbnailUrl: 'https://img.youtube.com/vi/4hDFP9vYjl4/maxresdefault.jpg'
-        }
     ],
     services: [
         {
