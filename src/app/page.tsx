@@ -38,11 +38,15 @@ export default function Home() {
           <SingleVideoSection
             video={artistData.videos[0]}
             isPlaying={currentlyPlayingVideo === artistData.videos[0].id}
-            onPlay={() => handlePlay(artistData.videos[0].id)}
+            onPlay={() => handlePlay(currentlyPlayingVideo === artistData.videos[0].id ? null : artistData.videos[0].id)}
           />
         </ClientOnly>
         
         <BiographySection />
+
+        <ClientOnly>
+          <DiscographySection />
+        </ClientOnly>
         
         <ParallaxSection imageId="eva-2" />
         
@@ -50,7 +54,7 @@ export default function Home() {
             <SingleVideoSection
                 video={artistData.videos[1]}
                 isPlaying={currentlyPlayingVideo === artistData.videos[1].id}
-                onPlay={() => handlePlay(artistData.videos[1].id)}
+                onPlay={() => handlePlay(currentlyPlayingVideo === artistData.videos[1].id ? null : artistData.videos[1].id)}
             />
         </ClientOnly>
 
@@ -58,13 +62,15 @@ export default function Home() {
             <ConnectSection />
         </ClientOnly>
 
+        <FaithTestimonySection />
+        
         <ParallaxSection imageId="eva-3" />
 
         <ClientOnly>
             <SingleVideoSection
                 video={artistData.videos[2]}
                 isPlaying={currentlyPlayingVideo === artistData.videos[2].id}
-                onPlay={() => handlePlay(artistData.videos[2].id)}
+                onPlay={() => handlePlay(currentlyPlayingVideo === artistData.videos[2].id ? null : artistData.videos[2].id)}
             />
         </ClientOnly>
 
@@ -78,7 +84,7 @@ export default function Home() {
             <SingleVideoSection
                 video={artistData.videos[3]}
                 isPlaying={currentlyPlayingVideo === artistData.videos[3].id}
-                onPlay={() => handlePlay(artistData.videos[3].id)}
+                onPlay={() => handlePlay(currentlyPlayingVideo === artistData.videos[3].id ? null : artistData.videos[3].id)}
             />
         </ClientOnly>
 
@@ -92,7 +98,7 @@ export default function Home() {
             <SingleVideoSection
                 video={artistData.videos[4]}
                 isPlaying={currentlyPlayingVideo === artistData.videos[4].id}
-                onPlay={() => handlePlay(artistData.videos[4].id)}
+                onPlay={() => handlePlay(currentlyPlayingVideo === artistData.videos[4].id ? null : artistData.videos[4].id)}
             />
         </ClientOnly>
 
@@ -107,14 +113,6 @@ export default function Home() {
         </ClientOnly>
 
         <ParallaxSection imageId="eva-7" />
-
-        <ClientOnly>
-            <DiscographySection />
-        </ClientOnly>
-        
-        <ParallaxSection imageId="eva-8" />
-        
-        <FaithTestimonySection />
         
         <ClientOnly>
           <Footer />
