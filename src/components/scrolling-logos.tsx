@@ -48,7 +48,7 @@ export function ScrollingLogos({ items }: ScrollingLogosProps) {
                         className="flex-shrink-0 mx-4 flex items-center justify-center transition-all duration-300 transform"
                         aria-label={item.name}
                     >
-                        <Icon className="h-12 w-auto object-contain drop-shadow-xl transition-all duration-300 hover:scale-110 hover:drop-shadow-[0_0_15px_hsl(var(--primary))]" />
+                        <Icon className="w-auto object-contain drop-shadow-xl transition-all duration-300 hover:scale-110 hover:drop-shadow-[0_0_15px_hsl(var(--primary))]" />
                     </a>
                 );
             })}
