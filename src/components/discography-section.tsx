@@ -16,6 +16,7 @@ import Autoplay from "embla-carousel-autoplay"
 export function DiscographySection() {
     const album = artistData.discography[0];
     const albumImage = getPlaceholderImage(album.coverArtId);
+    const evaImage = getPlaceholderImage('eva-7');
     const streamingPlatforms = artistData.streamingPlatforms;
 
     return (
@@ -28,6 +29,25 @@ export function DiscographySection() {
                     transition={{ duration: 0.8 }}
                     className="max-w-4xl mx-auto"
                 >
+                    {evaImage && (
+                        <motion.div
+                            initial={{ opacity: 0, scale: 0.9 }}
+                            whileInView={{ opacity: 1, scale: 1 }}
+                            viewport={{ once: true, margin: '-100px' }}
+                            transition={{ duration: 0.8, ease: 'easeOut' }}
+                            className="mb-12"
+                        >
+                            <Image
+                                src={evaImage.imageUrl}
+                                alt={evaImage.description}
+                                data-ai-hint={evaImage.imageHint}
+                                width={1200}
+                                height={800}
+                                quality={100}
+                                className="rounded-xl shadow-2xl shadow-primary/10 border border-border aspect-[3/2] object-cover w-full"
+                            />
+                        </motion.div>
+                    )}
                     <div className="grid md:grid-cols-2 gap-8 md:gap-12 items-center">
                         <motion.div
                             initial={{ opacity: 0, x: -50 }}
