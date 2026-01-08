@@ -39,7 +39,7 @@ const ServiceItem = ({ service, index }: { service: typeof artistData.services[0
 
 export function ServicesSection() {
   return (
-    <section id="services" className="bg-background relative overflow-hidden py-20 md:py-28">
+    <section id="services" className="bg-background relative overflow-hidden py-16 md:py-28">
       <div className="container mx-auto px-4 md:px-6 relative z-10">
         {/* Section Header */}
         <motion.div
@@ -47,7 +47,7 @@ export function ServicesSection() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: '-100px' }}
           transition={{ duration: 0.8, ease: 'easeOut' }}
-          className="text-center mb-10 md:mb-16"
+          className="text-center mb-10 md:mb-12"
         >
           <h2 className="font-headline text-4xl md:text-5xl font-bold text-primary">
             Ministry Focus

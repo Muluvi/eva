@@ -15,7 +15,7 @@ export function DiscographySection() {
     );
 
     return (
-        <section id="sophomore-album" className="bg-background relative overflow-hidden py-20 md:py-28">
+        <section id="sophomore-album" className="bg-background relative overflow-hidden py-16 md:py-28">
             <div className="container mx-auto px-4 md:px-6 relative z-10">
                 <motion.div
                     initial={{ opacity: 0, y: 50 }}

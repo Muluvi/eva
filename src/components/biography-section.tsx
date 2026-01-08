@@ -27,7 +27,7 @@ const itemVariants = {
 
 export function BiographySection() {
   return (
-    <section id="biography" className="relative overflow-hidden bg-background py-20 md:py-28">
+    <section id="biography" className="relative overflow-hidden bg-background py-16 md:py-28">
       <div className="container mx-auto px-4 md:px-6 relative z-10">
         
         {/* Section Header */}
@@ -36,7 +36,7 @@ export function BiographySection() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: '-100px' }}
           transition={{ duration: 0.8, ease: 'easeOut' }}
-          className="text-center mb-10 md:mb-16"
+          className="text-center mb-10 md:mb-12"
         >
           <h2 className="font-headline text-4xl sm:text-5xl font-bold text-primary mb-4">
             About Eva
@@ -76,7 +76,7 @@ export function BiographySection() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: '-100px' }}
           transition={{ duration: 0.8, ease: 'easeOut' }}
-          className="relative p-6 md:p-10 max-w-4xl mx-auto text-center mt-16"
+          className="relative p-6 md:p-10 max-w-4xl mx-auto text-center mt-12"
         >
           <Quote className="absolute top-4 left-4 w-6 h-6 md:w-8 md:h-8 text-primary/30" />
           <Quote className="absolute bottom-4 right-4 w-6 h-6 md:w-8 md:h-8 text-primary/30" />

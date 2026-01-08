@@ -24,14 +24,14 @@ const featuredOn = [
 
 export function MediaFeaturesSection() {
     return (
-        <section id="media-features" className="bg-background relative py-20 md:py-28">
+        <section id="media-features" className="bg-background relative py-16 md:py-28">
             <div className="container mx-auto px-4 md:px-6">
                 <motion.div
                     initial={{ opacity: 0, y: 20 }}
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true, margin: '-100px' }}
                     transition={{ duration: 0.8, ease: 'easeOut' }}
-                    className="text-center mb-10 md:mb-16"
+                    className="text-center mb-10 md:mb-12"
                 >
                     <h2 className="font-headline text-4xl sm:text-5xl font-bold text-primary mb-4">
                         Media Features
