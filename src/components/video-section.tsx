@@ -24,7 +24,7 @@ export function SingleVideoSection({ video, isPlaying, onPlay }: SingleVideoSect
           className="group relative max-w-4xl mx-auto"
         >
           {isPlaying ? (
-            <div className="relative aspect-video rounded-2xl overflow-hidden shadow-xl shadow-black/30">
+            <div className="relative aspect-video rounded-2xl overflow-hidden shadow-xl shadow-black/30 border-2 border-primary/30">
               <iframe
                 src={`https://www.youtube.com/embed/${video.id}?autoplay=1`}
                 title={video.title}
@@ -43,12 +43,15 @@ export function SingleVideoSection({ video, isPlaying, onPlay }: SingleVideoSect
                 alt={`Thumbnail for ${video.title}`}
                 fill
                 className="object-cover transition-transform group-hover:scale-105"
-                sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                sizes="100vw"
                 quality={100}
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent" />
               <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2">
-                <PlayCircle className="w-20 h-20 text-white/70 group-hover:text-white transition-colors" />
+                <div className="relative">
+                    <PlayCircle className="w-20 h-20 text-white/70 group-hover:text-white transition-colors drop-shadow-2xl" />
+                    <span className="absolute inset-0 inline-flex h-full w-full rounded-full bg-primary/70 animate-ping-once opacity-75"></span>
+                </div>
               </div>
             </div>
           )}

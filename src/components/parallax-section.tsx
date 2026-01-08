@@ -24,17 +24,16 @@ export function ParallaxSection({ imageId }: ParallaxSectionProps) {
   return (
     <section 
       ref={containerRef}
-      className="relative w-full overflow-hidden"
+      className="relative h-[40vh] md:h-[60vh] w-full overflow-hidden"
       aria-label={image.description}
     >
-      <motion.div style={{ y }} className="relative">
+      <motion.div style={{ y }} className="relative h-[calc(100%_+_200px)] w-full">
         <Image
           src={image.imageUrl}
           alt={image.description}
           data-ai-hint={image.imageHint}
-          width={1920}
-          height={1080}
-          className="w-full h-auto"
+          fill
+          className="object-cover w-full h-full"
           sizes="100vw"
           quality={100}
         />

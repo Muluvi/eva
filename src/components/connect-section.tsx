@@ -3,28 +3,7 @@
 
 import { motion } from 'framer-motion';
 import { artistData } from '@/lib/data';
-import { Icons, IconName } from './icons';
-import { ArrowRight } from 'lucide-react';
-
-const containerVariants = {
-  hidden: { opacity: 0 },
-  visible: {
-    opacity: 1,
-    transition: {
-      staggerChildren: 0.05,
-      ease: 'easeOut',
-    },
-  },
-};
-
-const itemVariants = {
-  hidden: { opacity: 0, y: 20 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    transition: { type: 'spring', stiffness: 100 },
-  },
-};
+import { ScrollingLogos } from './scrolling-logos';
 
 export function ConnectSection() {
   return (
@@ -47,37 +26,8 @@ export function ConnectSection() {
             <div className="w-24 h-1 bg-primary mx-auto mt-6" />
         </motion.div>
         
-        <motion.div
-          variants={containerVariants}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, margin: '-100px' }}
-          className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-2 gap-4 md:gap-6 max-w-2xl mx-auto"
-        >
-          {artistData.socialMedia.map((platform) => {
-            const Icon = Icons[platform.icon as IconName];
-            return (
-              <motion.a
-                key={platform.name}
-                href={platform.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                variants={itemVariants}
-                whileHover={{ scale: 1.05, y: -5, transition: { type: 'spring', stiffness: 300 } }}
-                whileTap={{ scale: 0.98 }}
-                className="group flex items-center justify-between p-4 rounded-xl bg-primary/5 border border-border/70 hover:border-primary/50 hover:bg-primary/10 transition-all duration-300 shadow-sm"
-              >
-                <div className="flex items-center gap-3">
-                  <Icon className="h-6 w-auto text-foreground" />
-                  <span className="font-medium text-foreground text-sm md:text-base">
-                    {platform.name}
-                  </span>
-                </div>
-                <ArrowRight className="w-5 h-5 text-muted-foreground group-hover:text-primary group-hover:translate-x-1 transition-transform" />
-              </motion.a>
-            );
-          })}
-        </motion.div>
+        <ScrollingLogos items={artistData.socialMedia} />
+
       </div>
     </section>
   );
