@@ -34,33 +34,39 @@ export default function Home() {
         
         <HeroSection />
 
+        <ParallaxSection imageId="eva-1" />
+
         <SingleVideoSection 
             video={artistData.videos[0]} 
             isPlaying={currentlyPlayingVideo === artistData.videos[0].id}
             onPlay={() => handlePlay(artistData.videos[0].id)}
         />
         
+        <ParallaxSection imageId="eva-2" />
+        
         <BiographySection />
         
-        <ParallaxSection imageId="eva-2" />
+        <ParallaxSection imageId="eva-3" />
 
         <ClientOnly>
             <SocialGridSection />
         </ClientOnly>
 
-        <ParallaxSection imageId="eva-3" />
+        <ParallaxSection imageId="eva-4" />
         
         <SingleVideoSection 
             video={artistData.videos[1]} 
             isPlaying={currentlyPlayingVideo === artistData.videos[1].id}
             onPlay={() => handlePlay(artistData.videos[1].id)}
         />
+        
+        <ParallaxSection imageId="eva-5" />
 
         <ClientOnly>
             <DiscographySection />
         </ClientOnly>
         
-        <ParallaxSection imageId="eva-5" />
+        <ParallaxSection imageId="eva-6" />
 
         <SingleVideoSection 
             video={artistData.videos[2]} 
@@ -68,13 +74,15 @@ export default function Home() {
             onPlay={() => handlePlay(artistData.videos[2].id)}
         />
         
+        <ParallaxSection imageId="hero-1" />
+
         {/* Placeholder for Media Features */}
         <section className="py-20 text-center">
             <h2 className="text-3xl font-bold text-primary">Media Features</h2>
             <p className="text-muted-foreground mt-4">Coming soon...</p>
         </section>
 
-        <ParallaxSection imageId="eva-6" />
+        <ParallaxSection imageId="hero-2" />
 
         <SingleVideoSection 
             video={artistData.videos[3]} 
@@ -82,19 +90,31 @@ export default function Home() {
             onPlay={() => handlePlay(artistData.videos[3].id)}
         />
         
+        <ParallaxSection imageId="hero-3" />
+
         <ClientOnly>
           <ContactSection />
         </ClientOnly>
 
-        {/* --- Everything Else --- */}
+        <ParallaxSection imageId="eva-1" />
+
         <div id="videos">
           <GallerySection />
         </div>
         
+        <ParallaxSection imageId="eva-2" />
+        
         <FaithTestimonySection />
+        
+        <ParallaxSection imageId="eva-3" />
         
         <ClientOnly>
           <ServicesSection />
+        </ClientOnly>
+        
+        <ParallaxSection imageId="eva-4" />
+
+        <ClientOnly>
           <Footer />
         </ClientOnly>
       </main>
