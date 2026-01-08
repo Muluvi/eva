@@ -34,10 +34,6 @@ export default function Home() {
         
         <HeroSection />
 
-        <BiographySection />
-        
-        <ParallaxSection imageId="eva-2" />
-
         <ClientOnly>
           <VideoCarouselSection
             videos={artistData.videos}
@@ -46,37 +42,66 @@ export default function Home() {
           />
         </ClientOnly>
 
+        <BiographySection />
+        
+        <ParallaxSection imageId="eva-2" />
+
+        <ClientOnly>
+            <ConnectSection />
+        </ClientOnly>
+
         <ParallaxSection imageId="eva-3" />
 
         <ClientOnly>
-            <SocialGridSection />
+          <VideoCarouselSection
+            videos={[...artistData.videos].reverse()} // Show videos in a different order
+            currentlyPlayingId={currentlyPlayingVideo}
+            onPlayVideo={handlePlay}
+          />
         </ClientOnly>
 
         <ParallaxSection imageId="eva-4" />
 
         <ClientOnly>
-            <DiscographySection />
+            <SocialGridSection />
         </ClientOnly>
 
         <ParallaxSection imageId="eva-5" />
+        
+        <ClientOnly>
+          <VideoCarouselSection
+            videos={[artistData.videos[2], artistData.videos[3], artistData.videos[0], artistData.videos[1], artistData.videos[4]]} // Different order again
+            currentlyPlayingId={currentlyPlayingVideo}
+            onPlayVideo={handlePlay}
+          />
+        </ClientOnly>
+        
+        <ParallaxSection imageId="eva-6" />
 
         <ClientOnly>
           <MediaFeaturesSection />
         </ClientOnly>
         
-        <ParallaxSection imageId="eva-6" />
+        <ParallaxSection imageId="eva-7" />
+
+        <ClientOnly>
+          <VideoCarouselSection
+            videos={[artistData.videos[4], ...artistData.videos.slice(0,4)]} // And again
+            currentlyPlayingId={currentlyPlayingVideo}
+            onPlayVideo={handlePlay}
+          />
+        </ClientOnly>
+        
+        <ParallaxSection imageId="eva-8" />
         
         <ClientOnly>
           <ContactSection />
         </ClientOnly>
 
-        <ParallaxSection imageId="eva-7" />
-
+        {/* Other sections at the end */}
         <ClientOnly>
-            <ConnectSection />
+            <DiscographySection />
         </ClientOnly>
-        
-        <ParallaxSection imageId="eva-8" />
         
         <FaithTestimonySection />
         
