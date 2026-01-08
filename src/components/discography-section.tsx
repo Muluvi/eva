@@ -39,6 +39,7 @@ export function DiscographySection() {
                                 data-ai-hint={albumImage.imageHint}
                                 width={500}
                                 height={500}
+                                quality={100}
                                 className="rounded-xl shadow-2xl shadow-primary/10 border border-border aspect-square object-cover w-full"
                             />
                           )}
