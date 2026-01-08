@@ -18,6 +18,7 @@ import { BiographySection } from '@/components/biography-section';
 import { SingleVideoSection } from '@/components/video-section';
 import { GallerySection } from '@/components/gallery-section';
 import { ConnectSection } from '@/components/connect-section';
+import { MediaFeaturesSection } from '@/components/media-features-section';
 
 export default function Home() {
   const [currentlyPlayingVideo, setCurrentlyPlayingVideo] = useState<string | null>(null);
@@ -77,11 +78,9 @@ export default function Home() {
         
         <ParallaxSection imageId="hero-1" />
 
-        {/* Placeholder for Media Features */}
-        <section className="py-20 text-center">
-            <h2 className="text-3xl font-bold text-primary">Media Features</h2>
-            <p className="text-muted-foreground mt-4">Coming soon...</p>
-        </section>
+        <ClientOnly>
+          <MediaFeaturesSection />
+        </ClientOnly>
 
         <ParallaxSection imageId="hero-2" />
 
