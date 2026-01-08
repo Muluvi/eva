@@ -8,15 +8,15 @@
     },
     {
       "id": "hero-2",
-      "description": "Eva Nyangasi professional portrait, looking away from the camera",
-      "imageUrl": "https://res.cloudinary.com/da5j0zjok/image/upload/v1765477763/WhatsApp_Image_2025-12-06_at_7.03.33_PM_ywxqev.jpg",
-      "imageHint": "gospel singer"
+      "description": "Eva Nyangasi performing on stage with a smile",
+      "imageUrl": "https://res.cloudinary.com/da5j0zjok/image/upload/v1765477763/WhatsApp_Image_2025-12-06_at_7.03.32_PM_eqvpoc.jpg",
+      "imageHint": "live performance"
     },
     {
       "id": "hero-3",
-      "description": "Eva Nyangasi performing on stage",
-      "imageUrl": "https://res.cloudinary.com/da5j0zjok/image/upload/v1765477762/WhatsApp_Image_2025-12-06_at_7.03.32_PM_2_emnlsc.jpg",
-      "imageHint": "singer stage"
+      "description": "Eva Nyangasi posing for a photo in a blue outfit",
+      "imageUrl": "https://res.cloudinary.com/da5j0zjok/image/upload/v1765477735/WhatsApp_Image_2025-12-06_at_7.03.31_PM_fnjt9x.jpg",
+      "imageHint": "gospel singer"
     },
     {
       "id": "album-1",
@@ -25,46 +25,40 @@
       "imageHint": "album cover"
     },
     {
-      "id": "parallax-1",
-      "description": "Eva Nyangasi portrait in purple",
-      "imageUrl": "https://res.cloudinary.com/da5j0zjok/image/upload/v1765477720/WhatsApp_Image_2025-12-06_at_7.03.31_PM_1_jvmuei.jpg",
-      "imageHint": "gospel singer"
+      "id": "eva-1",
+      "description": "Eva Nyangasi closeup portrait",
+      "imageUrl": "https://res.cloudinary.com/da5j0zjok/image/upload/v1765477764/WhatsApp_Image_2025-12-06_at_7.03.34_PM_z2hshq.jpg",
+      "imageHint": "professional portrait"
     },
     {
-      "id": "parallax-2",
-      "description": "Eva Nyangasi posing for a photo in a blue outfit",
-      "imageUrl": "https://res.cloudinary.com/da5j0zjok/image/upload/v1765477735/WhatsApp_Image_2025-12-06_at_7.03.31_PM_fnjt9x.jpg",
-      "imageHint": "gospel singer"
+      "id": "eva-2",
+      "description": "Eva Nyangasi performing with a smile",
+      "imageUrl": "https://res.cloudinary.com/da5j0zjok/image/upload/v1765477763/WhatsApp_Image_2025-12-06_at_7.03.32_PM_eqvpoc.jpg",
+      "imageHint": "live performance"
     },
     {
-      "id": "parallax-3",
-      "description": "Eva Nyangasi performing on stage with dramatic lighting",
-      "imageUrl": "https://res.cloudinary.com/da5j0zjok/image/upload/v1765477762/WhatsApp_Image_2025-12-06_at_7.03.32_PM_2_emnlsc.jpg",
-      "imageHint": "singer stage"
-    },
-    {
-      "id": "parallax-4",
-      "description": "Eva Nyangasi in a vibrant outfit, looking at the camera",
-      "imageUrl": "https://res.cloudinary.com/da5j0zjok/image/upload/v1765477763/WhatsApp_Image_2025-12-06_at_7.03.33_PM_ywxqev.jpg",
-      "imageHint": "gospel singer portrait"
-    },
-    {
-      "id": "parallax-5",
+      "id": "eva-3",
       "description": "Eva Nyangasi black and white portrait",
       "imageUrl": "https://res.cloudinary.com/da5j0zjok/image/upload/v1765477763/WhatsApp_Image_2025-12-06_at_7.03.33_PM_1_wz6ojc.jpg",
       "imageHint": "singer portrait"
     },
     {
-      "id": "parallax-6",
-      "description": "Eva Nyangasi performing on stage with a smile",
-      "imageUrl": "https://res.cloudinary.com/da5j0zjok/image/upload/v1765477763/WhatsApp_Image_2025-12-06_at_7.03.32_PM_eqvpoc.jpg",
-      "imageHint": "live performance"
+      "id": "eva-4",
+      "description": "Eva Nyangasi in a vibrant outfit, looking at the camera",
+      "imageUrl": "https://res.cloudinary.com/da5j0zjok/image/upload/v1765477763/WhatsApp_Image_2025-12-06_at_7.03.33_PM_ywxqev.jpg",
+      "imageHint": "gospel singer portrait"
     },
     {
-      "id": "parallax-7",
-      "description": "Eva Nyangasi closeup portrait",
-      "imageUrl": "https://res.cloudinary.com/da5j0zjok/image/upload/v1765477764/WhatsApp_Image_2025-12-06_at_7.03.34_PM_z2hshq.jpg",
-      "imageHint": "professional portrait"
+      "id": "eva-5",
+      "description": "Eva Nyangasi performing on stage with dramatic lighting",
+      "imageUrl": "https://res.cloudinary.com/da5j0zjok/image/upload/v1765477762/WhatsApp_Image_2025-12-06_at_7.03.32_PM_2_emnlsc.jpg",
+      "imageHint": "singer stage"
+    },
+    {
+      "id": "eva-6",
+      "description": "Eva Nyangasi posing in a blue outfit",
+      "imageUrl": "https://res.cloudinary.com/da5j0zjok/image/upload/v1765477735/WhatsApp_Image_2025-12-06_at_7.03.31_PM_fnjt9x.jpg",
+      "imageHint": "gospel singer"
     }
   ]
 }

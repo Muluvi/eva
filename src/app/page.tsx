@@ -16,6 +16,7 @@ import { SocialGridSection } from '@/components/social-grid-section';
 import { DiscographySection } from '@/components/discography-section';
 import { BiographySection } from '@/components/biography-section';
 import { VideoCarouselSection } from '@/components/video-carousel-section';
+import { GallerySection } from '@/components/gallery-section';
 
 export default function Home() {
   const [currentlyPlayingVideo, setCurrentlyPlayingVideo] = useState<string | null>(null);
@@ -37,9 +38,11 @@ export default function Home() {
           />
         </div>
         
-        <ParallaxSection imageId="parallax-4" />
+        <ParallaxSection imageId="eva-4" />
 
         <BiographySection />
+        
+        <GallerySection />
         
         <ClientOnly>
           <DiscographySection />
@@ -47,7 +50,7 @@ export default function Home() {
 
         <FaithTestimonySection />
         
-        <ParallaxSection imageId="parallax-5" />
+        <ParallaxSection imageId="eva-5" />
         
         <ClientOnly>
           <SocialGridSection />

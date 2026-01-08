@@ -4,9 +4,9 @@ import { type IconName } from "@/components/icons";
 export const artistData = {
     tagline: "A Resonating Symphony of Resilience, Faith, and Musical Excellence",
     images: {
-      profileId: "bio-pic",
+      profileId: "eva-1",
       additional: [
-        "contact-bg"
+        "eva-2"
       ]
     },
     biography: {

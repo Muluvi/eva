@@ -1,3 +1,4 @@
+
 import data from './placeholder-images.json';
 
 export type ImagePlaceholder = {
@@ -15,6 +16,10 @@ export const getPlaceholderImage = (id: string): ImagePlaceholder | undefined =>
 
 export const getHeroImages = (): ImagePlaceholder[] => {
   return placeholderImages.filter(img => img.id.startsWith('hero-'));
+};
+
+export const getGalleryImages = (): ImagePlaceholder[] => {
+    return placeholderImages.filter(img => img.id.startsWith('eva-'));
 };
 
 export const getAlbumImages = (): ImagePlaceholder[] => {
