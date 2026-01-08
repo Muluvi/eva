@@ -118,6 +118,12 @@ export const artistData = {
           description: "Leading worship in churches, conferences, festivals, and crusades"
         }
     ],
+    performanceDetails: {
+        languages: "English & Swahili",
+        formats: "Solo performances, full band, worship team",
+        venues: "Churches, conferences, festivals, crusades, and international stages",
+        reach: "Kenya and international ministry"
+    },
     contact: {
       booking: 'evanyangasi@gmail.com',
       press: 'evanyangasi@gmail.com',
