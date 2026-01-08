@@ -59,6 +59,18 @@
       "description": "Eva Nyangasi posing in a blue outfit",
       "imageUrl": "https://res.cloudinary.com/da5j0zjok/image/upload/v1765477735/WhatsApp_Image_2025-12-06_at_7.03.31_PM_fnjt9x.jpg",
       "imageHint": "gospel singer"
+    },
+    {
+      "id": "eva-7",
+      "description": "Eva Nyangasi portrait in purple",
+      "imageUrl": "https://res.cloudinary.com/da5j0zjok/image/upload/v1765477720/WhatsApp_Image_2025-12-06_at_7.03.31_PM_1_jvmuei.jpg",
+      "imageHint": "gospel singer"
+    },
+    {
+      "id": "eva-8",
+      "description": "Eva Nyangasi professional portrait, looking away from the camera",
+      "imageUrl": "https://res.cloudinary.com/da5j0zjok/image/upload/v1765477763/WhatsApp_Image_2025-12-06_at_7.03.33_PM_ywxqev.jpg",
+      "imageHint": "singer portrait"
     }
   ]
 }

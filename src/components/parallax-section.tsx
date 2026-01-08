@@ -24,7 +24,7 @@ export function ParallaxSection({ imageId }: ParallaxSectionProps) {
   return (
     <section 
       ref={containerRef}
-      className="relative h-[40vh] md:h-[60vh] w-full overflow-hidden"
+      className="relative h-[50vh] md:h-[60vh] w-full overflow-hidden"
       aria-label={image.description}
     >
       <motion.div style={{ y }} className="relative h-[calc(100%_+_200px)] w-full">

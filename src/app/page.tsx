@@ -40,47 +40,45 @@ export default function Home() {
             onPlay={() => handlePlay(artistData.videos[0].id)}
         />
         
+        <ParallaxSection imageId="eva-1" />
+        
         <BiographySection />
         
-        <ParallaxSection imageId="eva-3" />
-
+        <ParallaxSection imageId="eva-2" />
+        
         <ClientOnly>
             <SocialGridSection />
         </ClientOnly>
 
-        <ParallaxSection imageId="eva-4" />
-        
-        <ClientOnly>
-            <ConnectSection />
-        </ClientOnly>
-
-        <ParallaxSection imageId="eva-5" />
+        <ParallaxSection imageId="eva-3" />
         
         <SingleVideoSection 
             video={artistData.videos[1]} 
             isPlaying={currentlyPlayingVideo === artistData.videos[1].id}
             onPlay={() => handlePlay(artistData.videos[1].id)}
         />
-        
+
+        <ParallaxSection imageId="eva-4" />
+
         <ClientOnly>
             <DiscographySection />
         </ClientOnly>
-        
-        <ParallaxSection imageId="eva-6" />
+
+        <ParallaxSection imageId="eva-5" />
 
         <SingleVideoSection 
             video={artistData.videos[2]} 
             isPlaying={currentlyPlayingVideo === artistData.videos[2].id}
             onPlay={() => handlePlay(artistData.videos[2].id)}
         />
-        
-        <ParallaxSection imageId="hero-1" />
+
+        <ParallaxSection imageId="eva-6" />
 
         <ClientOnly>
           <MediaFeaturesSection />
         </ClientOnly>
-
-        <ParallaxSection imageId="hero-2" />
+        
+        <ParallaxSection imageId="hero-1" />
 
         <SingleVideoSection 
             video={artistData.videos[3]} 
@@ -88,25 +86,29 @@ export default function Home() {
             onPlay={() => handlePlay(artistData.videos[3].id)}
         />
         
-        <ParallaxSection imageId="hero-3" />
+        <ParallaxSection imageId="hero-2" />
 
         <ClientOnly>
           <ContactSection />
         </ClientOnly>
 
-        <ParallaxSection imageId="eva-1" />
-        
-        <ParallaxSection imageId="eva-2" />
+        <ParallaxSection imageId="hero-3" />
+
+        <ClientOnly>
+            <ConnectSection />
+        </ClientOnly>
+
+        <ParallaxSection imageId="album-1" />
         
         <FaithTestimonySection />
         
-        <ParallaxSection imageId="eva-3" />
+        <ParallaxSection imageId="eva-7" />
         
         <ClientOnly>
           <ServicesSection />
         </ClientOnly>
         
-        <ParallaxSection imageId="eva-4" />
+        <ParallaxSection imageId="eva-8" />
 
         <ClientOnly>
           <Footer />
