@@ -55,17 +55,13 @@ export default function Home() {
 
         <ParallaxSection imageId="parallax-7" />
         
-        <SocialGridSection />
-
-        <ServicesSection />
-        
         <ClientOnly>
+          <SocialGridSection />
+          <ServicesSection />
           <ContactSection />
+          <Footer />
         </ClientOnly>
       </main>
-      <ClientOnly>
-        <Footer />
-      </ClientOnly>
     </>
   );
 }
