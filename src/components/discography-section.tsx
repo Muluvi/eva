@@ -6,13 +6,17 @@ import { artistData } from '@/lib/data';
 import { Icons, IconName } from './icons';
 import Image from 'next/image';
 import { getPlaceholderImage } from '@/lib/placeholder-images';
+import {
+    Carousel,
+    CarouselContent,
+    CarouselItem,
+} from "@/components/ui/carousel"
+import Autoplay from "embla-carousel-autoplay"
 
 export function DiscographySection() {
     const album = artistData.discography[0];
     const albumImage = getPlaceholderImage(album.coverArtId);
-    const streamingPlatforms = artistData.streamingPlatforms.filter(p => 
-        ['Spotify', 'Apple Music', 'YouTube'].includes(p.name)
-    );
+    const streamingPlatforms = artistData.streamingPlatforms;
 
     return (
         <section id="sophomore-album" className="bg-background relative overflow-hidden py-12 md:py-20">
@@ -54,28 +58,41 @@ export function DiscographySection() {
                             </p>
                             
                             <div className="mt-8">
-                                <p className="text-sm text-muted-foreground mb-3 text-center md:text-left">
+                                <p className="text-sm text-muted-foreground mb-4 text-center md:text-left">
                                     Stream now:
                                 </p>
-                                <div className="flex justify-center md:justify-start items-center gap-4 md:gap-6">
-                                    {streamingPlatforms.map((platform) => {
-                                        const Icon = Icons[platform.icon as IconName];
-                                        return (
-                                            <motion.a
-                                                key={platform.name}
-                                                href={platform.url}
-                                                target="_blank"
-                                                rel="noopener noreferrer"
-                                                whileHover={{ scale: 1.2, y: -5, transition: { type: 'spring', stiffness: 300 } }}
-                                                whileTap={{ scale: 0.95 }}
-                                                className="transform transition-transform"
-                                                aria-label={`Listen on ${platform.name}`}
-                                            >
-                                                <Icon className="h-8 md:h-10 text-foreground drop-shadow-lg hover:drop-shadow-[0_0_8px_hsl(var(--primary))]" />
-                                            </motion.a>
-                                        );
-                                    })}
-                                </div>
+                                <Carousel
+                                    opts={{
+                                        align: "start",
+                                        loop: true,
+                                    }}
+                                    plugins={[
+                                        Autoplay({
+                                          delay: 2000,
+                                          stopOnInteraction: false,
+                                        }),
+                                    ]}
+                                    className="w-full max-w-sm mx-auto md:mx-0"
+                                >
+                                    <CarouselContent>
+                                        {streamingPlatforms.map((platform) => {
+                                            const Icon = Icons[platform.icon as IconName];
+                                            return (
+                                                <CarouselItem key={platform.name} className="basis-1/3 flex justify-center">
+                                                    <a
+                                                        href={platform.url}
+                                                        target="_blank"
+                                                        rel="noopener noreferrer"
+                                                        className="transform transition-transform"
+                                                        aria-label={`Listen on ${platform.name}`}
+                                                    >
+                                                        <Icon className="h-8 text-foreground drop-shadow-lg" />
+                                                    </a>
+                                                </CarouselItem>
+                                            );
+                                        })}
+                                    </CarouselContent>
+                                </Carousel>
                             </div>
                         </div>
                     </div>
