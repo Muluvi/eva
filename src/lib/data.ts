@@ -122,17 +122,22 @@ export const artistData = {
         {
           icon: "Mic2",
           title: "Worship Leading",
-          description: "Leading congregations into a deep, intimate experience with God through music and praise."
+          description: "Guiding congregations into powerful encounters with God's presence"
         },
         {
-          icon: "MessageSquare",
-          title: "Speaking Engagements",
-          description: "Sharing powerful testimonies and scriptural truths to inspire, encourage, and uplift audiences."
+          icon: "HeartHandshake",
+          title: "Evangelism",
+          description: "Spreading the Gospel through music and personal testimony"
         },
         {
-          icon: "Music2",
-          title: "Special Performances",
-          description: "Providing anointed musical performances for conferences, weddings, and other special events."
+          icon: "Users",
+          title: "Youth Ministry",
+          description: "Inspiring the next generation to pursue faith and purpose"
+        },
+        {
+          icon: "Church",
+          title: "Church Services",
+          description: "Leading worship in churches, conferences, festivals, and crusades"
         }
     ],
     contact: {

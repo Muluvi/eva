@@ -3,16 +3,17 @@
 
 import * as React from 'react';
 import { motion } from 'framer-motion';
-import { Mic2, MessageSquare, Music2 } from 'lucide-react';
+import { Mic2, HeartHandshake, Users, Church } from 'lucide-react';
 import { artistData } from '@/lib/data';
 
 const ServiceItem = ({ service, index }: { service: typeof artistData.services[0]; index: number }) => {
   const icons = {
     Mic2,
-    MessageSquare,
-    Music2,
+    HeartHandshake,
+    Users,
+    Church,
   };
-  const Icon = icons[service.icon as keyof typeof icons];
+  const Icon = icons[service.icon as keyof typeof icons] || Mic2;
 
   return (
     <motion.div
@@ -49,7 +50,7 @@ export function ServicesSection() {
           className="text-center mb-10 md:mb-16"
         >
           <h2 className="font-headline text-4xl md:text-5xl font-bold text-primary">
-            Ministry Services
+            Ministry Focus
           </h2>
           <p className="text-base md:text-lg text-muted-foreground max-w-2xl mx-auto mt-4">
             Available for worship leading, speaking engagements, and special performances
@@ -58,7 +59,7 @@ export function ServicesSection() {
         </motion.div>
 
         {/* Services Grid */}
-        <div className="grid md:grid-cols-3 gap-8 md:gap-12 max-w-4xl mx-auto">
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-8 md:gap-6 max-w-5xl mx-auto">
           {artistData.services.map((service, idx) => (
             <ServiceItem key={idx} service={service} index={idx} />
           ))}
