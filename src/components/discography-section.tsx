@@ -6,25 +6,6 @@ import { artistData } from '@/lib/data';
 import { Icons, IconName } from './icons';
 import Image from 'next/image';
 import { getPlaceholderImage } from '@/lib/placeholder-images';
-import { Music4, Disc, Sparkles } from 'lucide-react';
-
-const ReleaseList = ({ title, items, icon: Icon }: { title: string; items: {title: string; description: string}[]; icon: React.ElementType }) => (
-    <div className="mt-12">
-        <h3 className="font-headline text-2xl font-bold text-foreground mb-4 flex items-center gap-3">
-            <Icon className="w-6 h-6 text-primary/80" />
-            {title}
-        </h3>
-        <div className="space-y-4">
-            {items.map((item, index) => (
-                <div key={index} className="p-4 rounded-lg bg-primary/5 border border-border/50">
-                    <p className="font-semibold text-foreground">{item.title}</p>
-                    <p className="text-sm text-muted-foreground">{item.description}</p>
-                </div>
-            ))}
-        </div>
-    </div>
-);
-
 
 export function DiscographySection() {
     const album = artistData.discography[0];
@@ -71,18 +52,6 @@ export function DiscographySection() {
                                 {album.description}
                             </p>
                             
-                            <div className="mt-6 text-left">
-                                <h4 className="font-headline text-lg font-bold text-foreground mb-3 flex items-center gap-2">
-                                    <Music4 className="w-5 h-5 text-primary/80" />
-                                    Tracklist
-                                </h4>
-                                <ol className="list-decimal list-inside text-muted-foreground space-y-1.5 columns-1 sm:columns-2">
-                                    {album.tracklist.map((track, index) => (
-                                        <li key={index}>{track}</li>
-                                    ))}
-                                </ol>
-                            </div>
-
                             <div className="mt-8">
                                 <p className="text-sm text-muted-foreground mb-3 text-center md:text-left">
                                     Stream now:
@@ -109,15 +78,6 @@ export function DiscographySection() {
                             </div>
                         </div>
                     </div>
-
-                    {artistData.singlesAndCollabs?.length > 0 && (
-                        <ReleaseList title="Singles & Collaborations" items={artistData.singlesAndCollabs} icon={Disc} />
-                    )}
-
-                    {artistData.specialReleases?.length > 0 && (
-                        <ReleaseList title="Special Releases" items={artistData.specialReleases} icon={Sparkles} />
-                    )}
-
                 </motion.div>
             </div>
         </section>

@@ -37,37 +37,7 @@ export const artistData = {
         year: '2017',
         coverArtId: 'album-1',
         description: "Eva's debut studio album featuring 8 powerful tracks of worship and praise in both English and Swahili.",
-        tracklist: [
-          "Whom Shall I Fear",
-          "Nilifurahi",
-          "Woman",
-          "Neno Lako",
-          "I Will Seek You",
-          "Kaa Nami",
-          "Upendo",
-          "Melodies of Love"
-        ],
       },
-    ],
-    singlesAndCollabs: [
-      {
-        title: "Yuhai Yesu (ft. Ray Lumumba)",
-        description: "A powerful collaboration celebrating the eternal life found in Jesus Christ"
-      },
-      {
-        title: "Familia (ft. Ray Lumumba)",
-        description: "An uplifting song about the family of God and unity in Christ"
-      }
-    ],
-    specialReleases: [
-      {
-        title: "Mfalme Amezaliwa",
-        description: "A Christmas worship release celebrating the birth of the King"
-      },
-      {
-        title: "Goodness of God (Acappella Cover)",
-        description: "An intimate acappella rendition of the popular worship anthem"
-      }
     ],
     videos: [
         {
