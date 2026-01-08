@@ -6,7 +6,25 @@ import { artistData } from '@/lib/data';
 import { Icons, IconName } from './icons';
 import Image from 'next/image';
 import { getPlaceholderImage } from '@/lib/placeholder-images';
-import { Music4 } from 'lucide-react';
+import { Music4, Disc, Sparkles } from 'lucide-react';
+
+const ReleaseList = ({ title, items, icon: Icon }: { title: string; items: {title: string; description: string}[]; icon: React.ElementType }) => (
+    <div className="mt-12">
+        <h3 className="font-headline text-2xl font-bold text-foreground mb-4 flex items-center gap-3">
+            <Icon className="w-6 h-6 text-primary/80" />
+            {title}
+        </h3>
+        <div className="space-y-4">
+            {items.map((item, index) => (
+                <div key={index} className="p-4 rounded-lg bg-primary/5 border border-border/50">
+                    <p className="font-semibold text-foreground">{item.title}</p>
+                    <p className="text-sm text-muted-foreground">{item.description}</p>
+                </div>
+            ))}
+        </div>
+    </div>
+);
+
 
 export function DiscographySection() {
     const album = artistData.discography[0];
@@ -23,7 +41,7 @@ export function DiscographySection() {
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true, margin: '-100px' }}
                     transition={{ duration: 0.8 }}
-                    className="max-w-6xl mx-auto"
+                    className="max-w-4xl mx-auto"
                 >
                     <div className="grid md:grid-cols-2 gap-8 md:gap-12 items-center">
                         <motion.div
@@ -91,8 +109,18 @@ export function DiscographySection() {
                             </div>
                         </div>
                     </div>
+
+                    {artistData.singlesAndCollabs?.length > 0 && (
+                        <ReleaseList title="Singles & Collaborations" items={artistData.singlesAndCollabs} icon={Disc} />
+                    )}
+
+                    {artistData.specialReleases?.length > 0 && (
+                        <ReleaseList title="Special Releases" items={artistData.specialReleases} icon={Sparkles} />
+                    )}
+
                 </motion.div>
             </div>
         </section>
     );
 }
+

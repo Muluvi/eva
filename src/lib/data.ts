@@ -49,6 +49,26 @@ export const artistData = {
         ],
       },
     ],
+    singlesAndCollabs: [
+      {
+        title: "Yuhai Yesu (ft. Ray Lumumba)",
+        description: "A powerful collaboration celebrating the eternal life found in Jesus Christ"
+      },
+      {
+        title: "Familia (ft. Ray Lumumba)",
+        description: "An uplifting song about the family of God and unity in Christ"
+      }
+    ],
+    specialReleases: [
+      {
+        title: "Mfalme Amezaliwa",
+        description: "A Christmas worship release celebrating the birth of the King"
+      },
+      {
+        title: "Goodness of God (Acappella Cover)",
+        description: "An intimate acappella rendition of the popular worship anthem"
+      }
+    ],
     videos: [
         {
             id: 'VjxyMDtmWgg',
@@ -112,3 +132,4 @@ export const allSocials = [
     { name: 'Tiktok', url: 'https://www.tiktok.com/@evanyangasimusic', icon: 'Tiktok' as IconName },
     { name: 'X', url: 'https://x.com/evanyangasi', icon: 'X' as IconName },
 ];
+
