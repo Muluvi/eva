@@ -43,12 +43,20 @@ export default function Home() {
         </ClientOnly>
         
         <BiographySection />
+        
+        <ClientOnly>
+          <SocialGridSection />
+        </ClientOnly>
 
         <ClientOnly>
-          <DiscographySection />
+            <ConnectSection />
         </ClientOnly>
-        
+
         <ParallaxSection imageId="eva-2" />
+
+        <ClientOnly>
+            <MediaFeaturesSection />
+        </ClientOnly>
         
         <ClientOnly>
             <SingleVideoSection
@@ -58,14 +66,14 @@ export default function Home() {
             />
         </ClientOnly>
 
-        <ClientOnly>
-            <ConnectSection />
-        </ClientOnly>
-
         <FaithTestimonySection />
         
         <ParallaxSection imageId="eva-3" />
-
+        
+        <ClientOnly>
+          <DiscographySection />
+        </ClientOnly>
+        
         <ClientOnly>
             <SingleVideoSection
                 video={artistData.videos[2]}
@@ -74,22 +82,18 @@ export default function Home() {
             />
         </ClientOnly>
 
-        <ClientOnly>
-          <MediaFeaturesSection />
-        </ClientOnly>
-        
         <ParallaxSection imageId="eva-4" />
 
+        <ClientOnly>
+          <ServicesSection />
+        </ClientOnly>
+        
         <ClientOnly>
             <SingleVideoSection
                 video={artistData.videos[3]}
                 isPlaying={currentlyPlayingVideo === artistData.videos[3].id}
                 onPlay={() => handlePlay(currentlyPlayingVideo === artistData.videos[3].id ? null : artistData.videos[3].id)}
             />
-        </ClientOnly>
-
-        <ClientOnly>
-          <ServicesSection />
         </ClientOnly>
 
         <ParallaxSection imageId="eva-5" />
@@ -102,10 +106,6 @@ export default function Home() {
             />
         </ClientOnly>
 
-        <ClientOnly>
-            <SocialGridSection />
-        </ClientOnly>
-        
         <ParallaxSection imageId="eva-6" />
 
         <ClientOnly>
