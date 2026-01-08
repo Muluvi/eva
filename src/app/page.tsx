@@ -34,8 +34,6 @@ export default function Home() {
         
         <HeroSection />
 
-        <ParallaxSection imageId="eva-1" />
-
         <SingleVideoSection 
             video={artistData.videos[0]} 
             isPlaying={currentlyPlayingVideo === artistData.videos[0].id}
