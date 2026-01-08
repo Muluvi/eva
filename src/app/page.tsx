@@ -14,6 +14,8 @@ import { ClientOnly } from '@/components/client-only';
 import { Footer } from '@/components/footer';
 import { ParallaxSection } from '@/components/parallax-section';
 import { SocialGridSection } from '@/components/social-grid-section';
+import { DiscographySection } from '@/components/discography-section';
+import { BiographySection } from '@/components/biography-section';
 
 export default function Home() {
   const [currentlyPlayingVideo, setCurrentlyPlayingVideo] = useState<string | null>(null);
@@ -34,6 +36,10 @@ export default function Home() {
         </div>
         
         <ParallaxSection imageId="parallax-4" />
+
+        <BiographySection />
+        
+        <DiscographySection />
 
         <FaithTestimonySection />
         
