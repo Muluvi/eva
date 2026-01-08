@@ -17,10 +17,10 @@ export const artistData = {
     },
     achievements: [],
     streamingPlatforms: [
-      { name: 'Spotify', url: 'https://open.spotify.com/artist/1W2l5soO5H3B5a7n6V3mX6', icon: 'Spotify' },
-      { name: 'Apple Music', url: 'https://music.apple.com/us/artist/eva-nyangasi/1351878778', icon: 'Apple' },
-      { name: 'SoundCloud', url: 'https://m.soundcloud.com/evanyangasi', icon: 'Soundcloud' },
-      { name: 'YouTube', url: 'https://www.youtube.com/channel/UC9g_3y4s_A8bF7nZ-z8yEdw', icon: 'Youtube' },
+      { name: 'Spotify', url: 'https://open.spotify.com/album/2Khx0oRPE3h6VKjHN6ej0d', icon: 'Spotify' },
+      { name: 'Apple Music', url: 'https://music.apple.com/us/album/beauty-for-ashes/1351878781', icon: 'Apple' },
+      { name: 'SoundCloud', url: 'https://soundcloud.com/evanyangasi', icon: 'Soundcloud' },
+      { name: 'YouTube', url: 'https://youtube.com/@evanyangasimusic', icon: 'Youtube' },
       { name: 'Mixcloud', url: 'https://www.mixcloud.com/evanyangasi/', icon: 'Mixcloud' as IconName },
     ],
     socialMedia: [
@@ -143,4 +143,13 @@ export const artistData = {
     }
 };
 
-export const socialLinks = artistData.socialMedia;
+export const allSocials = [
+    { name: 'YouTube', url: 'https://youtube.com/@evanyangasimusic', icon: 'Youtube' as IconName },
+    { name: 'Spotify', url: 'https://open.spotify.com/album/2Khx0oRPE3h6VKjHN6ej0d', icon: 'Spotify' as IconName },
+    { name: 'Apple Music', url: 'https://music.apple.com/us/album/beauty-for-ashes/1351878781', icon: 'Apple' as IconName },
+    { name: 'SoundCloud', url: 'https://soundcloud.com/evanyangasi', icon: 'Soundcloud' as IconName },
+    { name: 'Instagram', url: 'https://instagram.com/evanyangasimusic', icon: 'Instagram' as IconName },
+    { name: 'Facebook', url: 'https://facebook.com/evanyangasimusic', icon: 'Facebook' as IconName },
+    { name: 'Tiktok', url: 'https://www.tiktok.com/@evanyangasimusic', icon: 'Tiktok' as IconName },
+    { name: 'X', url: 'https://x.com/evanyangasi', icon: 'X' as IconName },
+];

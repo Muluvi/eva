@@ -1,4 +1,5 @@
 
+
 'use client';
 
 import { useState } from 'react';
@@ -12,7 +13,7 @@ import { ContactSection } from '@/components/contact-section';
 import { ClientOnly } from '@/components/client-only';
 import { Footer } from '@/components/footer';
 import { ParallaxSection } from '@/components/parallax-section';
-import { BiographySection } from '@/components/biography-section';
+import { SocialGridSection } from '@/components/social-grid-section';
 
 export default function Home() {
   const [currentlyPlayingVideo, setCurrentlyPlayingVideo] = useState<string | null>(null);
@@ -23,8 +24,6 @@ export default function Home() {
       <Header />
       <main>
         <HeroSection />
-
-        <ParallaxSection imageId="parallax-2" />
 
         <div id="videos">
             <SingleVideoSection
@@ -56,6 +55,8 @@ export default function Home() {
 
         <ParallaxSection imageId="parallax-7" />
         
+        <SocialGridSection />
+
         <ServicesSection />
         
         <ClientOnly>
