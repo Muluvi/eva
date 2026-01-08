@@ -40,8 +40,6 @@ export default function Home() {
             onPlay={() => handlePlay(artistData.videos[0].id)}
         />
         
-        <ParallaxSection imageId="eva-2" />
-        
         <BiographySection />
         
         <ParallaxSection imageId="eva-3" />
