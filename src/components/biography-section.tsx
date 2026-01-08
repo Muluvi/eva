@@ -27,7 +27,7 @@ const itemVariants = {
 
 export function BiographySection() {
   return (
-    <section id="biography" className="relative overflow-hidden bg-background py-16 md:py-28">
+    <section id="biography" className="relative overflow-hidden bg-background py-12 md:py-20">
       <div className="container mx-auto px-4 md:px-6 relative z-10">
         
         {/* Section Header */}

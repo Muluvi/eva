@@ -25,7 +25,7 @@ export function SingleVideoSection({
   if (!video) return null;
 
   return (
-    <section className="bg-background relative overflow-hidden py-12 md:py-16">
+    <section className="bg-background relative overflow-hidden py-8 md:py-12">
       <div className="container mx-auto px-4 md:px-6 relative z-10">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
