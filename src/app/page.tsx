@@ -34,7 +34,7 @@ export default function Home() {
         
         <HeroSection />
         
-        <ParallaxSection imageId="eva-1" />
+        <ParallaxSection imageId="eva-8" />
 
         <ClientOnly>
           <SingleVideoSection
@@ -48,6 +48,14 @@ export default function Home() {
 
         <BiographySection />
         
+        <ClientOnly>
+            <SingleVideoSection
+                video={artistData.videos[2]}
+                isPlaying={currentlyPlayingVideo === artistData.videos[2].id}
+                onPlay={() => handlePlay(currentlyPlayingVideo === artistData.videos[2].id ? null : artistData.videos[2].id)}
+            />
+        </ClientOnly>
+
         <ParallaxSection imageId="eva-3" />
 
         <ClientOnly>
@@ -85,27 +93,17 @@ export default function Home() {
         <ClientOnly>
             <MediaFeaturesSection />
         </ClientOnly>
-                
-        <ParallaxSection imageId="eva-8" />
 
-        <ClientOnly>
-          <ServicesSection />
-        </ClientOnly>
-        
-        <ClientOnly>
-            <SingleVideoSection
-                video={artistData.videos[2]}
-                isPlaying={currentlyPlayingVideo === artistData.videos[2].id}
-                onPlay={() => handlePlay(currentlyPlayingVideo === artistData.videos[2].id ? null : artistData.videos[2].id)}
-            />
-        </ClientOnly>
-        
         <ClientOnly>
             <SingleVideoSection
                 video={artistData.videos[3]}
                 isPlaying={currentlyPlayingVideo === artistData.videos[3].id}
                 onPlay={() => handlePlay(currentlyPlayingVideo === artistData.videos[3].id ? null : artistData.videos[3].id)}
             />
+        </ClientOnly>
+
+        <ClientOnly>
+          <ServicesSection />
         </ClientOnly>
         
         <ClientOnly>
