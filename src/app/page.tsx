@@ -42,15 +42,15 @@ export default function Home() {
             onPlay={() => handlePlay(currentlyPlayingVideo === artistData.videos[0].id ? null : artistData.videos[0].id)}
           />
         </ClientOnly>
-        
-        <ParallaxSection imageId="eva-2" />
-
-        <BiographySection />
 
         <ClientOnly>
           <ImpactSection />
         </ClientOnly>
         
+        <ParallaxSection imageId="eva-2" />
+
+        <BiographySection />
+
         <ClientOnly>
             <SingleVideoSection
                 video={artistData.videos[2]}
