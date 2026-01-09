@@ -81,9 +81,7 @@ export default function Home() {
         <ClientOnly>
             <MediaFeaturesSection />
         </ClientOnly>
-        
-        <ParallaxSection imageId="eva-7" />
-        
+                
         <ClientOnly>
             <SingleVideoSection
                 video={artistData.videos[2]}
@@ -91,6 +89,8 @@ export default function Home() {
                 onPlay={() => handlePlay(currentlyPlayingVideo === artistData.videos[2].id ? null : artistData.videos[2].id)}
             />
         </ClientOnly>
+        
+        <ParallaxSection imageId="eva-7" />
 
         <ClientOnly>
           <ServicesSection />

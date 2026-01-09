@@ -98,7 +98,7 @@ export function DiscographySection() {
                                         {streamingPlatforms.map((platform) => {
                                             const Icon = Icons[platform.icon as IconName];
                                             return (
-                                                <CarouselItem key={platform.name} className="basis-1/3 flex justify-center">
+                                                <CarouselItem key={platform.name} className="basis-1/2 md:basis-1/3 flex justify-center">
                                                     <a
                                                         href={platform.url}
                                                         target="_blank"
@@ -106,7 +106,7 @@ export function DiscographySection() {
                                                         className="transform transition-transform"
                                                         aria-label={`Listen on ${platform.name}`}
                                                     >
-                                                        <Icon className="h-8 text-foreground drop-shadow-lg" />
+                                                        <Icon className="h-10 text-foreground drop-shadow-lg" />
                                                     </a>
                                                 </CarouselItem>
                                             );
