@@ -80,21 +80,21 @@ export function ImpactSection() {
     };
 
     return (
-        <section id="impact" className="py-12 md:py-20 bg-background">
+        <section id="impact" className="py-12 md:py-16 bg-background">
             <motion.div
                 ref={containerRef}
                 initial="hidden"
                 animate={inView ? "visible" : "hidden"}
                 variants={containerVariants}
-                className="container mx-auto px-4 md:px-6 flex flex-col items-center gap-8"
+                className="container mx-auto px-4 md:px-6 flex flex-col items-center gap-6"
             >
                 <motion.div variants={logoVariants}>
                     <a href="https://youtube.com/@evanyangasimusic" target="_blank" rel="noopener noreferrer">
-                        <Icons.Youtube className="h-12 w-auto" />
+                        <Icons.Youtube className="h-10 w-auto" />
                     </a>
                 </motion.div>
                 
-                <div className="flex flex-col items-center gap-8">
+                <div className="flex flex-col items-center gap-6">
                     {stats.map((stat, index) => (
                         <StatItem key={stat.label} {...stat} index={index + 1} />
                     ))}
