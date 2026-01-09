@@ -5,7 +5,6 @@ import { getPlaceholderImage } from '@/lib/placeholder-images';
 import Image from 'next/image';
 import { useRef } from 'react';
 import { useScroll, useTransform, motion } from 'framer-motion';
-import { Particles } from './particles';
 
 type ParallaxSectionProps = {
   imageId: string;
@@ -42,8 +41,7 @@ export function ParallaxSection({ imageId }: ParallaxSectionProps) {
             quality={100}
             />
         </motion.div>
-        <Particles />
-        <div className="absolute inset-0 z-10 bg-gradient-to-t from-background via-transparent to-background/30 md:to-background" />
+        <div className="absolute inset-0 z-10 bg-gradient-to-t from-background via-transparent to-transparent" />
     </section>
   );
 }
