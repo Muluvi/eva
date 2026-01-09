@@ -40,7 +40,7 @@ export function ParallaxSection({ imageId }: ParallaxSectionProps) {
             quality={100}
             />
         </motion.div>
-        <div className="absolute inset-0 z-10 bg-gradient-to-t from-background via-background/0 md:via-transparent to-background" />
+        <div className="absolute inset-0 z-10 bg-gradient-to-t from-background via-transparent to-background/30 md:to-background" />
     </section>
   );
 }

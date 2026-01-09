@@ -19,7 +19,7 @@ export function DiscographySection() {
                     initial={{ opacity: 0, y: 50 }}
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true, margin: '-100px' }}
-                    transition={{ duration: 0.8 }}
+                    transition={{ duration: 0.8, ease: 'easeOut' }}
                     className="max-w-4xl mx-auto text-center"
                 >
                     <div className="flex flex-col items-center gap-8">
@@ -36,7 +36,7 @@ export function DiscographySection() {
                             initial={{ opacity: 0, y: 50 }}
                             whileInView={{ opacity: 1, y: 0 }}
                             viewport={{ once: true, margin: '-100px' }}
-                            transition={{ duration: 0.8, delay: 0.2 }}
+                            transition={{ duration: 0.8, delay: 0.2, ease: 'easeOut' }}
                             className="w-full max-w-md"
                         >
                           {albumImage && (

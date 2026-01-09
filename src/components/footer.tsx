@@ -24,10 +24,10 @@ export function Footer() {
                         rel="noopener noreferrer"
                         whileHover={{ scale: 1.2, y: -5, transition: { type: 'spring', stiffness: 300 } }}
                         whileTap={{ scale: 0.95 }}
-                        className="transform transition-transform"
+                        className="transform transition-transform group"
                         aria-label={`Follow on ${platform.name}`}
                     >
-                        <Icon className="h-7 w-auto text-foreground drop-shadow-lg hover:drop-shadow-[0_0_8px_hsl(var(--primary))]" />
+                        <Icon className="h-7 w-auto text-foreground drop-shadow-lg transition-all duration-300 group-hover:drop-shadow-[0_0_8px_hsl(var(--primary))]" />
                     </motion.a>
                 );
             })}
@@ -38,7 +38,7 @@ export function Footer() {
           initial={{ opacity: 0 }}
           whileInView={{ opacity: 1 }}
           viewport={{ once: true }}
-          transition={{ delay: 0.1 }}
+          transition={{ delay: 0.1, ease: 'easeOut' }}
           className="flex flex-col md:flex-row justify-between items-center gap-4 text-sm text-muted-foreground w-full"
         >
           <p>

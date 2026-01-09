@@ -31,30 +31,28 @@ export function ScrollingLogos({ items }: ScrollingLogosProps) {
   const extendedItems = [...items, ...items];
 
   return (
-    <div className="relative w-full py-4 group overflow-hidden">
-      <div className="">
-        <motion.div
-            className="flex items-center whitespace-nowrap group-hover:[animation-play-state:paused]"
-            variants={marqueeVariants}
-            animate="animate"
-        >
-            {extendedItems.map((item, index) => {
-                const Icon = Icons[item.icon as IconName];
-                return (
-                    <a
-                        href={item.url}
-                        key={`${item.name}-${index}`}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="flex-shrink-0 mx-4 md:mx-6 flex items-center justify-center transition-all duration-300 transform"
-                        aria-label={item.name}
-                    >
-                        <Icon className="w-auto h-auto object-contain drop-shadow-xl transition-all duration-300 hover:scale-110 hover:drop-shadow-[0_0_15px_hsl(var(--primary))]" />
-                    </a>
-                );
-            })}
-        </motion.div>
-      </div>
+    <div className="relative w-full overflow-hidden group py-4">
+      <motion.div
+          className="flex items-center whitespace-nowrap group-hover:[animation-play-state:paused]"
+          variants={marqueeVariants}
+          animate="animate"
+      >
+          {extendedItems.map((item, index) => {
+              const Icon = Icons[item.icon as IconName];
+              return (
+                  <a
+                      href={item.url}
+                      key={`${item.name}-${index}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="flex-shrink-0 mx-6 md:mx-10 flex items-center justify-center transition-all duration-300 transform group"
+                      aria-label={item.name}
+                  >
+                      <Icon className="w-auto h-auto object-contain drop-shadow-xl transition-all duration-300 group-hover:scale-110 group-hover:drop-shadow-[0_0_15px_hsl(var(--primary))]" />
+                  </a>
+              );
+          })}
+      </motion.div>
     </div>
   );
 }

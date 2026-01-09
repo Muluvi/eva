@@ -23,9 +23,20 @@ const ServiceItem = ({ service, index }: { service: typeof artistData.services[0
       transition={{ duration: 0.6, delay: index * 0.1, ease: 'easeOut' }}
       className="flex flex-col items-center text-center p-4"
     >
-      <div className="w-16 h-16 bg-primary/10 rounded-2xl flex items-center justify-center ring-1 ring-inset ring-border/50 mb-4">
+      <motion.div
+        animate={{
+          translateY: ['0%', '-10%', '0%'],
+        }}
+        transition={{
+          duration: 4,
+          ease: 'easeInOut',
+          repeat: Infinity,
+          delay: index * 0.5,
+        }}
+        className="w-16 h-16 bg-primary/10 rounded-2xl flex items-center justify-center ring-1 ring-inset ring-border/50 mb-4"
+      >
         <Icon className="w-8 h-8 text-primary" />
-      </div>
+      </motion.div>
       <h3 className="font-headline text-xl md:text-2xl font-bold text-foreground mb-2">
         {service.title}
       </h3>
