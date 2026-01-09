@@ -20,24 +20,24 @@ export function DiscographySection() {
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true, margin: '-100px' }}
                     transition={{ duration: 0.8 }}
-                    className="max-w-4xl mx-auto"
+                    className="max-w-4xl mx-auto text-center"
                 >
-                    <div className="grid md:grid-cols-2 gap-8 md:gap-12 items-center">
-                        <div className="text-center md:text-left md:order-2">
-                            <h2 className="font-headline text-4xl md:text-5xl font-bold text-primary">
+                    <div className="flex flex-col items-center gap-8">
+                        <div>
+                            <h2 className="font-headline text-3xl md:text-5xl font-bold text-primary">
                                 {album.title} ({album.year})
                             </h2>
-                            <p className="text-base md:text-lg text-muted-foreground mt-4 max-w-md mx-auto md:mx-0">
+                            <p className="text-base md:text-lg text-muted-foreground mt-4 max-w-xl mx-auto">
                                 {album.description}
                             </p>
                         </div>
                         
                         <motion.div
-                            initial={{ opacity: 0, x: -50 }}
-                            whileInView={{ opacity: 1, x: 0 }}
+                            initial={{ opacity: 0, y: 50 }}
+                            whileInView={{ opacity: 1, y: 0 }}
                             viewport={{ once: true, margin: '-100px' }}
-                            transition={{ duration: 0.8 }}
-                            className="w-full md:order-1"
+                            transition={{ duration: 0.8, delay: 0.2 }}
+                            className="w-full max-w-md"
                         >
                           {albumImage && (
                             <Image
@@ -52,7 +52,7 @@ export function DiscographySection() {
                           )}
                         </motion.div>
 
-                        <div className="md:col-span-2 md:order-3">
+                        <div className="w-full">
                             <div className="mt-4 md:mt-8">
                                 <p className="text-sm text-muted-foreground mb-4 text-center">
                                     Stream now:
