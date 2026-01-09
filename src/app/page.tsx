@@ -62,19 +62,13 @@ export default function Home() {
             <FaithTestimonySection />
         </ClientOnly>
 
-        <ParallaxSection imageId="eva-5" />
-        
         <ClientOnly>
           <DiscographySection />
         </ClientOnly>
 
-        <ParallaxSection imageId="eva-6" />
-
         <ClientOnly>
             <MediaFeaturesSection />
         </ClientOnly>
-
-        <ParallaxSection imageId="eva-7" />
         
         <ClientOnly>
             <SingleVideoSection
