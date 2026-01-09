@@ -19,14 +19,14 @@ export function ParallaxSection({ imageId }: ParallaxSectionProps) {
     offset: ['start end', 'end start'],
   });
 
-  const y = useTransform(scrollYProgress, [0, 1], ['-25%', '25%']);
+  const y = useTransform(scrollYProgress, [0, 1], ['-20%', '20%']);
 
   if (!image) return null;
 
   return (
     <section 
       ref={containerRef}
-      className="relative h-[80vh] md:h-[90vh] w-full overflow-hidden"
+      className="relative h-screen md:h-[90vh] w-full overflow-hidden"
       aria-label={image.description}
     >
         <motion.div style={{ y }} className="absolute inset-0 z-0">
