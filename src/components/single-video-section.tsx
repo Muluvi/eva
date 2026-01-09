@@ -25,7 +25,7 @@ export function SingleVideoSection({
   if (!video) return null;
 
   return (
-    <section className="bg-background relative overflow-hidden py-16 md:py-20">
+    <section className="bg-background relative overflow-hidden py-12 md:py-20">
       <div className="container mx-auto px-4 md:px-6 relative z-10">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -53,7 +53,7 @@ export function SingleVideoSection({
                   sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
                   quality={100}
                 />
-                <div className="absolute inset-0 z-10 bg-gradient-to-t from-background via-transparent to-background" />
+                <div className="absolute inset-0 z-10 bg-gradient-to-t from-background via-background/0 md:via-transparent to-background" />
                 <div className="absolute inset-0 bg-black/30 group" />
                 <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-20">
                   <PlayCircle className="w-16 h-16 text-white/70 group-hover:text-white transition-all" />
