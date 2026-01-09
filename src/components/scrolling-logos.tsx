@@ -32,6 +32,7 @@ export function ScrollingLogos({ items }: ScrollingLogosProps) {
 
   return (
     <div className="relative w-full py-4 group">
+      <div className="overflow-hidden">
         <motion.div
             className="flex items-center whitespace-nowrap group-hover:[animation-play-state:paused]"
             variants={marqueeVariants}
@@ -53,6 +54,7 @@ export function ScrollingLogos({ items }: ScrollingLogosProps) {
                 );
             })}
         </motion.div>
+      </div>
     </div>
   );
 }
