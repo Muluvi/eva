@@ -34,8 +34,6 @@ export default function Home() {
         
         <HeroSection />
         
-        <ParallaxSection imageId="eva-8" />
-
         <ClientOnly>
           <SingleVideoSection
             video={artistData.videos[0]}
@@ -88,12 +86,10 @@ export default function Home() {
           <DiscographySection />
         </ClientOnly>
 
-        <ParallaxSection imageId="eva-7" />
-
         <ClientOnly>
             <MediaFeaturesSection />
         </ClientOnly>
-
+        
         <ClientOnly>
             <SingleVideoSection
                 video={artistData.videos[3]}
