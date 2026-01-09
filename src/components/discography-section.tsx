@@ -3,15 +3,9 @@
 
 import { motion } from 'framer-motion';
 import { artistData } from '@/lib/data';
-import { Icons, IconName } from './icons';
 import Image from 'next/image';
 import { getPlaceholderImage } from '@/lib/placeholder-images';
-import {
-    Carousel,
-    CarouselContent,
-    CarouselItem,
-} from "@/components/ui/carousel"
-import Autoplay from "embla-carousel-autoplay"
+import { ScrollingLogos } from './scrolling-logos';
 
 export function DiscographySection() {
     const album = artistData.discography[0];
@@ -81,38 +75,7 @@ export function DiscographySection() {
                                 <p className="text-sm text-muted-foreground mb-4 text-center md:text-left">
                                     Stream now:
                                 </p>
-                                <Carousel
-                                    opts={{
-                                        align: "start",
-                                        loop: true,
-                                    }}
-                                    plugins={[
-                                        Autoplay({
-                                          delay: 2000,
-                                          stopOnInteraction: false,
-                                        }),
-                                    ]}
-                                    className="w-full max-w-sm mx-auto md:mx-0"
-                                >
-                                    <CarouselContent>
-                                        {streamingPlatforms.map((platform) => {
-                                            const Icon = Icons[platform.icon as IconName];
-                                            return (
-                                                <CarouselItem key={platform.name} className="basis-1/2 md:basis-1/3 flex justify-center">
-                                                    <a
-                                                        href={platform.url}
-                                                        target="_blank"
-                                                        rel="noopener noreferrer"
-                                                        className="transform transition-transform"
-                                                        aria-label={`Listen on ${platform.name}`}
-                                                    >
-                                                        <Icon className="h-10 text-foreground drop-shadow-lg" />
-                                                    </a>
-                                                </CarouselItem>
-                                            );
-                                        })}
-                                    </CarouselContent>
-                                </Carousel>
+                                <ScrollingLogos items={streamingPlatforms} />
                             </div>
                         </div>
                     </div>
