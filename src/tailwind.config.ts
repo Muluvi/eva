@@ -112,16 +112,16 @@ export default {
         'pulse-slow': {
             '0%, 100%': {
                 transform: 'scale(1)',
-                opacity: '0.5'
+                opacity: '0.7'
             },
             '50%': {
-                transform: 'scale(1.5)',
-                opacity: '0'
+                transform: 'scale(1.1)',
+                opacity: '1'
             }
         },
         'ping-once': {
             '75%, 100%': {
-                transform: 'scale(1.5)',
+                transform: 'scale(2)',
                 opacity: '0'
             }
         }

@@ -22,12 +22,14 @@ export function Footer() {
                         href={platform.url}
                         target="_blank"
                         rel="noopener noreferrer"
-                        whileHover={{ scale: 1.2, y: -5, transition: { type: 'spring', stiffness: 300 } }}
+                        whileHover={{ scale: 1.2, y: -5 }}
                         whileTap={{ scale: 0.95 }}
-                        className="transform transition-transform group"
+                        transition={{ type: 'spring', stiffness: 300 }}
+                        className="transform transition-transform group relative"
                         aria-label={`Follow on ${platform.name}`}
                     >
-                        <Icon className="h-7 w-auto text-foreground drop-shadow-lg transition-all duration-300 group-hover:drop-shadow-[0_0_8px_hsl(var(--primary))]" />
+                        <Icon className="h-7 w-auto text-foreground drop-shadow-lg transition-all duration-300" />
+                        <span className="absolute -inset-2 rounded-full bg-primary/50 opacity-0 group-hover:animate-ping-once" />
                     </motion.a>
                 );
             })}

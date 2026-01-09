@@ -20,7 +20,7 @@ const ServiceItem = ({ service, index }: { service: typeof artistData.services[0
       initial={{ opacity: 0, y: 30 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: '-100px' }}
-      transition={{ duration: 0.6, delay: index * 0.1, ease: 'easeOut' }}
+      transition={{ duration: 0.5, delay: index * 0.15, ease: 'easeOut' }}
       className="flex flex-col items-center text-center p-4"
     >
       <motion.div
