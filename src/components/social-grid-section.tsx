@@ -7,9 +7,8 @@ import { ScrollingLogos } from './scrolling-logos';
 
 export function SocialGridSection() {
   return (
-    <section id="listen" className="bg-background py-16 md:py-20">
+    <section id="listen" className="bg-background py-12 md:py-20">
       <div className="container mx-auto px-4 md:px-6">
-
         <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -17,7 +16,7 @@ export function SocialGridSection() {
             transition={{ duration: 0.8, ease: 'easeOut' }}
             className="text-center mb-10 md:mb-12"
         >
-            <h2 className="font-headline text-4xl sm:text-5xl font-bold text-primary mb-4">
+            <h2 className="font-headline text-3xl sm:text-5xl font-bold text-primary mb-4">
                 Listen
             </h2>
             <p className="text-base md:text-lg text-muted-foreground max-w-2xl mx-auto">
@@ -27,7 +26,6 @@ export function SocialGridSection() {
         </motion.div>
         
         <ScrollingLogos items={artistData.streamingPlatforms} />
-
       </div>
     </section>
   );

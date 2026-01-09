@@ -36,12 +36,10 @@ const ServiceItem = ({ service, index }: { service: typeof artistData.services[0
   );
 };
 
-
 export function ServicesSection() {
   return (
-    <section id="services" className="bg-background relative overflow-hidden py-16 md:py-20">
+    <section id="services" className="bg-background relative overflow-hidden py-12 md:py-20">
       <div className="container mx-auto px-4 md:px-6 relative z-10">
-        {/* Section Header */}
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -49,7 +47,7 @@ export function ServicesSection() {
           transition={{ duration: 0.8, ease: 'easeOut' }}
           className="text-center mb-10 md:mb-12"
         >
-          <h2 className="font-headline text-4xl md:text-5xl font-bold text-primary">
+          <h2 className="font-headline text-3xl md:text-5xl font-bold text-primary">
             Ministry Focus
           </h2>
           <p className="text-base md:text-lg text-muted-foreground max-w-2xl mx-auto mt-4">
@@ -57,14 +55,12 @@ export function ServicesSection() {
           </p>
           <div className="w-24 h-1 bg-primary mx-auto mt-6" />
         </motion.div>
-
-        {/* Services Grid */}
+        
         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-8 md:gap-6 max-w-5xl mx-auto">
           {artistData.services.map((service, idx) => (
             <ServiceItem key={idx} service={service} index={idx} />
           ))}
         </div>
-        
       </div>
     </section>
   );

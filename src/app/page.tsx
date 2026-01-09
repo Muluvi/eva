@@ -33,6 +33,8 @@ export default function Home() {
         </ClientOnly>
         
         <HeroSection />
+        
+        <ParallaxSection imageId="eva-1" />
 
         <ClientOnly>
           <SingleVideoSection
@@ -42,26 +44,28 @@ export default function Home() {
           />
         </ClientOnly>
         
+        <ParallaxSection imageId="eva-2" />
+
         <BiographySection />
         
-        <ParallaxSection imageId="eva-2" />
+        <ParallaxSection imageId="eva-3" />
 
         <ClientOnly>
           <SocialGridSection />
         </ClientOnly>
         
-        <ParallaxSection imageId="eva-3" />
+        <ParallaxSection imageId="eva-4" />
         
         <ClientOnly>
             <ConnectSection />
         </ClientOnly>
 
-        <ParallaxSection imageId="eva-4" />
+        <ParallaxSection imageId="eva-5" />
         
         <ClientOnly>
             <FaithTestimonySection />
         </ClientOnly>
-        
+
         <ClientOnly>
             <SingleVideoSection
                 video={artistData.videos[1]}
@@ -70,25 +74,23 @@ export default function Home() {
             />
         </ClientOnly>
 
-        <ParallaxSection imageId="eva-5" />
+        <ParallaxSection imageId="eva-6" />
 
         <ClientOnly>
           <DiscographySection />
         </ClientOnly>
 
-        <ParallaxSection imageId="eva-6" />
+        <ParallaxSection imageId="eva-7" />
 
         <ClientOnly>
             <MediaFeaturesSection />
         </ClientOnly>
                 
-        <ParallaxSection imageId="eva-7" />
+        <ParallaxSection imageId="eva-8" />
 
         <ClientOnly>
           <ServicesSection />
         </ClientOnly>
-
-        <ParallaxSection imageId="eva-8" />
         
         <ClientOnly>
             <SingleVideoSection
