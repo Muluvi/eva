@@ -45,10 +45,6 @@ export default function Home() {
         <BiographySection />
         
         <ClientOnly>
-          <DiscographySection />
-        </ClientOnly>
-        
-        <ClientOnly>
           <SocialGridSection />
         </ClientOnly>
 
@@ -61,6 +57,10 @@ export default function Home() {
         </ClientOnly>
 
         <ParallaxSection imageId="eva-2" />
+        
+        <ClientOnly>
+          <DiscographySection />
+        </ClientOnly>
 
         <ClientOnly>
             <MediaFeaturesSection />
@@ -107,8 +107,6 @@ export default function Home() {
                 onPlay={() => handlePlay(currentlyPlayingVideo === artistData.videos[4].id ? null : artistData.videos[4].id)}
             />
         </ClientOnly>
-
-        <ParallaxSection imageId="eva-6" />
 
         <ClientOnly>
           <ContactSection />
