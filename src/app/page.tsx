@@ -17,6 +17,7 @@ import { ConnectSection } from '@/components/connect-section';
 import { MediaFeaturesSection } from '@/components/media-features-section';
 import { ParallaxSection } from '@/components/parallax-section';
 import { SingleVideoSection } from '@/components/single-video-section';
+import { ImpactSection } from '@/components/impact-section';
 
 export default function Home() {
   const [currentlyPlayingVideo, setCurrentlyPlayingVideo] = useState<string | null>(null);
@@ -45,6 +46,10 @@ export default function Home() {
         <ParallaxSection imageId="eva-2" />
 
         <BiographySection />
+
+        <ClientOnly>
+          <ImpactSection />
+        </ClientOnly>
         
         <ClientOnly>
             <SingleVideoSection

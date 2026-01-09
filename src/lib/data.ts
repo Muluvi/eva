@@ -17,6 +17,11 @@ export const artistData = {
         testimony: "Over the years, Eva has released several critically acclaimed albums and singles, earning her a dedicated following across the globe. Her commitment to her calling is evident in every performance, whether in a small church gathering or on a grand international stage. Eva's life and music are a testament to the enduring power of faith and the grace of God."
     },
     achievements: [],
+    youtubeStats: {
+        subscribers: 2390,
+        totalViews: 395000,
+        totalVideos: 50,
+    },
     streamingPlatforms: [
       { name: 'Spotify', url: 'https://open.spotify.com/album/2Khx0oRPE3h6VKjHN6ej0d', icon: 'Spotify' },
       { name: 'Apple Music', url: 'https://music.apple.com/us/album/beauty-for-ashes/1351878781', icon: 'Apple' },
