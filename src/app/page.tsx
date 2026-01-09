@@ -61,6 +61,14 @@ export default function Home() {
         <ClientOnly>
             <FaithTestimonySection />
         </ClientOnly>
+        
+        <ClientOnly>
+            <SingleVideoSection
+                video={artistData.videos[1]}
+                isPlaying={currentlyPlayingVideo === artistData.videos[1].id}
+                onPlay={() => handlePlay(currentlyPlayingVideo === artistData.videos[1].id ? null : artistData.videos[1].id)}
+            />
+        </ClientOnly>
 
         <ParallaxSection imageId="eva-5" />
 
@@ -75,14 +83,6 @@ export default function Home() {
         </ClientOnly>
         
         <ParallaxSection imageId="eva-7" />
-
-        <ClientOnly>
-            <SingleVideoSection
-                video={artistData.videos[1]}
-                isPlaying={currentlyPlayingVideo === artistData.videos[1].id}
-                onPlay={() => handlePlay(currentlyPlayingVideo === artistData.videos[1].id ? null : artistData.videos[1].id)}
-            />
-        </ClientOnly>
         
         <ClientOnly>
             <SingleVideoSection
