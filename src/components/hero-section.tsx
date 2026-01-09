@@ -80,7 +80,11 @@ export function HeroSection() {
               variants={titleVariants}
               initial="hidden"
               animate="visible"
-              className="font-headline text-6xl sm:text-7xl md:text-8xl font-extrabold text-white drop-shadow-[0_10px_25px_rgba(0,0,0,0.9)] tracking-tight"
+              className="font-headline text-6xl sm:text-7xl md:text-8xl font-extrabold text-white drop-shadow-[0_10px_25px_rgba(0,0,0,0.9)] tracking-tight relative overflow-hidden animate-shine"
+              style={{
+                textShadow:
+                  '0 0 5px hsl(var(--primary) / 0.5), 0 0 10px hsl(var(--primary) / 0.5), 0 0 15px hsl(var(--primary) / 0.3), 0 0 20px hsl(var(--primary) / 0.3)',
+              }}
               aria-label="EVA NYANGASI"
             >
               <div className="inline-block">

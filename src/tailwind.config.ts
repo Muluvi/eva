@@ -124,7 +124,11 @@ export default {
                 transform: 'scale(2)',
                 opacity: '0'
             }
-        }
+        },
+        'shine': {
+          'from': { backgroundPosition: '200% center' },
+          'to': { backgroundPosition: '-200% center' },
+        },
       },
       animation: {
         'accordion-down': 'accordion-down 0.2s ease-out',
@@ -132,6 +136,7 @@ export default {
         'float': 'float 4s ease-in-out infinite',
         'pulse-slow': 'pulse-slow 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
         'ping-once': 'ping-once 1s cubic-bezier(0, 0, 0.2, 1)',
+        'shine': 'shine 8s linear infinite',
       },
     },
   },
