@@ -49,13 +49,13 @@ export default function Home() {
         <ClientOnly>
           <SocialGridSection />
         </ClientOnly>
-
+        
         <ParallaxSection imageId="eva-3" />
-
+        
         <ClientOnly>
             <ConnectSection />
         </ClientOnly>
-        
+
         <ParallaxSection imageId="eva-4" />
         
         <ClientOnly>
@@ -82,14 +82,6 @@ export default function Home() {
             <MediaFeaturesSection />
         </ClientOnly>
                 
-        <ClientOnly>
-            <SingleVideoSection
-                video={artistData.videos[2]}
-                isPlaying={currentlyPlayingVideo === artistData.videos[2].id}
-                onPlay={() => handlePlay(currentlyPlayingVideo === artistData.videos[2].id ? null : artistData.videos[2].id)}
-            />
-        </ClientOnly>
-        
         <ParallaxSection imageId="eva-7" />
 
         <ClientOnly>
@@ -97,6 +89,14 @@ export default function Home() {
         </ClientOnly>
 
         <ParallaxSection imageId="eva-8" />
+        
+        <ClientOnly>
+            <SingleVideoSection
+                video={artistData.videos[2]}
+                isPlaying={currentlyPlayingVideo === artistData.videos[2].id}
+                onPlay={() => handlePlay(currentlyPlayingVideo === artistData.videos[2].id ? null : artistData.videos[2].id)}
+            />
+        </ClientOnly>
         
         <ClientOnly>
             <SingleVideoSection

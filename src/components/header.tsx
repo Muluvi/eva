@@ -92,7 +92,7 @@ export function Header() {
           transition={{ ease: 'easeOut' }}
           className="md:hidden bg-background/95 backdrop-blur-md border-t border-border shadow-2xl"
         >
-          <nav className="container mx-auto px-4 py-6 flex flex-col gap-4">
+          <nav className="container mx-auto px-4 py-4 flex flex-col gap-2">
             {navItems.map((item, index) => (
               <motion.div
                 key={item.href}
@@ -103,7 +103,7 @@ export function Header() {
                 <Link
                   href={item.href}
                   onClick={() => setMobileMenuOpen(false)}
-                  className="text-lg font-medium text-foreground/80 hover:text-primary transition-colors py-2 text-center rounded-md hover:bg-secondary block"
+                  className="text-base font-medium text-foreground/80 hover:text-primary transition-colors py-2 text-center rounded-md hover:bg-secondary block"
                 >
                   {item.label}
                 </Link>

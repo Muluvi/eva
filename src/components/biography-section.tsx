@@ -27,7 +27,7 @@ const itemVariants = {
 
 export function BiographySection() {
   return (
-    <section id="biography" className="relative overflow-hidden bg-background py-12 md:py-20">
+    <section id="biography" className="relative overflow-hidden bg-background py-16 md:py-20">
       <div className="container mx-auto px-4 md:px-6 relative z-10">
         
         {/* Section Header */}
@@ -80,7 +80,7 @@ export function BiographySection() {
         >
           <Quote className="absolute top-4 left-4 w-6 h-6 md:w-8 md:h-8 text-primary/30" />
           <Quote className="absolute bottom-4 right-4 w-6 h-6 md:w-8 md:h-8 text-primary/30" />
-          <p className="text-xl md:text-2xl font-medium text-foreground italic leading-relaxed">
+          <p className="text-lg md:text-xl font-medium text-foreground italic leading-relaxed">
             "{artistData.biography.quote}"
           </p>
         </motion.div>

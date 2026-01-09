@@ -7,7 +7,7 @@ import { artistData } from '@/lib/data';
 
 export function ContactSection() {
   return (
-    <section id="contact" className="relative w-full bg-background py-12 md:py-20">
+    <section id="contact" className="relative w-full bg-background py-16 md:py-20">
       <div className="container mx-auto px-4 md:px-6">
         <motion.div
             initial={{ opacity: 0, y: 50 }}
@@ -17,7 +17,7 @@ export function ContactSection() {
             className="p-8 md:p-12 max-w-2xl mx-auto text-center"
         >
             <div className="relative z-10 space-y-4">
-                <h3 className="font-headline text-3xl font-bold text-primary">
+                <h3 className="font-headline text-3xl md:text-4xl font-bold text-primary">
                     Contact & Management
                 </h3>
 

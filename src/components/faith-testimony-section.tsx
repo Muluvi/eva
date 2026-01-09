@@ -28,7 +28,7 @@ const itemVariants = {
 
 export function FaithTestimonySection() {
   return (
-    <section id="testimony" className="bg-background py-12 md:py-20">
+    <section id="testimony" className="bg-background py-16 md:py-20">
         <motion.div
             variants={containerVariants}
             initial="hidden"
@@ -37,7 +37,7 @@ export function FaithTestimonySection() {
             className="container mx-auto px-4 md:px-6 max-w-3xl text-center"
         >
             <motion.div variants={itemVariants} className="mb-8">
-                <BookOpenCheck className="w-16 h-16 text-primary mx-auto" />
+                <BookOpenCheck className="w-12 h-12 md:w-16 md:h-16 text-primary mx-auto" />
             </motion.div>
             <motion.h2
                 variants={itemVariants}

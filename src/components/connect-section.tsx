@@ -7,7 +7,7 @@ import { ScrollingLogos } from './scrolling-logos';
 
 export function ConnectSection() {
   return (
-    <section id="connect" className="bg-background py-12 md:py-20">
+    <section id="connect" className="bg-background py-16 md:py-20">
       <div className="container mx-auto px-4 md:px-6">
 
         <motion.div

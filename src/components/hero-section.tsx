@@ -73,14 +73,14 @@ export function HeroSection() {
       <div className="absolute inset-0 bg-gradient-to-r from-black/30 via-transparent to-black/30" />
 
       {/* Content */}
-      <div className="absolute inset-0 flex items-end justify-center text-center pb-24 md:pb-28">
+      <div className="absolute inset-0 flex items-end justify-center text-center pb-20 md:pb-28">
         <div className="container mx-auto px-4">
             {/* Main Title */}
             <motion.h1
               variants={titleVariants}
               initial="hidden"
               animate="visible"
-              className="font-headline text-5xl sm:text-7xl md:text-8xl font-extrabold text-white drop-shadow-[0_10px_25px_rgba(0,0,0,0.9)] tracking-tight"
+              className="font-headline text-6xl sm:text-7xl md:text-8xl font-extrabold text-white drop-shadow-[0_10px_25px_rgba(0,0,0,0.9)] tracking-tight"
               aria-label="EVA NYANGASI"
             >
               <div className="inline-block">
