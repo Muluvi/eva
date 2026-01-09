@@ -31,7 +31,7 @@ export function ScrollingLogos({ items }: ScrollingLogosProps) {
   const extendedItems = [...items, ...items];
 
   return (
-    <div className="relative w-full overflow-hidden py-4 group">
+    <div className="relative w-full py-4 group px-4">
         <motion.div
             className="flex items-center whitespace-nowrap group-hover:[animation-play-state:paused]"
             variants={marqueeVariants}
@@ -45,10 +45,10 @@ export function ScrollingLogos({ items }: ScrollingLogosProps) {
                         key={`${item.name}-${index}`}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="flex-shrink-0 mx-8 flex items-center justify-center transition-all duration-300 transform"
+                        className="flex-shrink-0 mx-10 flex items-center justify-center transition-all duration-300 transform"
                         aria-label={item.name}
                     >
-                        <Icon className="w-auto h-12 object-contain drop-shadow-xl transition-all duration-300 hover:scale-110 hover:drop-shadow-[0_0_15px_hsl(var(--primary))]" />
+                        <Icon className="w-auto h-14 object-contain drop-shadow-xl transition-all duration-300 hover:scale-110 hover:drop-shadow-[0_0_15px_hsl(var(--primary))]" />
                     </a>
                 );
             })}
@@ -56,3 +56,4 @@ export function ScrollingLogos({ items }: ScrollingLogosProps) {
     </div>
   );
 }
+
