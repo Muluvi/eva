@@ -5,6 +5,7 @@ import { motion, useInView, useMotionValue, useSpring, animate } from 'framer-mo
 import { useEffect, useRef } from 'react';
 import { artistData } from '@/lib/data';
 import { Icons } from './icons';
+import { Separator } from './ui/separator';
 
 const AnimatedCounter = ({ value }: { value: number }) => {
     const count = useMotionValue(0);
@@ -49,7 +50,7 @@ const StatItem = ({ label, value, index }: {label: string, value: number, index:
 
     return (
         <motion.div variants={itemVariants} className="text-center">
-            <h3 className="font-headline text-4xl font-bold text-foreground">
+            <h3 className="font-headline text-3xl md:text-4xl font-bold text-foreground">
                 <AnimatedCounter value={value} />+
             </h3>
             <p className="text-sm text-muted-foreground uppercase tracking-widest mt-1">
@@ -60,10 +61,13 @@ const StatItem = ({ label, value, index }: {label: string, value: number, index:
 };
 
 export function ImpactSection() {
-    const stats = [
+    const youtubeStats = [
         { label: 'Subscribers', value: artistData.youtubeStats.subscribers },
         { label: 'Total Views', value: artistData.youtubeStats.totalViews },
-        { label: 'Videos', value: artistData.youtubeStats.totalVideos },
+    ];
+    const spotifyStats = [
+        { label: 'Monthly Listeners', value: artistData.spotifyStats.monthlyListeners },
+        { label: 'Followers', value: artistData.spotifyStats.followers },
     ];
     
     const containerRef = useRef<HTMLDivElement>(null);
@@ -86,18 +90,41 @@ export function ImpactSection() {
                 initial="hidden"
                 animate={inView ? "visible" : "hidden"}
                 variants={containerVariants}
-                className="container mx-auto px-4 md:px-6 flex flex-col items-center gap-6"
+                className="container mx-auto px-4 md:px-6"
             >
-                <motion.div variants={logoVariants}>
-                    <a href="https://youtube.com/@evanyangasimusic" target="_blank" rel="noopener noreferrer">
-                        <Icons.Youtube className="h-10 w-auto" />
-                    </a>
-                </motion.div>
-                
-                <div className="flex flex-col items-center gap-6">
-                    {stats.map((stat, index) => (
-                        <StatItem key={stat.label} {...stat} index={index + 1} />
-                    ))}
+                <div className="flex flex-col md:flex-row items-center justify-center gap-8 md:gap-12">
+                    {/* YouTube Stats */}
+                    <div className="flex flex-col items-center gap-4">
+                        <motion.div variants={logoVariants}>
+                            <a href="https://youtube.com/@evanyangasimusic" target="_blank" rel="noopener noreferrer">
+                                <Icons.Youtube className="h-8 w-auto" />
+                            </a>
+                        </motion.div>
+                        
+                        <div className="flex flex-col items-center gap-4">
+                            {youtubeStats.map((stat, index) => (
+                                <StatItem key={stat.label} {...stat} index={index} />
+                            ))}
+                        </div>
+                    </div>
+
+                    <Separator orientation="vertical" className="h-24 hidden md:block" />
+                    <Separator orientation="horizontal" className="w-24 md:hidden" />
+
+                    {/* Spotify Stats */}
+                    <div className="flex flex-col items-center gap-4">
+                        <motion.div variants={logoVariants}>
+                            <a href={artistData.streamingPlatforms.find(p => p.name === 'Spotify')?.url} target="_blank" rel="noopener noreferrer">
+                                <Icons.Spotify className="h-8 w-auto" />
+                            </a>
+                        </motion.div>
+                        
+                        <div className="flex flex-col items-center gap-4">
+                            {spotifyStats.map((stat, index) => (
+                                <StatItem key={stat.label} {...stat} index={index + youtubeStats.length} />
+                            ))}
+                        </div>
+                    </div>
                 </div>
             </motion.div>
         </section>

@@ -22,6 +22,10 @@ export const artistData = {
         totalViews: 395000,
         totalVideos: 50,
     },
+    spotifyStats: {
+        monthlyListeners: 15000,
+        followers: 5000,
+    },
     streamingPlatforms: [
       { name: 'Spotify', url: 'https://open.spotify.com/album/2Khx0oRPE3h6VKjHN6ej0d', icon: 'Spotify' },
       { name: 'Apple Music', url: 'https://music.apple.com/us/album/beauty-for-ashes/1351878781', icon: 'Apple' },
