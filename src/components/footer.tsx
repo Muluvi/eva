@@ -14,7 +14,7 @@ export function Footer() {
       <div className="container mx-auto px-4 md:px-6 relative z-10 flex flex-col items-center">
         {/* Social Icons */}
         <div className="flex items-center gap-6 mb-8">
-            {socialPlatforms.map((platform) => {
+            {socialPlatforms.map((platform, index) => {
                 const Icon = Icons[platform.icon as IconName];
                 return (
                     <motion.a
@@ -25,10 +25,11 @@ export function Footer() {
                         whileHover={{ scale: 1.2, y: -5 }}
                         whileTap={{ scale: 0.95 }}
                         transition={{ type: 'spring', stiffness: 300 }}
-                        className="transform transition-transform group relative"
+                        className="transform transition-transform group relative animate-float"
+                        style={{ animationDelay: `${index * 0.2}s` }}
                         aria-label={`Follow on ${platform.name}`}
                     >
-                        <Icon className="h-7 w-auto text-foreground drop-shadow-lg transition-all duration-300" />
+                        <Icon className="h-7 w-auto text-foreground drop-shadow-lg transition-all duration-300 group-hover:drop-shadow-[0_0_15px_hsl(var(--primary))]" />
                         <span className="absolute -inset-2 rounded-full bg-primary/50 opacity-0 group-hover:animate-ping-once" />
                     </motion.a>
                 );
