@@ -1,14 +1,11 @@
 
 "use client";
 
-import { useState, useEffect } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
-import { getHeroImages } from '@/lib/placeholder-images';
+import { motion } from 'framer-motion';
+import { getPlaceholderImage } from '@/lib/placeholder-images';
 import Image from 'next/image';
 
-const heroImages = getHeroImages();
-const IMAGE_INTERVAL = 5000; // 5 seconds
-const TRANSITION_DURATION = 1.5;
+const heroImage = getPlaceholderImage('hero-1');
 
 const titleWords = ["EVA", "NYANGASI"];
 
@@ -52,46 +49,24 @@ const subtitleVariants = {
 };
 
 export function HeroSection() {
-  const [currentImage, setCurrentImage] = useState(0);
 
-  useEffect(() => {
-    if (heroImages.length <= 1) return;
-    const interval = setInterval(() => {
-      setCurrentImage((prev) => (prev + 1) % heroImages.length);
-    }, IMAGE_INTERVAL);
-    return () => clearInterval(interval);
-  }, [heroImages.length]);
+  if (!heroImage) return null;
 
   return (
     <section id="hero" className="relative h-screen overflow-hidden bg-black">
-      {/* Background Images */}
-      <AnimatePresence initial={false}>
-        <motion.div
-          key={currentImage}
-          initial={{ opacity: 0, scale: 1.15 }}
-          animate={{
-            opacity: 1,
-            scale: 1,
-            transition: { duration: TRANSITION_DURATION, ease: 'easeIn' },
-          }}
-          exit={{ 
-            opacity: 0,
-            transition: { duration: TRANSITION_DURATION, ease: 'easeOut' }
-          }}
-          className="absolute inset-0"
-        >
+      {/* Background Image */}
+      <div className="absolute inset-0">
           <Image
-            src={heroImages[currentImage].imageUrl}
-            alt={heroImages[currentImage].description}
-            data-ai-hint={heroImages[currentImage].imageHint}
+            src={heroImage.imageUrl}
+            alt={heroImage.description}
+            data-ai-hint={heroImage.imageHint}
             fill
             className="object-cover"
-            priority={currentImage === 0}
+            priority
             quality={100}
             sizes="100vw"
           />
-        </motion.div>
-      </AnimatePresence>
+      </div>
 
       {/* Gradient Overlays */}
       <div className="absolute inset-0 bg-gradient-to-t from-black via-black/60 to-transparent" />
