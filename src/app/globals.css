@@ -70,3 +70,9 @@
     @apply bg-background text-foreground font-sans;
   }
 }
+
+@layer utilities {
+  .text-gradient {
+    @apply bg-clip-text text-transparent;
+  }
+}

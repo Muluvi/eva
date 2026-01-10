@@ -1,12 +1,12 @@
 
 "use client";
 
-import { motion, useInView, useMotionValue, useSpring, animate, useTransform, MotionValue } from 'framer-motion';
+import { motion, useInView, useMotionValue, useSpring, animate } from 'framer-motion';
 import { useEffect, useRef } from 'react';
 import { artistData } from '@/lib/data';
-import { Icons } from './icons';
+import { Icons, IconName } from './icons';
 
-const AnimatedCounter = ({ value, label }: { value: number, label: string }) => {
+const AnimatedCounter = ({ to }: { to: number }) => {
     const count = useMotionValue(0);
     const animatedCount = useSpring(count, { damping: 50, stiffness: 400 });
     const ref = useRef<HTMLSpanElement>(null);
@@ -14,189 +14,165 @@ const AnimatedCounter = ({ value, label }: { value: number, label: string }) => 
 
     useEffect(() => {
         if (inView) {
-            animate(count, value, { duration: 2, ease: "easeOut" });
+            animate(count, to, { duration: 2.5, ease: "easeOut" });
         }
-    }, [inView, count, value]);
-
+    }, [inView, count, to]);
+    
     useEffect(() => {
         const unsubscribe = animatedCount.on("change", (latest) => {
             if (ref.current) {
-                ref.current.textContent = new Intl.NumberFormat('en-US', {
-                    notation: 'compact',
-                    compactDisplay: 'short'
-                }).format(latest.toFixed(0));
+                ref.current.textContent = new Intl.NumberFormat('en-US').format(latest.toFixed(0));
             }
         });
         return unsubscribe;
     }, [animatedCount]);
 
-    return (
-        <p className="text-4xl font-black text-transparent bg-clip-text bg-gradient-to-r from-white to-gray-400"
-            style={{
-                textShadow: '0 2px 4px rgba(255,255,255,0.1), 0 4px 8px rgba(0,0,0,0.8)'
-            }}
-        >
-          <span ref={ref} />
-        </p>
-    );
+    return <span ref={ref} />;
 };
 
-const StatCard = ({ 
-    icon: Icon, 
-    value, 
-    label, 
-    secondaryStat,
-    color,
-    url,
-    index
-}: {
-    icon: React.ElementType,
-    value: number,
-    label: string,
-    secondaryStat: string,
-    color: string,
-    url: string,
-    index: number
-}) => {
-    const ref = useRef<HTMLDivElement>(null);
-    const mouseX = useMotionValue(0);
-    const mouseY = useMotionValue(0);
+const PlusCounter = ({ to }: { to: number }) => {
+    const ref = useRef<HTMLSpanElement>(null);
+    const count = useMotionValue(0);
+    const animatedCount = useSpring(count, { damping: 50, stiffness: 400 });
+    const inView = useInView(ref, { once: true, margin: "-50px" });
+    
+    useEffect(() => {
+        if (inView) {
+            animate(count, to, { duration: 2.5, ease: "easeOut" });
+        }
+    }, [inView, count, to]);
 
-    const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
-        if (!ref.current) return;
-        const { left, top, width, height } = ref.current.getBoundingClientRect();
-        mouseX.set(e.clientX - left - width / 2);
-        mouseY.set(e.clientY - top - height / 2);
-    };
+    useEffect(() => {
+        const unsubscribe = animatedCount.on("change", (latest) => {
+            if (ref.current) {
+                ref.current.textContent = `${new Intl.NumberFormat('en-US').format(latest.toFixed(0))}+`;
+            }
+        });
+        return unsubscribe;
+    }, [animatedCount]);
 
-    const rotateX = useTransform(mouseY, [-62, 62], [10, -10]);
-    const rotateY = useTransform(mouseX, [-77, 77], [-10, 10]);
+    return <span ref={ref} />;
+};
 
-    const cardVariants = {
-        hidden: { opacity: 0, y: 20 },
-        visible: { 
-            opacity: 1, 
-            y: 0,
-            transition: { 
-                duration: 0.5, 
-                delay: index * 0.15,
-                ease: 'easeOut'
-            } 
+const StatRow = ({ platform, index }: { platform: typeof artistData.socialStats[0], index: number }) => {
+    const Icon = Icons[platform.icon as IconName];
+    
+    const rowVariants = {
+        hidden: { opacity: 0, x: -20 },
+        visible: {
+            opacity: 1,
+            x: 0,
+            transition: {
+                duration: 0.6,
+                delay: 0.2 + index * 0.15,
+                ease: "easeOut"
+            }
         }
     };
 
     return (
-        <motion.div
-            ref={ref}
-            variants={cardVariants}
-            style={{ rotateX, rotateY, perspective: '1000px' }}
-            onMouseMove={handleMouseMove}
-            onMouseLeave={() => {
-                mouseX.set(0);
-                mouseY.set(0);
-            }}
-            whileHover={{ scale: 1.05 }}
-            whileTap={{ scale: 0.98 }}
-            className="relative w-[155px] h-[125px] rounded-2xl p-4 flex flex-col items-center justify-center text-center overflow-hidden"
+        <motion.a
+            href={platform.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            variants={rowVariants}
+            className="relative flex flex-col py-6 cursor-pointer group"
+            aria-label={`Visit Eva Nyangasi on ${platform.name}`}
         >
-            {/* Animated Gradient Border */}
-            <div className="absolute inset-0 z-0 animate-gradient-border" style={{'--border-color-1': `${color}80`, '--border-color-2': `${color}40`} as React.CSSProperties}></div>
-
-            {/* Radial Background */}
-            <div className="absolute inset-px bg-gradient-to-br from-[#1a1a1a] to-[#0a0a0a] rounded-2xl" />
-
-            <div className="relative z-10 flex flex-col items-center justify-center">
+            <div className="flex items-center gap-4">
                 <motion.div
-                    animate={{ translateY: [0, -5, 0] }}
-                    transition={{ duration: 3, ease: 'easeInOut', repeat: Infinity, delay: index * 0.5 }}
+                    className="relative"
+                    animate={{ translateY: [0, -8, 0] }}
+                    transition={{
+                        duration: 3 + index * 0.2,
+                        ease: 'easeInOut',
+                        repeat: Infinity
+                    }}
                 >
                     <Icon 
-                        className="h-[55px] w-auto animate-pulse-glow"
-                        style={{'--glow-color': `${color}99`} as React.CSSProperties}
+                        className="w-14 h-auto"
+                        style={{ filter: `drop-shadow(0 0 20px ${platform.color}B3)` }}
                     />
                 </motion.div>
-
-                <div className="mt-3 leading-none">
-                    <AnimatedCounter value={value} label={label}/>
-                    <p className="text-[10px] uppercase text-gray-400 tracking-widest -mt-1">{label}</p>
+                <div>
+                    <h3
+                        className="text-xs font-bold uppercase tracking-widest"
+                        style={{ color: platform.color }}
+                    >
+                        {platform.name}
+                    </h3>
+                    {platform.username && <p className="text-[9px] text-gray-400 -mt-1">{platform.username}</p>}
                 </div>
             </div>
-        </motion.div>
+
+            <div className="mt-2">
+                <p 
+                    className="text-7xl font-black text-white leading-none tracking-tighter"
+                    style={{
+                        textShadow: `0 2px 4px rgba(0,0,0,0.9), 0 4px 12px rgba(0,0,0,0.7), 0 0 40px ${platform.color}80`
+                    }}
+                >
+                    {platform.stat.endsWith('+') ? (
+                        <PlusCounter to={parseInt(platform.stat.replace(/[,+]/g, ''))} />
+                    ) : (
+                        <AnimatedCounter to={parseInt(platform.stat.replace(/[,]/g, ''))} />
+                    )}
+                </p>
+                <p className="text-xs text-gray-400 lowercase mt-1">{platform.label}</p>
+            </div>
+            
+            <div className="absolute top-6 right-0 text-right">
+                <p className="text-xs text-gray-500 font-medium">{platform.secondaryStat}</p>
+            </div>
+
+            <div className="absolute bottom-6 right-0 text-right">
+                 {platform.tertiaryStat && <p className="text-[11px] text-gray-600">{platform.tertiaryStat}</p>}
+            </div>
+
+        </motion.a>
     );
 };
+
 
 export function ImpactSection() {
     const containerRef = useRef<HTMLDivElement>(null);
-    const inView = useInView(containerRef, { once: true, margin: "-100px" });
+    const inView = useInView(containerRef, { once: true, amount: 0.3 });
 
-    const stats = [
-        {
-            platform: "YouTube",
-            icon: Icons.Youtube,
-            value: artistData.youtubeStats.subscribers,
-            label: "Subscribers",
-            secondaryStat: `${artistData.youtubeStats.viewsLabel} views`,
-            color: '#FF0000',
-            url: 'https://youtube.com/@evanyangasimusic'
-        },
-        {
-            platform: "YouTube",
-            icon: Icons.Youtube,
-            value: artistData.youtubeStats.totalViews,
-            label: "Views",
-            secondaryStat: `${artistData.youtubeStats.subscribersLabel} subs`,
-            color: '#FF0000',
-            url: 'https://youtube.com/@evanyangasimusic'
-        },
-        {
-            platform: "Spotify",
-            icon: Icons.Spotify,
-            value: artistData.spotifyStats.monthlyListeners,
-            label: "Monthly Listeners",
-            secondaryStat: `${artistData.spotifyStats.followersLabel} followers`,
-            color: '#1DB954',
-            url: artistData.streamingPlatforms.find(p => p.name === 'Spotify')?.url
-        },
-        {
-            platform: "Spotify",
-            icon: Icons.Spotify,
-            value: artistData.spotifyStats.followers,
-            label: "Followers",
-            secondaryStat: `${artistData.spotifyStats.listenersLabel} listeners`,
-            color: '#1DB954',
-            url: artistData.streamingPlatforms.find(p => p.name === 'Spotify')?.url
+    const containerVariants = {
+        hidden: { opacity: 0, y: 30 },
+        visible: {
+            opacity: 1,
+            y: 0,
+            transition: {
+                duration: 0.8,
+                ease: "easeOut"
+            }
         }
-    ];
-
+    };
+    
     return (
-        <section id="impact" className="py-12 md:py-16 bg-black">
+        <section id="social-reach" className="bg-black py-8">
             <motion.div
                 ref={containerRef}
+                variants={containerVariants}
                 initial="hidden"
                 animate={inView ? "visible" : "hidden"}
-                className="container mx-auto px-4 md:px-6 flex flex-col items-center"
+                className="mx-auto max-w-lg bg-gradient-to-b from-[#0a0a0a] to-[#000000] rounded-2xl shadow-2xl shadow-primary/10 px-5"
             >
-                <motion.h2 
-                    initial={{ opacity: 0, y: -20 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.5, delay: 0.2 }}
-                    className="text-xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-purple-400 via-pink-500 to-red-500 mb-8"
-                >
-                    SOCIAL STATS
-                </motion.h2>
+                <div className="text-center py-8">
+                    <h2 className="text-2xl font-bold tracking-wider text-gradient bg-gradient-to-r from-purple-400 via-pink-500 to-red-500" style={{textShadow: '0 0 30px rgba(102, 126, 234, 0.5)'}}>
+                        SOCIAL REACH
+                    </h2>
+                </div>
 
-                <div className="grid grid-cols-2 gap-4 max-w-[328px] mx-auto">
-                    {stats.map((stat, index) => (
-                        <StatCard 
-                            key={stat.label}
-                            icon={stat.icon}
-                            value={stat.value}
-                            label={stat.label}
-                            secondaryStat={stat.secondaryStat}
-                            color={stat.color}
-                            url={stat.url || '#'}
-                            index={index}
-                        />
+                <div className="flex flex-col">
+                    {artistData.socialStats.map((platform, index) => (
+                        <div key={platform.name}>
+                            <StatRow platform={platform} index={index} />
+                            {index < artistData.socialStats.length - 1 && (
+                                <div className="h-px bg-gradient-to-r from-transparent via-white/10 to-transparent" />
+                            )}
+                        </div>
                     ))}
                 </div>
             </motion.div>

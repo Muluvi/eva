@@ -17,19 +17,47 @@ export const artistData = {
         testimony: "Over the years, Eva has released several critically acclaimed albums and singles, earning her a dedicated following across the globe. Her commitment to her calling is evident in every performance, whether in a small church gathering or on a grand international stage. Eva's life and music are a testament to the enduring power of faith and the grace of God."
     },
     achievements: [],
-    youtubeStats: {
-        subscribers: 2400,
-        totalViews: 395000,
-        totalVideos: 50,
-        subscribersLabel: "2.4K",
-        viewsLabel: "395K+",
-    },
-    spotifyStats: {
-        monthlyListeners: 15000,
-        followers: 5000,
-        listenersLabel: "15K+",
-        followersLabel: "5K+",
-    },
+    socialStats: [
+        {
+            name: 'YouTube',
+            icon: 'Youtube' as IconName,
+            stat: '2390',
+            label: 'subscribers',
+            secondaryStat: '395,000 views',
+            color: '#FF0000',
+            url: 'https://youtube.com/@evanyangasimusic'
+        },
+        {
+            name: 'Spotify',
+            icon: 'Spotify' as IconName,
+            stat: '15000+',
+            label: 'monthly listeners',
+            secondaryStat: '5,000 followers',
+            color: '#1DB954',
+            url: 'https://open.spotify.com/artist/YOUR_ARTIST_ID' // Replace with actual Spotify artist URL
+        },
+        {
+            name: 'Instagram',
+            icon: 'Instagram' as IconName,
+            username: '@evanyangasimusic',
+            stat: '91',
+            label: 'followers',
+            secondaryStat: '362 posts',
+            tertiaryStat: '198 following',
+            color: '#E1306C',
+            url: 'https://instagram.com/evanyangasimusic'
+        },
+        {
+            name: 'Facebook',
+            icon: 'Facebook' as IconName,
+            stat: '4500',
+            label: 'friends',
+            secondaryStat: '3,500 posts',
+            tertiaryStat: '4 mutual',
+            color: '#1877F2',
+            url: 'https://facebook.com/evanyangasimusic'
+        },
+    ],
     streamingPlatforms: [
       { name: 'Spotify', url: 'https://open.spotify.com/album/2Khx0oRPE3h6VKjHN6ej0d', icon: 'Spotify' },
       { name: 'Apple Music', url: 'https://music.apple.com/us/album/beauty-for-ashes/1351878781', icon: 'Apple' },
