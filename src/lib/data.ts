@@ -18,13 +18,17 @@ export const artistData = {
     },
     achievements: [],
     youtubeStats: {
-        subscribers: 2390,
+        subscribers: 2400,
         totalViews: 395000,
         totalVideos: 50,
+        subscribersLabel: "2.4K",
+        viewsLabel: "395K+",
     },
     spotifyStats: {
         monthlyListeners: 15000,
         followers: 5000,
+        listenersLabel: "15K+",
+        followersLabel: "5K+",
     },
     streamingPlatforms: [
       { name: 'Spotify', url: 'https://open.spotify.com/album/2Khx0oRPE3h6VKjHN6ej0d', icon: 'Spotify' },

@@ -129,6 +129,22 @@ export default {
           'from': { backgroundPosition: '200% center' },
           'to': { backgroundPosition: '-200% center' },
         },
+        'gradient-border': {
+            '0%, 100%': {
+              'background-position': '0% 50%',
+            },
+            '50%': {
+              'background-position': '100% 50%',
+            },
+        },
+        'pulse-glow': {
+            '0%, 100%': {
+                filter: 'drop-shadow(0 0 10px var(--glow-color))',
+            },
+            '50%': {
+                filter: 'drop-shadow(0 0 20px var(--glow-color))',
+            },
+        },
       },
       animation: {
         'accordion-down': 'accordion-down 0.2s ease-out',
@@ -137,6 +153,8 @@ export default {
         'pulse-slow': 'pulse-slow 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
         'ping-once': 'ping-once 1s cubic-bezier(0, 0, 0.2, 1)',
         'shine': 'shine 8s linear infinite',
+        'gradient-border': 'gradient-border 3s ease-in-out infinite',
+        'pulse-glow': 'pulse-glow 2s ease-in-out infinite',
       },
     },
   },
