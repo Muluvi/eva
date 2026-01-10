@@ -47,7 +47,7 @@ export function ScrollingLogos({ items, size = 'default' }: ScrollingLogosProps)
                       key={`${item.name}-${index}`}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="flex-shrink-0 mx-4 md:mx-8 flex items-center justify-center transition-all duration-300 transform group"
+                      className="flex-shrink-0 mx-6 md:mx-10 flex items-center justify-center transition-all duration-300 transform group"
                       aria-label={item.name}
                   >
                       <Icon className={cn(
@@ -58,8 +58,8 @@ export function ScrollingLogos({ items, size = 'default' }: ScrollingLogosProps)
               );
           })}
       </motion.div>
-      <div className="absolute top-0 bottom-0 left-0 w-12 bg-gradient-to-r from-background to-transparent" />
-      <div className="absolute top-0 bottom-0 right-0 w-12 bg-gradient-to-l from-background to-transparent" />
+      <div className="absolute top-0 bottom-0 left-0 w-24 bg-gradient-to-r from-background to-transparent" />
+      <div className="absolute top-0 bottom-0 right-0 w-24 bg-gradient-to-l from-background to-transparent" />
     </div>
   );
 }
