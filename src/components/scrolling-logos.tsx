@@ -52,12 +52,14 @@ export function ScrollingLogos({ items, size = 'default' }: ScrollingLogosProps)
                   >
                       <Icon className={cn(
                         "w-auto h-auto object-contain drop-shadow-xl transition-all duration-300 group-hover:scale-110 group-hover:drop-shadow-[0_0_15px_hsl(var(--primary))]",
-                        size === 'small' ? 'max-h-12 max-w-32' : 'max-h-16 max-w-48'
+                        size === 'small' ? 'max-h-10 max-w-28' : 'max-h-12 max-w-40'
                       )} />
                   </a>
               );
           })}
       </motion.div>
+      <div className="absolute top-0 bottom-0 left-0 w-8 bg-gradient-to-r from-background to-transparent" />
+      <div className="absolute top-0 bottom-0 right-0 w-8 bg-gradient-to-l from-background to-transparent" />
     </div>
   );
 }
