@@ -4,6 +4,7 @@
 import { motion } from 'framer-motion';
 import { Icons, IconName } from './icons';
 import React from 'react';
+import { cn } from '@/lib/utils';
 
 type ScrollingLogosProps = {
   items: {
@@ -11,6 +12,7 @@ type ScrollingLogosProps = {
     url: string;
     icon: string;
   }[];
+  size?: 'small' | 'default';
 };
 
 const marqueeVariants = {
@@ -27,7 +29,7 @@ const marqueeVariants = {
   },
 };
 
-export function ScrollingLogos({ items }: ScrollingLogosProps) {
+export function ScrollingLogos({ items, size = 'default' }: ScrollingLogosProps) {
   const extendedItems = [...items, ...items];
 
   return (
@@ -48,7 +50,10 @@ export function ScrollingLogos({ items }: ScrollingLogosProps) {
                       className="flex-shrink-0 mx-6 md:mx-10 flex items-center justify-center transition-all duration-300 transform group"
                       aria-label={item.name}
                   >
-                      <Icon className="w-auto h-auto object-contain drop-shadow-xl transition-all duration-300 group-hover:scale-110 group-hover:drop-shadow-[0_0_15px_hsl(var(--primary))]" />
+                      <Icon className={cn(
+                        "w-auto h-auto object-contain drop-shadow-xl transition-all duration-300 group-hover:scale-110 group-hover:drop-shadow-[0_0_15px_hsl(var(--primary))]",
+                        size === 'small' ? 'max-h-12 max-w-32' : 'max-h-16 max-w-48'
+                      )} />
                   </a>
               );
           })}

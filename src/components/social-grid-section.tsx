@@ -25,7 +25,7 @@ export function SocialGridSection() {
             <div className="w-24 h-1 bg-primary mx-auto mt-6" />
         </motion.div>
         
-        <ScrollingLogos items={artistData.streamingPlatforms} />
+        <ScrollingLogos items={artistData.streamingPlatforms} size="small" />
       </div>
     </section>
   );

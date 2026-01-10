@@ -25,7 +25,7 @@ export function ConnectSection() {
             <div className="w-24 h-1 bg-primary mx-auto mt-6" />
         </motion.div>
         
-        <ScrollingLogos items={artistData.socialMedia} />
+        <ScrollingLogos items={artistData.socialMedia} size="small" />
       </div>
     </section>
   );

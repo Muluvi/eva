@@ -43,13 +43,9 @@ export default function Home() {
           />
         </ClientOnly>
 
-        <ClientOnly>
-          <ImpactSection />
-        </ClientOnly>
-        
-        <ParallaxSection imageId="eva-2" />
-
         <BiographySection />
+
+        <ParallaxSection imageId="eva-2" />
 
         <ClientOnly>
             <SingleVideoSection
@@ -58,24 +54,12 @@ export default function Home() {
                 onPlay={() => handlePlay(currentlyPlayingVideo === artistData.videos[2].id ? null : artistData.videos[2].id)}
             />
         </ClientOnly>
-
+        
+        <ClientOnly>
+          <ImpactSection />
+        </ClientOnly>
+        
         <ParallaxSection imageId="eva-3" />
-
-        <ClientOnly>
-          <SocialGridSection />
-        </ClientOnly>
-        
-        <ParallaxSection imageId="eva-4" />
-        
-        <ClientOnly>
-            <ConnectSection />
-        </ClientOnly>
-
-        <ParallaxSection imageId="eva-5" />
-        
-        <ClientOnly>
-            <FaithTestimonySection />
-        </ClientOnly>
 
         <ClientOnly>
             <SingleVideoSection
@@ -85,15 +69,11 @@ export default function Home() {
             />
         </ClientOnly>
 
-        <ParallaxSection imageId="eva-6" />
-
         <ClientOnly>
-          <DiscographySection />
+          <SocialGridSection />
         </ClientOnly>
-
-        <ClientOnly>
-            <MediaFeaturesSection />
-        </ClientOnly>
+        
+        <ParallaxSection imageId="eva-4" />
         
         <ClientOnly>
             <SingleVideoSection
@@ -105,9 +85,11 @@ export default function Home() {
         </ClientOnly>
 
         <ClientOnly>
-          <ServicesSection />
+            <ConnectSection />
         </ClientOnly>
-        
+
+        <ParallaxSection imageId="eva-5" />
+
         <ClientOnly>
             <SingleVideoSection
                 video={artistData.videos[4]}
@@ -115,7 +97,25 @@ export default function Home() {
                 onPlay={() => handlePlay(currentlyPlayingVideo === artistData.videos[4].id ? null : artistData.videos[4].id)}
             />
         </ClientOnly>
+        
+        <ClientOnly>
+            <FaithTestimonySection />
+        </ClientOnly>
+        
+        <ParallaxSection imageId="eva-6" />
 
+        <ClientOnly>
+          <DiscographySection />
+        </ClientOnly>
+
+        <ClientOnly>
+            <MediaFeaturesSection />
+        </ClientOnly>
+
+        <ClientOnly>
+          <ServicesSection />
+        </ClientOnly>
+        
         <ClientOnly>
           <ContactSection />
         </ClientOnly>

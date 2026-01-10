@@ -53,7 +53,7 @@ export function MediaFeaturesSection() {
                 </motion.div>
             </div>
             
-            <ScrollingLogos items={featuredOn} />
+            <ScrollingLogos items={featuredOn} size="small" />
         </section>
     );
 }

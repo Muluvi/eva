@@ -25,11 +25,11 @@ export function Footer() {
                         whileHover={{ scale: 1.2, y: -5 }}
                         whileTap={{ scale: 0.95 }}
                         transition={{ type: 'spring', stiffness: 300 }}
-                        className="transform transition-transform group relative animate-float"
+                        className="transform transition-transform group relative animate-float h-10 w-auto flex items-center"
                         style={{ animationDelay: `${index * 0.2}s` }}
                         aria-label={`Follow on ${platform.name}`}
                     >
-                        <Icon className="h-7 w-auto text-foreground drop-shadow-lg transition-all duration-300 group-hover:drop-shadow-[0_0_15px_hsl(var(--primary))]" />
+                        <Icon className="h-full w-auto text-foreground drop-shadow-lg transition-all duration-300 group-hover:drop-shadow-[0_0_15px_hsl(var(--primary))]" />
                         <span className="absolute -inset-2 rounded-full bg-primary/50 opacity-0 group-hover:animate-ping-once" />
                     </motion.a>
                 );

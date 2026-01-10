@@ -71,7 +71,7 @@ export function DiscographySection() {
                                 <p className="text-sm text-muted-foreground mb-4 text-center">
                                     Stream now:
                                 </p>
-                                <ScrollingLogos items={streamingPlatforms} />
+                                <ScrollingLogos items={streamingPlatforms} size="small" />
                             </div>
                         </div>
                     </div>
