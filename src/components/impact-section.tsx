@@ -1,13 +1,13 @@
 
 "use client";
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useCallback, useRef } from 'react';
+import useEmblaCarousel from 'embla-carousel-react';
+import Autoplay from 'embla-carousel-autoplay';
 import { motion, useInView } from 'framer-motion';
-import { useRef } from 'react';
+import { useMotionValue, animate, useSpring } from 'framer-motion';
 import { artistData } from '@/lib/data';
 import { Icons, IconName } from './icons';
-import { useMotionValue, animate } from 'framer-motion';
-import { useSpring } from 'framer-motion';
 
 const AnimatedCounter = ({ to, inView }: { to: number; inView: boolean }) => {
     const count = useMotionValue(0);
@@ -74,17 +74,17 @@ const StatItem = ({ platform, inView }: { platform: typeof artistData.socialStat
             href={platform.url}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex flex-col items-center justify-center text-center w-64 flex-shrink-0 mx-8 group"
+            className="flex flex-col items-center justify-center text-center w-full flex-shrink-0 group"
         >
             <div 
-                className="relative w-48 h-auto transition-transform duration-300 group-hover:scale-110" 
+                className="relative w-64 h-auto transition-transform duration-300 group-hover:scale-110" 
                 style={{ filter: `drop-shadow(0 0 25px ${platform.color})` }}
             >
                 <Icon className="w-full h-auto" />
             </div>
             
             <div
-                className="font-black text-white leading-none tracking-tighter text-7xl mt-6"
+                className="font-black text-white leading-none tracking-tighter text-6xl mt-6"
                 style={{ textShadow: `0 3px 6px rgba(0,0,0,1), 0 0 60px ${platform.color}` }}
             >
                 {isPlus ? <PlusCounter to={statNumber} inView={inView} /> : <AnimatedCounter to={statNumber} inView={inView} />}
@@ -98,22 +98,19 @@ export function ImpactSection() {
     const sectionRef = useRef<HTMLDivElement>(null);
     const inView = useInView(sectionRef, { once: true, amount: 0.2 });
 
-    const marqueeVariants = {
-        animate: {
-            x: ['0%', '-100%'],
-            transition: {
-                x: {
-                    repeat: Infinity,
-                    repeatType: 'loop',
-                    duration: 30, // Adjust duration for speed
-                    ease: 'linear',
-                },
-            },
-        },
-    };
-    
-    // Duplicate the items for a seamless loop
-    const extendedStats = [...artistData.socialStats, ...artistData.socialStats];
+    const [emblaRef, emblaApi] = useEmblaCarousel({ loop: true, align: 'center' }, [Autoplay({ delay: 5000, stopOnInteraction: false })]);
+    const [selectedIndex, setSelectedIndex] = useState(0);
+
+    const onSelect = useCallback(() => {
+        if (!emblaApi) return;
+        setSelectedIndex(emblaApi.selectedScrollSnap());
+    }, [emblaApi]);
+
+    useEffect(() => {
+        if (!emblaApi) return;
+        onSelect();
+        emblaApi.on('select', onSelect);
+    }, [emblaApi, onSelect]);
 
     return (
         <section ref={sectionRef} id="social-reach" className="bg-black py-12 md:py-20 relative w-full overflow-hidden">
@@ -121,23 +118,21 @@ export function ImpactSection() {
                 initial={{ opacity: 0, y: 20 }}
                 animate={inView ? { opacity: 1, y: 0 } : {}}
                 transition={{ duration: 0.8, ease: 'easeOut' }}
-                className="text-center mb-16"
+                className="text-center mb-12"
             >
                 <h2 className="font-extrabold text-3xl md:text-4xl tracking-widest text-gradient bg-gradient-to-r from-purple-400 via-pink-500 to-red-500" style={{ textShadow: '0 0 40px rgba(102, 126, 234, 0.6)' }}>
                     SOCIAL REACH
                 </h2>
             </motion.div>
             
-            <div className="relative w-full flex overflow-hidden">
-                <motion.div 
-                    className="flex items-center whitespace-nowrap"
-                    variants={marqueeVariants}
-                    animate="animate"
-                >
-                    {extendedStats.map((platform, index) => (
-                        <StatItem key={`${platform.name}-${index}`} platform={platform} inView={inView} />
+            <div className="overflow-hidden" ref={emblaRef}>
+                <div className="flex">
+                    {artistData.socialStats.map((platform, index) => (
+                        <div key={platform.name} className="flex-grow-0 flex-shrink-0 basis-full min-w-0">
+                            <StatItem platform={platform} inView={inView && index === selectedIndex} />
+                        </div>
                     ))}
-                </motion.div>
+                </div>
             </div>
         </section>
     );
