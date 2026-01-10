@@ -98,7 +98,8 @@ export default function Home() {
         <ClientOnly>
             <SingleVideoSection
                 video={artistData.videos[3]}
-                isPlaying={currentlyPlayingVideo === artistData.videos[3].id}
+                isPlaying={currentlyPlayingVideo === artistData.videos[3].id
+                }
                 onPlay={() => handlePlay(currentlyPlayingVideo === artistData.videos[3].id ? null : artistData.videos[3].id)}
             />
         </ClientOnly>

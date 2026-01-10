@@ -23,8 +23,10 @@ export const artistData = {
             icon: 'Youtube' as IconName,
             stat: '2390',
             label: 'subscribers',
-            secondaryStat: '395,000 views',
+            secondaryStat: '395,000 total views',
             color: '#FF0000',
+            gradientFrom: '#FF0000',
+            gradientTo: '#CC0000',
             url: 'https://youtube.com/@evanyangasimusic'
         },
         {
@@ -34,7 +36,9 @@ export const artistData = {
             label: 'monthly listeners',
             secondaryStat: '5,000 followers',
             color: '#1DB954',
-            url: 'https://open.spotify.com/artist/YOUR_ARTIST_ID' // Replace with actual Spotify artist URL
+            gradientFrom: '#1DB954',
+            gradientTo: '#1ed760',
+            url: 'https://open.spotify.com/artist/YOUR_ARTIST_ID' 
         },
         {
             name: 'Instagram',
@@ -45,6 +49,8 @@ export const artistData = {
             secondaryStat: '362 posts',
             tertiaryStat: '198 following',
             color: '#E1306C',
+            gradientFrom: '#833ab4',
+            gradientTo: '#fd1d1d',
             url: 'https://instagram.com/evanyangasimusic'
         },
         {
@@ -55,6 +61,8 @@ export const artistData = {
             secondaryStat: '3,500 posts',
             tertiaryStat: '4 mutual',
             color: '#1877F2',
+            gradientFrom: '#1877F2',
+            gradientTo: '#42B72A',
             url: 'https://facebook.com/evanyangasimusic'
         },
     ],
