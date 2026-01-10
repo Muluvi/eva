@@ -33,7 +33,9 @@ export function ScrollingLogos({ items, size = 'default' }: ScrollingLogosProps)
   const extendedItems = [...items, ...items];
 
   return (
-    <div className="relative w-full overflow-hidden group py-4 px-12 before:absolute before:left-0 before:top-0 before:bottom-0 before:w-24 before:bg-gradient-to-r before:from-background before:to-transparent before:z-10 after:absolute after:right-0 after:top-0 after:bottom-0 after:w-24 after:bg-gradient-to-l after:from-background after:to-transparent after:z-10">
+    <div className="w-full overflow-hidden py-4 group" style={{
+        maskImage: 'linear-gradient(to right, transparent, black 20%, black 80%, transparent)'
+    }}>
       <motion.div
           className="flex items-center whitespace-nowrap group-hover:[animation-play-state:paused]"
           variants={marqueeVariants}
@@ -51,8 +53,8 @@ export function ScrollingLogos({ items, size = 'default' }: ScrollingLogosProps)
                       aria-label={item.name}
                   >
                       <Icon className={cn(
-                        "w-auto h-auto object-contain drop-shadow-xl transition-all duration-300 group-hover:scale-110 group-hover:drop-shadow-[0_0_15px_hsl(var(--primary))]",
-                        size === 'small' ? 'max-h-10 max-w-28' : 'max-h-12 max-w-40'
+                        "w-auto object-contain drop-shadow-xl transition-all duration-300 group-hover:scale-110 group-hover:drop-shadow-[0_0_15px_hsl(var(--primary))]",
+                        size === 'small' ? 'h-12' : 'h-14'
                       )} />
                   </a>
               );

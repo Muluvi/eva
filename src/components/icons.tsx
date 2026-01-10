@@ -22,7 +22,7 @@ export const Icons = {
   Youtube: createLogoComponent("https://res.cloudinary.com/da5j0zjok/image/upload/v1765721612/yt_logo_fullcolor_white_digital_d6vxgj.png", "Youtube", 400, 112),
   Tiktok: createLogoComponent("https://res.cloudinary.com/da5j0zjok/image/upload/v1765720754/TikTok-logo-RGB-Horizontal-white_vh4efn.png", "Tiktok", 160, 55),
   Soundcloud: createLogoComponent("https://res.cloudinary.com/da5j0zjok/image/upload/v1765721100/686243c90161ea53ca36dd68_01-primary-white-transparent-p-1600_y4btv4.png", "Soundcloud", 200, 45),
-  Apple: createLogoComponent("https://res.cloudinary.com/da5j0zjok/image/upload/v1766429704/Apple_Music_logo_a4tdhy.png", "Apple Music", 140, 50),
+  Apple: createLogoComponent("https://res.cloudinary.com/da5j0zjok/image/upload/v1768400030/US-UK_Apple_Music_lockup_white_RGB_whtv6a.png", "Apple Music", 140, 50),
   Spotify: createLogoComponent("https://res.cloudinary.com/da5j0zjok/image/upload/v1764344747/Spotify_Full_Logo_RGB_Green_aphxmv.png", "Spotify", 400, 130),
   Facebook: createLogoComponent("https://res.cloudinary.com/da5j0zjok/image/upload/v1765889247/AZsnL4dMdfGc81To27QzCg-AZsnL4dMtdFVyuKofEOY6Q_20251216_154319_0000_nq9hvp.png", "Facebook", 400, 112),
   X: createLogoComponent("https://res.cloudinary.com/da5j0zjok/image/upload/v1763590344/X_idVRwaKp9b_4_vpw8j2.png", "X", 45, 45),
