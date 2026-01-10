@@ -33,7 +33,7 @@ export function ScrollingLogos({ items, size = 'default' }: ScrollingLogosProps)
   const extendedItems = [...items, ...items];
 
   return (
-    <div className="relative w-full overflow-hidden group py-4">
+    <div className="relative w-full overflow-hidden group py-4 px-12 before:absolute before:left-0 before:top-0 before:bottom-0 before:w-24 before:bg-gradient-to-r before:from-background before:to-transparent before:z-10 after:absolute after:right-0 after:top-0 after:bottom-0 after:w-24 after:bg-gradient-to-l after:from-background after:to-transparent after:z-10">
       <motion.div
           className="flex items-center whitespace-nowrap group-hover:[animation-play-state:paused]"
           variants={marqueeVariants}
@@ -58,8 +58,6 @@ export function ScrollingLogos({ items, size = 'default' }: ScrollingLogosProps)
               );
           })}
       </motion.div>
-      <div className="absolute top-0 bottom-0 left-0 w-24 bg-gradient-to-r from-background to-transparent" />
-      <div className="absolute top-0 bottom-0 right-0 w-24 bg-gradient-to-l from-background to-transparent" />
     </div>
   );
 }
