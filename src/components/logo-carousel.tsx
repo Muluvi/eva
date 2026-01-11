@@ -43,7 +43,7 @@ export function LogoCarousel({ items }: LogoCarouselProps) {
                 href={item.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center justify-center transition-all duration-500 ease-out h-20"
+                className="flex items-center justify-center transition-all duration-500 ease-out h-24"
                 aria-label={item.name}
                 animate={{
                   scale: isSelected ? 1 : 0.8,

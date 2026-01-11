@@ -84,7 +84,7 @@ const StatItem = ({ platform, inView }: { platform: typeof artistData.socialStat
             </div>
             
             <div
-                className="font-black text-white leading-none tracking-tighter text-5xl mt-6"
+                className="font-black text-white leading-none tracking-tighter text-4xl mt-6"
                 style={{ textShadow: `0 3px 6px rgba(0,0,0,1), 0 0 60px ${platform.color}` }}
             >
                 {isPlus ? <PlusCounter to={statNumber} inView={inView} /> : <AnimatedCounter to={statNumber} inView={inView} />}
