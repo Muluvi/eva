@@ -43,7 +43,7 @@ export function LogoCarousel({ items }: LogoCarouselProps) {
                 href={item.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center justify-center transition-all duration-500 ease-out h-12 w-full"
+                className="flex items-center justify-center transition-all duration-500 ease-out w-full max-w-[160px] h-auto"
                 aria-label={item.name}
               >
                 <Icon
