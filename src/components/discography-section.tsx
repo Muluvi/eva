@@ -5,7 +5,7 @@ import { motion, useScroll, useTransform } from 'framer-motion';
 import { artistData } from '@/lib/data';
 import Image from 'next/image';
 import { getPlaceholderImage } from '@/lib/placeholder-images';
-import { ScrollingLogos } from './scrolling-logos';
+import { LogoCarousel } from './logo-carousel';
 import { useRef } from 'react';
 
 export function DiscographySection() {
@@ -71,7 +71,7 @@ export function DiscographySection() {
                                 <p className="text-sm text-muted-foreground mb-4 text-center">
                                     Stream now:
                                 </p>
-                                <ScrollingLogos items={streamingPlatforms} size="small" />
+                                <LogoCarousel items={streamingPlatforms} />
                             </div>
                         </div>
                     </div>

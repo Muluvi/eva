@@ -2,7 +2,7 @@
 "use client";
 
 import { motion } from 'framer-motion';
-import { ScrollingLogos } from './scrolling-logos';
+import { LogoCarousel } from './logo-carousel';
 
 const featuredOn = [
     {
@@ -53,7 +53,7 @@ export function MediaFeaturesSection() {
                 </motion.div>
             </div>
             
-            <ScrollingLogos items={featuredOn} size="small" />
+            <LogoCarousel items={featuredOn} />
         </section>
     );
 }

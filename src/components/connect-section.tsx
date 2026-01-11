@@ -3,7 +3,7 @@
 
 import { motion } from 'framer-motion';
 import { artistData } from '@/lib/data';
-import { ScrollingLogos } from './scrolling-logos';
+import { LogoCarousel } from './logo-carousel';
 
 export function ConnectSection() {
   return (
@@ -25,7 +25,7 @@ export function ConnectSection() {
             <div className="w-24 h-1 bg-primary mx-auto mt-6" />
         </motion.div>
         
-        <ScrollingLogos items={artistData.socialMedia} size="small" />
+        <LogoCarousel items={artistData.socialMedia} />
       </div>
     </section>
   );
