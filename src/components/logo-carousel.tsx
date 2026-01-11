@@ -39,25 +39,20 @@ export function LogoCarousel({ items }: LogoCarouselProps) {
           const isSelected = index === selectedIndex;
           return (
             <div key={`${item.name}-${index}`} className="flex flex-col items-center justify-center flex-grow-0 flex-shrink-0 basis-1/2 md:basis-1/5 min-w-0 px-4">
-              <motion.a
+              <a
                 href={item.url}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="flex items-center justify-center transition-all duration-500 ease-out h-24"
                 aria-label={item.name}
-                animate={{
-                  scale: isSelected ? 1 : 0.8,
-                  opacity: isSelected ? 1 : 0.5,
-                }}
-                transition={{ duration: 0.5, ease: 'easeOut' }}
               >
                 <Icon
                   className={cn(
                     "w-full h-full object-contain drop-shadow-xl transition-all duration-300",
-                    isSelected ? "drop-shadow-[0_0_15px_hsl(var(--primary))]" : ""
+                    isSelected ? "opacity-100 scale-100 drop-shadow-[0_0_15px_hsl(var(--primary))]" : "opacity-50 scale-80"
                   )}
                 />
-              </motion.a>
+              </a>
             </div>
           );
         })}
