@@ -77,7 +77,7 @@ const StatItem = ({ platform, inView }: { platform: typeof artistData.socialStat
             className="flex flex-col items-center justify-center text-center w-full flex-shrink-0 group"
         >
             <div 
-                className="relative w-full max-w-md h-auto transition-transform duration-300 group-hover:scale-110" 
+                className="relative w-full max-w-sm h-auto transition-transform duration-300 group-hover:scale-110" 
                 style={{ filter: `drop-shadow(0 0 25px ${platform.color})` }}
             >
                 <Icon className="w-full h-auto" />
@@ -113,14 +113,14 @@ export function ImpactSection() {
     }, [emblaApi, onSelect]);
 
     return (
-        <section ref={sectionRef} id="social-reach" className="bg-black py-12 md:py-20 relative w-full overflow-hidden">
+        <section ref={sectionRef} id="social-reach" className="bg-background py-12 md:py-20 relative w-full overflow-hidden">
             <motion.div
                 initial={{ opacity: 0, y: 20 }}
                 animate={inView ? { opacity: 1, y: 0 } : {}}
                 transition={{ duration: 0.8, ease: 'easeOut' }}
                 className="text-center mb-12"
             >
-                <h2 className="font-extrabold text-3xl md:text-4xl tracking-widest text-gradient bg-gradient-to-r from-purple-400 via-pink-500 to-red-500" style={{ textShadow: '0 0 40px rgba(102, 126, 234, 0.6)' }}>
+                <h2 className="font-headline text-3xl sm:text-5xl font-bold text-primary text-glow">
                     SOCIAL REACH
                 </h2>
             </motion.div>
