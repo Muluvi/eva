@@ -2,22 +2,30 @@
 'use client';
 
 import { useState } from 'react';
-import { HeroSection } from '@/components/hero-section';
-import { ServicesSection } from '@/components/services-section';
-import { Header } from '@/components/header';
+import dynamic from 'next/dynamic';
 import { artistData } from '@/lib/data';
-import { FaithTestimonySection } from '@/components/faith-testimony-section';
-import { ContactSection } from '@/components/contact-section';
+import { Header } from '@/components/header';
 import { ClientOnly } from '@/components/client-only';
-import { Footer } from '@/components/footer';
-import { SocialGridSection } from '@/components/social-grid-section';
-import { DiscographySection } from '@/components/discography-section';
-import { BiographySection } from '@/components/biography-section';
-import { ConnectSection } from '@/components/connect-section';
-import { MediaFeaturesSection } from '@/components/media-features-section';
-import { ParallaxSection } from '@/components/parallax-section';
-import { SingleVideoSection } from '@/components/single-video-section';
-import { ImpactSection } from '@/components/impact-section';
+import { Skeleton } from '@/components/ui/skeleton';
+
+// Skeleton loaders for each section
+const SectionSkeleton = () => <Skeleton className="h-96 w-full" />;
+
+// Dynamically import all sections
+const HeroSection = dynamic(() => import('@/components/hero-section').then(mod => mod.HeroSection));
+const SingleVideoSection = dynamic(() => import('@/components/single-video-section').then(mod => mod.SingleVideoSection), { loading: () => <SectionSkeleton /> });
+const BiographySection = dynamic(() => import('@/components/biography-section').then(mod => mod.BiographySection), { loading: () => <SectionSkeleton /> });
+const ParallaxSection = dynamic(() => import('@/components/parallax-section').then(mod => mod.ParallaxSection), { loading: () => <SectionSkeleton /> });
+const ImpactSection = dynamic(() => import('@/components/impact-section').then(mod => mod.ImpactSection), { loading: () => <SectionSkeleton /> });
+const SocialGridSection = dynamic(() => import('@/components/social-grid-section').then(mod => mod.SocialGridSection), { loading: () => <SectionSkeleton /> });
+const ConnectSection = dynamic(() => import('@/components/connect-section').then(mod => mod.ConnectSection), { loading: () => <SectionSkeleton /> });
+const FaithTestimonySection = dynamic(() => import('@/components/faith-testimony-section').then(mod => mod.FaithTestimonySection), { loading: () => <SectionSkeleton /> });
+const DiscographySection = dynamic(() => import('@/components/discography-section').then(mod => mod.DiscographySection), { loading: () => <SectionSkeleton /> });
+const MediaFeaturesSection = dynamic(() => import('@/components/media-features-section').then(mod => mod.MediaFeaturesSection), { loading: () => <SectionSkeleton /> });
+const ServicesSection = dynamic(() => import('@/components/services-section').then(mod => mod.ServicesSection), { loading: () => <SectionSkeleton /> });
+const ContactSection = dynamic(() => import('@/components/contact-section').then(mod => mod.ContactSection), { loading: () => <SectionSkeleton /> });
+const Footer = dynamic(() => import('@/components/footer').then(mod => mod.Footer), { loading: () => <SectionSkeleton /> });
+
 
 export default function Home() {
   const [currentlyPlayingVideo, setCurrentlyPlayingVideo] = useState<string | null>(null);
