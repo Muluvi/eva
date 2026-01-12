@@ -20,8 +20,7 @@ export function DiscographySection() {
         offset: ['start end', 'end start']
     });
 
-    const rotateX = useTransform(scrollYProgress, [0, 1], [15, -15]);
-    const rotateY = useTransform(scrollYProgress, [0, 1], [-15, 15]);
+    const scale = useTransform(scrollYProgress, [0.2, 0.8], [1, 1.1]);
 
     return (
         <section ref={containerRef} id="sophomore-album" className="bg-black relative overflow-hidden py-12 md:py-16">
@@ -44,7 +43,6 @@ export function DiscographySection() {
                         </div>
                         
                         <motion.div
-                            style={{ rotateX, rotateY, perspective: '1000px' }}
                             initial={{ opacity: 0, y: 50 }}
                             whileInView={{ opacity: 1, y: 0 }}
                             viewport={{ once: true, margin: '-100px' }}
@@ -52,16 +50,18 @@ export function DiscographySection() {
                             className="w-full max-w-md group"
                         >
                           {albumImage && (
-                            <div className="relative border border-border/20 rounded-xl shadow-inner-strong shadow-primary/10">
-                                <Image
-                                    src={albumImage.imageUrl}
-                                    alt={album.title}
-                                    data-ai-hint={albumImage.imageHint}
-                                    width={500}
-                                    height={500}
-                                    quality={80}
-                                    className="rounded-xl aspect-square object-cover w-full"
-                                />
+                            <div className="relative border border-border/20 rounded-xl overflow-hidden">
+                                <motion.div style={{ scale }}>
+                                    <Image
+                                        src={albumImage.imageUrl}
+                                        alt={album.title}
+                                        data-ai-hint={albumImage.imageHint}
+                                        width={500}
+                                        height={500}
+                                        quality={80}
+                                        className="rounded-xl aspect-square object-cover w-full"
+                                    />
+                                </motion.div>
                                 <div className="absolute -inset-4 bg-primary/10 rounded-2xl blur-xl opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
                             </div>
                           )}

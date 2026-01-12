@@ -4,10 +4,9 @@
 import { useState, useEffect, useCallback, useRef } from 'react';
 import useEmblaCarousel from 'embla-carousel-react';
 import Autoplay from 'embla-carousel-autoplay';
-import { motion, useInView, useMotionValue, animate, useSpring, AnimatePresence, useScroll, useTransform } from 'framer-motion';
+import { motion, useInView, useMotionValue, animate, useSpring, AnimatePresence } from 'framer-motion';
 import { artistData } from '@/lib/data';
 import { Icons, IconName } from './icons';
-import { cn } from '@/lib/utils';
 
 const AnimatedCounter = ({ to, inView }: { to: number; inView: boolean }) => {
     const count = useMotionValue(0);
@@ -72,22 +71,12 @@ const StatItem = ({ platform, inView, isSelected }: { platform: typeof artistDat
     const isPlus = platform.stat.endsWith('+');
     const statNumber = parseInt(platform.stat.replace(/[,+]/g, ''));
 
-    const itemVariants = {
-        hidden: { opacity: 0, scale: 0.8 },
-        visible: { opacity: 1, scale: 1, transition: { duration: 0.3, ease: 'easeOut' } },
-        exit: { opacity: 0, scale: 0.8, transition: { duration: 0.3, ease: 'easeIn' } }
-    };
-
     return (
-        <motion.a 
+        <a 
             href={platform.url}
             target="_blank"
             rel="noopener noreferrer"
             className="flex flex-col items-center justify-center text-center w-full flex-shrink-0 group"
-            variants={itemVariants}
-            initial="hidden"
-            animate="visible"
-            exit="exit"
         >
             <motion.div
                 className="relative w-full max-w-[320px] sm:max-w-[280px] md:max-w-[240px] h-auto p-4 rounded-full"
@@ -101,9 +90,7 @@ const StatItem = ({ platform, inView, isSelected }: { platform: typeof artistDat
                     repeat: Infinity
                 } : {}}
             >
-                <div 
-                    className="relative"
-                >
+                <div className="relative">
                     <Icon className="w-full h-auto" />
                 </div>
             </motion.div>
@@ -115,7 +102,7 @@ const StatItem = ({ platform, inView, isSelected }: { platform: typeof artistDat
                 {isPlus ? <PlusCounter to={statNumber} inView={isSelected && inView} /> : <AnimatedCounter to={statNumber} inView={isSelected && inView} />}
             </div>
             <p className="mt-3 text-xs font-light text-white/40 uppercase tracking-widest">{platform.label}</p>
-        </motion.a>
+        </a>
     );
 };
 
@@ -138,15 +125,9 @@ export function ImpactSection() {
         return () => { emblaApi.off('select', onSelect) };
     }, [emblaApi, onSelect]);
 
-    const { scrollYProgress } = useScroll({
-        target: sectionRef,
-        offset: ['start end', 'end start']
-    });
-
-    const y = useTransform(scrollYProgress, [0, 1], ['-10%', '10%']);
 
     return (
-        <motion.section ref={sectionRef} style={{ y }} id="social-reach" className="bg-black py-12 md:py-20 relative w-full overflow-hidden">
+        <motion.section ref={sectionRef} id="social-reach" className="bg-black py-12 md:py-20 relative w-full overflow-hidden">
              <div className="absolute inset-0 bg-black" />
 
             <motion.div
@@ -164,10 +145,17 @@ export function ImpactSection() {
                 <div className="flex">
                     {artistData.socialStats.map((platform, index) => (
                         <div key={platform.name} className="flex-grow-0 flex-shrink-0 basis-full min-w-0">
-                           <AnimatePresence>
-                             {index === selectedIndex && (
-                                <StatItem platform={platform} inView={inView} isSelected={index === selectedIndex} />
-                             )}
+                            <AnimatePresence initial={false}>
+                                <motion.div
+                                    key={selectedIndex}
+                                    initial={{ opacity: 0, scale: 0.95 }}
+                                    animate={{ opacity: 1, scale: 1 }}
+                                    transition={{ duration: 0.4, ease: 'easeOut' }}
+                                >
+                                    {index === selectedIndex && (
+                                        <StatItem platform={platform} inView={inView} isSelected={index === selectedIndex} />
+                                    )}
+                                </motion.div>
                            </AnimatePresence>
                         </div>
                     ))}

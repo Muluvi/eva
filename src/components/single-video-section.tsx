@@ -34,7 +34,7 @@ export function SingleVideoSection({
           transition={{ duration: 0.6, ease: 'easeOut' }}
           className="max-w-4xl mx-auto"
         >
-          <div className="relative aspect-video rounded-2xl overflow-hidden shadow-inner-strong shadow-primary/10 border border-border/20">
+          <div className="relative aspect-video rounded-2xl overflow-hidden border border-border/20">
             {isPlaying ? (
               <iframe
                 src={`https://www.youtube.com/embed/${video.id}?autoplay=1`}
