@@ -20,7 +20,8 @@ export function ListenCarousel({ items }: ListenCarouselProps) {
   });
 
   const [selectedIndex, setSelectedIndex] = useState(0);
-  const [scrollProgress, setScrollProgress] = useState(0);
+  const [scrollSnaps, setScrollSnaps] = useState<number[]>([]);
+  const scrollProgress = useMotionValue(0);
 
   const onSelect = useCallback(() => {
     if (!emblaApi) return;
@@ -29,18 +30,26 @@ export function ListenCarousel({ items }: ListenCarouselProps) {
 
   const onScroll = useCallback(() => {
     if (!emblaApi) return;
-    const progress = Math.max(0, Math.min(1, emblaApi.scrollProgress()));
-    setScrollProgress(progress);
-  }, [emblaApi, setScrollProgress]);
+    scrollProgress.set(emblaApi.scrollProgress());
+  }, [emblaApi, scrollProgress]);
+  
+  const onInit = useCallback(() => {
+    if (!emblaApi) return;
+    setScrollSnaps(emblaApi.scrollSnapList());
+  }, [emblaApi]);
+
 
   useEffect(() => {
     if (!emblaApi) return;
+    onInit();
     onSelect();
     onScroll();
+    emblaApi.on('init', onInit);
+    emblaApi.on('reInit', onInit);
     emblaApi.on('select', onSelect);
     emblaApi.on('scroll', onScroll);
     emblaApi.on('resize', onSelect);
-  }, [emblaApi, onSelect, onScroll]);
+  }, [emblaApi, onSelect, onScroll, onInit]);
   
   const platformColors: Record<string, string> = {
     Spotify: '#1DB954',
@@ -71,7 +80,12 @@ export function ListenCarousel({ items }: ListenCarouselProps) {
         <div className="flex">
           {items.map((item, index) => {
             const Icon = Icons[item.icon as IconName];
-            
+            const translateY = useTransform(scrollProgress, scrollSnaps, scrollSnaps.map((snap, i) => i === index ? 0 : 30));
+            const opacity = useTransform(scrollProgress, scrollSnaps, scrollSnaps.map((snap, i) => i === index ? 1 : 0.3));
+            const filter = useTransform(scrollProgress, scrollSnaps, scrollSnaps.map((snap, i) => i === index ? 'blur(0px)' : 'blur(4px)'));
+            const scale = useTransform(scrollProgress, scrollSnaps, scrollSnaps.map((snap, i) => i === index ? 1.25 : 0.75));
+            const rotateY = useTransform(scrollProgress, scrollSnaps, scrollSnaps.map((snap, i) => i === index ? 0 : (i < index ? -15 : 15)));
+
             return (
               <div
                 key={`${item.name}-${index}`}
@@ -83,41 +97,14 @@ export function ListenCarousel({ items }: ListenCarouselProps) {
                   rel="noopener noreferrer"
                   className="relative w-full max-w-[200px] md:max-w-[180px] lg:max-w-[160px] h-auto will-change-transform"
                   aria-label={item.name}
-                  style={{
-                      transform: useTransform(
-                        scrollProgress,
-                        emblaApi?.scrollSnapList() || [],
-                        [-30, 0, 30].map(y => `translateY(${y}px)`),
-                      ),
-                      opacity: useTransform(
-                        scrollProgress,
-                        emblaApi?.scrollSnapList() || [],
-                        [0.3, 1, 0.3],
-                      ),
-                      filter: useTransform(
-                        scrollProgress,
-                        emblaApi?.scrollSnapList() || [],
-                        ['blur(4px)', 'blur(0px)', 'blur(4px)'],
-                      )
-                  }}
+                  style={{ translateY, opacity, filter }}
                 >
                   <motion.div
                     className={cn(
                       "relative transition-transform duration-300 ease-out",
                       index === selectedIndex ? "z-10" : "z-0"
                     )}
-                    style={{
-                      scale: useTransform(
-                        scrollProgress,
-                        emblaApi?.scrollSnapList() || [],
-                        [0.75, 1.25, 0.75],
-                      ),
-                      transform: useTransform(
-                        scrollProgress,
-                        emblaApi?.scrollSnapList() || [],
-                        [-15, 0, 15].map(r => `rotateY(${r}deg)`)
-                      )
-                    }}
+                    style={{ scale, rotateY }}
                   >
                     <Icon className="w-full h-full object-contain drop-shadow-2xl" quality={100} />
                   </motion.div>
