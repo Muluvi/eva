@@ -82,12 +82,25 @@ export function ListenCarousel({ items }: ListenCarouselProps) {
             const Icon = Icons[item.icon as IconName];
             
             const canTransform = scrollSnaps.length > 0;
-
-            const translateY = canTransform ? useTransform(scrollProgress, scrollSnaps, scrollSnaps.map((snap, i) => (i === index ? 0 : 30))) : useMotionValue(0);
-            const opacity = canTransform ? useTransform(scrollProgress, scrollSnaps, scrollSnaps.map((snap, i) => (i === index ? 1 : 0.3))) : useMotionValue(1);
-            const filter = canTransform ? useTransform(scrollProgress, scrollSnaps, scrollSnaps.map((snap, i) => (i === index ? 'blur(0px)' : 'blur(4px)'))) : useMotionValue('blur(0px)');
-            const scale = canTransform ? useTransform(scrollProgress, scrollSnaps, scrollSnaps.map((snap, i) => (i === index ? 1.25 : 0.75))) : useMotionValue(1);
-            const rotateY = canTransform ? useTransform(scrollProgress, scrollSnaps, scrollSnaps.map((snap, i) => (i === index ? 0 : (i < index ? -15 : 15)))) : useMotionValue(0);
+            const inputRange = canTransform ? scrollSnaps : [0];
+            
+            const createTransform = (outputRange: (number | string)[]) => {
+                if (!canTransform) return useMotionValue(outputRange[0] ?? 0);
+                if (inputRange.length !== outputRange.length) {
+                    // Fallback to a valid, even if not perfectly interpolated, range
+                    const correctedOutput = [...outputRange];
+                    while (correctedOutput.length < inputRange.length) correctedOutput.push(correctedOutput[correctedOutput.length - 1]);
+                    while (correctedOutput.length > inputRange.length) correctedOutput.pop();
+                    return useTransform(scrollProgress, inputRange, correctedOutput as number[]);
+                }
+                return useTransform(scrollProgress, inputRange, outputRange as number[]);
+            };
+            
+            const translateY = createTransform(items.map((_, i) => (i === index ? 0 : 30)));
+            const opacity = createTransform(items.map((_, i) => (i === index ? 1 : 0.3)));
+            const filter = createTransform(items.map((_, i) => (i === index ? 'blur(0px)' : 'blur(4px)')));
+            const scale = createTransform(items.map((_, i) => (i === index ? 1.25 : 0.75)));
+            const rotateY = createTransform(items.map((_, i) => (i === index ? 0 : (i < index ? -15 : 15))));
 
             return (
               <div
