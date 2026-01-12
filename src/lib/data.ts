@@ -86,6 +86,11 @@ export const artistData = {
         year: '2017',
         coverArtId: 'album-1',
         description: "Eva's debut studio album featuring 8 powerful tracks of worship and praise in both English and Swahili.",
+        featuredTracks: [
+            { id: '4iV5W9uYEdYUVa79Axb7Rh', title: 'Beauty for Ashes' },
+            { id: '1vYXt7iJ0vK3mYQeGzLkT2', title: 'Mungu Yu Mwema' },
+            { id: '3sCeCnaU3cQbcY1Yt4a7vW', title: 'Yesu We' },
+        ]
       },
     ],
     videos: [

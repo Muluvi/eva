@@ -12,6 +12,7 @@ export function DiscographySection() {
     const album = artistData.discography[0];
     const albumImage = getPlaceholderImage(album.coverArtId);
     const streamingPlatforms = artistData.streamingPlatforms;
+    const featuredTracks = album.featuredTracks || [];
 
     const containerRef = useRef<HTMLDivElement>(null);
     const { scrollYProgress } = useScroll({
@@ -34,7 +35,7 @@ export function DiscographySection() {
                 >
                     <div className="flex flex-col items-center gap-8 md:gap-12">
                         <div>
-                            <h2 className="font-headline text-3xl md:text-5xl font-bold text-primary">
+                            <h2 className="font-headline text-3xl md:text-5xl font-bold text-primary tracking-tight">
                                 {album.title} ({album.year})
                             </h2>
                             <p className="text-base md:text-lg text-muted-foreground mt-4 max-w-xl mx-auto">
@@ -51,7 +52,7 @@ export function DiscographySection() {
                             className="w-full max-w-md group"
                         >
                           {albumImage && (
-                            <div className="relative">
+                            <div className="relative border border-border/20 rounded-xl shadow-inner-strong shadow-primary/10">
                                 <Image
                                     src={albumImage.imageUrl}
                                     alt={album.title}
@@ -59,17 +60,47 @@ export function DiscographySection() {
                                     width={500}
                                     height={500}
                                     quality={100}
-                                    className="rounded-xl shadow-2xl shadow-primary/10 border border-border/50 aspect-square object-cover w-full"
+                                    className="rounded-xl aspect-square object-cover w-full"
                                 />
                                 <div className="absolute -inset-4 bg-primary/10 rounded-2xl blur-xl opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
                             </div>
                           )}
                         </motion.div>
 
-                        <div className="w-full">
+                        {/* Featured Tracks */}
+                        {featuredTracks.length > 0 && (
+                            <div className="w-full max-w-4xl mx-auto pt-8">
+                                <h3 className="font-headline text-2xl text-foreground mb-6">Featured Tracks</h3>
+                                <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                                    {featuredTracks.map((track, index) => (
+                                        <motion.div
+                                            key={track.id}
+                                            initial={{ opacity: 0, y: 20 }}
+                                            whileInView={{ opacity: 1, y: 0 }}
+                                            viewport={{ once: true, amount: 0.5 }}
+                                            transition={{ duration: 0.5, delay: index * 0.1 }}
+                                        >
+                                            <iframe
+                                                style={{ borderRadius: '12px' }}
+                                                src={`https://open.spotify.com/embed/track/${track.id}?utm_source=generator&theme=0`}
+                                                width="100%"
+                                                height="152"
+                                                frameBorder="0"
+                                                allowFullScreen
+                                                allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+                                                loading="lazy"
+                                                title={`Spotify player for ${track.title}`}
+                                            ></iframe>
+                                        </motion.div>
+                                    ))}
+                                </div>
+                            </div>
+                        )}
+
+                        <div className="w-full pt-8">
                             <div className="mt-4 md:mt-8">
                                 <p className="text-sm text-muted-foreground mb-4 text-center">
-                                    Stream now:
+                                    Stream now on all major platforms:
                                 </p>
                                 <LogoCarousel items={streamingPlatforms} />
                             </div>
