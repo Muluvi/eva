@@ -3,7 +3,7 @@
 
 import React, { useState, useEffect, useCallback } from 'react';
 import useEmblaCarousel from 'embla-carousel-react';
-import { motion, useMotionValue, useTransform } from 'framer-motion';
+import { motion } from 'framer-motion';
 import { Icons, IconName } from './icons';
 import { cn } from '@/lib/utils';
 import { artistData } from '@/lib/data';
@@ -16,31 +16,21 @@ export function ListenCarousel({ items }: ListenCarouselProps) {
   const [emblaRef, emblaApi] = useEmblaCarousel({
     loop: true,
     align: 'center',
-    containScroll: 'trimSnaps',
   });
 
   const [selectedIndex, setSelectedIndex] = useState(0);
-  const scrollProgress = useMotionValue(0);
 
   const onSelect = useCallback(() => {
     if (!emblaApi) return;
     setSelectedIndex(emblaApi.selectedScrollSnap());
   }, [emblaApi, setSelectedIndex]);
-
-  const onScroll = useCallback(() => {
-    if (!emblaApi) return;
-    scrollProgress.set(emblaApi.scrollProgress());
-  }, [emblaApi, scrollProgress]);
   
 
   useEffect(() => {
     if (!emblaApi) return;
     onSelect();
-    onScroll();
     emblaApi.on('select', onSelect);
-    emblaApi.on('scroll', onScroll);
-    emblaApi.on('resize', onSelect);
-  }, [emblaApi, onSelect, onScroll]);
+  }, [emblaApi, onSelect]);
   
   const platformColors: Record<string, string> = {
     Spotify: '#1DB954',
@@ -51,7 +41,8 @@ export function ListenCarousel({ items }: ListenCarouselProps) {
     Tidal: '#000000',
   };
 
-  const currentBgColor = platformColors[items[selectedIndex]?.name] || '#1A1A1A';
+  const currentBgColor = items[selectedIndex] ? platformColors[items[selectedIndex].name] || '#1A1A1A' : '#1A1A1A';
+
 
   return (
     <div className="relative pt-8 pb-4">
@@ -67,7 +58,7 @@ export function ListenCarousel({ items }: ListenCarouselProps) {
         style={{ left: `${20 + selectedIndex * 5}%`}}
       />
         
-      <div className="overflow-hidden" ref={emblaRef} style={{ perspective: '1000px' }}>
+      <div className="overflow-hidden" ref={emblaRef}>
         <div className="flex">
           {items.map((item, index) => {
             const Icon = Icons[item.icon as IconName];
@@ -84,26 +75,16 @@ export function ListenCarousel({ items }: ListenCarouselProps) {
                   rel="noopener noreferrer"
                   className="relative w-full max-w-[200px] md:max-w-[180px] lg:max-w-[160px] h-auto will-change-transform"
                   aria-label={item.name}
-                  animate={{
-                    y: isSelected ? 0 : 30,
+                   animate={{
+                    scale: isSelected ? 1.25 : 0.75,
                     opacity: isSelected ? 1 : 0.3,
                     filter: isSelected ? 'blur(0px)' : 'blur(4px)',
+                    y: isSelected ? 0 : 30,
+                    rotateY: isSelected ? 0 : (index < selectedIndex ? -15 : 15),
                   }}
                   transition={{ duration: 0.5, ease: 'easeOut' }}
                 >
-                  <motion.div
-                    className={cn(
-                      "relative transition-transform duration-300 ease-out",
-                      isSelected ? "z-10" : "z-0"
-                    )}
-                     animate={{
-                        scale: isSelected ? 1.25 : 0.75,
-                        rotateY: isSelected ? 0 : (index < selectedIndex ? -15 : 15),
-                     }}
-                     transition={{ duration: 0.5, ease: 'easeOut' }}
-                  >
                     <Icon className="w-full h-full object-contain drop-shadow-2xl" quality={100} />
-                  </motion.div>
                 </motion.a>
               </div>
             );
