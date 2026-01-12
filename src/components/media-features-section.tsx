@@ -2,7 +2,7 @@
 "use client";
 
 import { motion } from 'framer-motion';
-import { LogoCarousel } from './logo-carousel';
+import { MediaCarousel } from './media-carousel';
 
 const featuredOn = [
     {
@@ -53,7 +53,7 @@ export function MediaFeaturesSection() {
                 </motion.div>
             </div>
             
-            <LogoCarousel items={featuredOn} />
+            <MediaCarousel items={featuredOn} />
         </section>
     );
 }
