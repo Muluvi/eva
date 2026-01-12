@@ -3,7 +3,7 @@
 
 import { motion } from 'framer-motion';
 import { artistData } from '@/lib/data';
-import { ListenCarousel } from './listen-carousel';
+import { LogoCarousel } from './logo-carousel';
 
 export function ListenSection() {
   return (
@@ -24,7 +24,7 @@ export function ListenSection() {
             </p>
         </motion.div>
         
-        <ListenCarousel items={artistData.streamingPlatforms} />
+        <LogoCarousel items={artistData.streamingPlatforms} />
       </div>
     </section>
   );
