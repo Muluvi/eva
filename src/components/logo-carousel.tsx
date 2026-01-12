@@ -49,7 +49,7 @@ export function LogoCarousel({ items }: LogoCarouselProps) {
                 <Icon
                   className={cn(
                     "w-full h-full object-contain drop-shadow-xl transition-all duration-300",
-                    isSelected ? "opacity-100 scale-100 drop-shadow-[0_0_15px_hsl(var(--primary))]" : "opacity-50 scale-80"
+                    isSelected ? "opacity-100 scale-110 md:scale-100 drop-shadow-[0_0_15px_hsl(var(--primary))]" : "opacity-50 scale-80"
                   )}
                 />
               </a>
