@@ -20,7 +20,7 @@ export function ParallaxSection({ imageId }: ParallaxSectionProps) {
   });
 
   const y = useTransform(scrollYProgress, [0, 1], ['-20%', '20%']);
-  const scale = useTransform(scrollYProgress, [0, 1], [1.1, 1]);
+  const scale = useTransform(scrollYProgress, [0, 1], [1.1, 1.3]);
 
   if (!image) return null;
 
@@ -42,6 +42,7 @@ export function ParallaxSection({ imageId }: ParallaxSectionProps) {
             />
         </motion.div>
         <div className="absolute inset-0 z-10 bg-gradient-to-t from-background via-transparent to-transparent" />
+        <div className="absolute inset-0 bg-gradient-radial-vignette" />
     </section>
   );
 }

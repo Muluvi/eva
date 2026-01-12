@@ -34,7 +34,7 @@ export function SingleVideoSection({
           transition={{ duration: 0.6, ease: 'easeOut' }}
           className="max-w-4xl mx-auto"
         >
-          <div className="relative aspect-video rounded-2xl overflow-hidden shadow-inner-strong shadow-primary/10">
+          <div className="relative aspect-video rounded-2xl overflow-hidden shadow-inner-strong shadow-primary/10 border border-border/20">
             {isPlaying ? (
               <iframe
                 src={`https://www.youtube.com/embed/${video.id}?autoplay=1`}
@@ -53,10 +53,10 @@ export function SingleVideoSection({
                   sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
                   quality={100}
                 />
-                <div className="absolute inset-0 z-10 bg-gradient-to-t from-background/50 via-transparent to-background/50" />
-                <div className="absolute inset-0 bg-black/30 transition-colors group-hover:bg-black/10" />
+                <div className="absolute inset-0 z-10 bg-gradient-to-t from-black/70 via-transparent to-black/70" />
+                <div className="absolute inset-0 bg-black/40 transition-colors group-hover:bg-black/20" />
                 <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-20">
-                  <PlayCircle className="w-16 h-16 text-white/70 transition-all group-hover:text-white group-hover:scale-110 animate-pulse-slow" />
+                  <PlayCircle className="w-16 h-16 text-white/70 transition-all group-hover:text-white group-hover:scale-110 drop-shadow-[0_0_15px_rgba(255,255,255,0.3)]" />
                 </div>
                 <div className="absolute bottom-3 left-4 right-4 z-20">
                   <p className="font-semibold text-lg text-white truncate drop-shadow-md">

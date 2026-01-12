@@ -59,7 +59,7 @@ export function DiscographySection() {
                                     width={500}
                                     height={500}
                                     quality={100}
-                                    className="rounded-xl shadow-2xl shadow-primary/10 border border-border aspect-square object-cover w-full"
+                                    className="rounded-xl shadow-2xl shadow-primary/10 border border-border/50 aspect-square object-cover w-full"
                                 />
                                 <div className="absolute -inset-4 bg-primary/10 rounded-2xl blur-xl opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
                             </div>
