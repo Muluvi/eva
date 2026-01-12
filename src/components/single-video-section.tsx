@@ -51,7 +51,7 @@ export function SingleVideoSection({
                   fill
                   className="object-cover"
                   sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-                  quality={100}
+                  quality={80}
                 />
                 <div className="absolute inset-0 z-10 bg-gradient-to-t from-black/70 via-transparent to-black/70" />
                 <div className="absolute inset-0 bg-black/40 transition-colors group-hover:bg-black/20" />

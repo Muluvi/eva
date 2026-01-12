@@ -59,7 +59,7 @@ export function DiscographySection() {
                                     data-ai-hint={albumImage.imageHint}
                                     width={500}
                                     height={500}
-                                    quality={100}
+                                    quality={80}
                                     className="rounded-xl aspect-square object-cover w-full"
                                 />
                                 <div className="absolute -inset-4 bg-primary/10 rounded-2xl blur-xl opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
