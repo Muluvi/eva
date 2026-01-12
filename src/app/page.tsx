@@ -17,7 +17,7 @@ const SingleVideoSection = dynamic(() => import('@/components/single-video-secti
 const BiographySection = dynamic(() => import('@/components/biography-section').then(mod => mod.BiographySection), { loading: () => <SectionSkeleton /> });
 const ParallaxSection = dynamic(() => import('@/components/parallax-section').then(mod => mod.ParallaxSection), { loading: () => <SectionSkeleton /> });
 const ImpactSection = dynamic(() => import('@/components/impact-section').then(mod => mod.ImpactSection), { loading: () => <SectionSkeleton /> });
-const SocialGridSection = dynamic(() => import('@/components/social-grid-section').then(mod => mod.SocialGridSection), { loading: () => <SectionSkeleton /> });
+const ListenSection = dynamic(() => import('@/components/listen-section').then(mod => mod.ListenSection), { loading: () => <SectionSkeleton /> });
 const ConnectSection = dynamic(() => import('@/components/connect-section').then(mod => mod.ConnectSection), { loading: () => <SectionSkeleton /> });
 const FaithTestimonySection = dynamic(() => import('@/components/faith-testimony-section').then(mod => mod.FaithTestimonySection), { loading: () => <SectionSkeleton /> });
 const DiscographySection = dynamic(() => import('@/components/discography-section').then(mod => mod.DiscographySection), { loading: () => <SectionSkeleton /> });
@@ -78,7 +78,7 @@ export default function Home() {
         </ClientOnly>
 
         <ClientOnly>
-          <SocialGridSection />
+          <ListenSection />
         </ClientOnly>
         
         <ParallaxSection imageId="eva-4" />

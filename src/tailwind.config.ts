@@ -148,6 +148,10 @@ export default {
                 filter: 'drop-shadow(0 0 20px var(--glow-color)) drop-shadow(0 0 40px var(--glow-color))',
             },
         },
+        'ripple-pulse': {
+            '0%': { transform: 'scale(0.8)', opacity: '1' },
+            '100%': { transform: 'scale(2.5)', opacity: '0' },
+        },
       },
       animation: {
         'accordion-down': 'accordion-down 0.2s ease-out',
@@ -158,6 +162,7 @@ export default {
         'shine': 'shine 8s linear infinite',
         'gradient-border': 'gradient-border 3s ease-in-out infinite',
         'pulse-glow': 'pulse-glow 4s ease-in-out infinite',
+        'ripple-pulse': 'ripple-pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
       },
     },
   },
