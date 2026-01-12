@@ -13,7 +13,7 @@ export function Footer() {
     <footer className="relative py-12 bg-background border-t border-border">
       <div className="container mx-auto px-4 md:px-6 relative z-10 flex flex-col items-center">
         {/* Social Icons */}
-        <div className="flex items-center gap-6 mb-8">
+        <div className="flex items-center gap-4 mb-6 md:gap-6 md:mb-8">
             {socialPlatforms.map((platform, index) => {
                 const Icon = Icons[platform.icon as IconName];
                 return (
@@ -23,9 +23,9 @@ export function Footer() {
                         target="_blank"
                         rel="noopener noreferrer"
                         whileHover={{ scale: 1.2, y: -5 }}
-                        whileTap={{ scale: 0.95 }}
+                        whileTap={{ scale: 1.1 }}
                         transition={{ type: 'spring', stiffness: 300 }}
-                        className="transform transition-transform group relative h-8 w-auto flex items-center"
+                        className="transform transition-transform group relative h-12 w-auto flex items-center"
                         style={{ animationDelay: `${index * 0.2}s` }}
                         aria-label={`Follow on ${platform.name}`}
                     >
