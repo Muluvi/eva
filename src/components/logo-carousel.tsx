@@ -38,12 +38,12 @@ export function LogoCarousel({ items }: LogoCarouselProps) {
           const Icon = Icons[item.icon as IconName];
           const isSelected = index === selectedIndex;
           return (
-            <div key={`${item.name}-${index}`} className="flex flex-col items-center justify-center flex-grow-0 flex-shrink-0 basis-1/3 md:basis-1/5 min-w-0 px-4">
+            <div key={`${item.name}-${index}`} className="flex flex-col items-center justify-center flex-grow-0 flex-shrink-0 basis-1/2 md:basis-1/4 lg:basis-1/5 min-w-0 px-3">
               <a
                 href={item.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center justify-center transition-all duration-500 ease-out w-full max-w-[160px] h-auto"
+                className="flex items-center justify-center transition-all duration-500 ease-out w-full max-w-[180px] h-auto"
                 aria-label={item.name}
               >
                 <Icon
