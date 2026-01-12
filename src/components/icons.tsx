@@ -25,7 +25,7 @@ export const Icons = {
   Apple: createLogoComponent("https://res.cloudinary.com/da5j0zjok/image/upload/v1768162715/9dd05207-b119-4079-ba49-0fbcbff18f34_20260111_231740_0000_ozapnp.png", "Apple Music", 400, 143),
   Spotify: createLogoComponent("https://res.cloudinary.com/da5j0zjok/image/upload/v1764344747/Spotify_Full_Logo_RGB_Green_aphxmv.png", "Spotify", 400, 120),
   Facebook: createLogoComponent("https://res.cloudinary.com/da5j0zjok/image/upload/v1765889247/AZsnL4dMdfGc81To27QzCg-AZsnL4dMtdFVyuKofEOY6Q_20251216_154319_0000_nq9hvp.png", "Facebook", 400, 112),
-  X: createLogoComponent("https://res.cloudinary.com/da5j0zjok/image/upload/v1763590344/X_idVRwaKp9b_4_vpw8j2.png", "X", 400, 400),
+  X: createLogoComponent("https://res.cloudinary.com/da5j0zjok/image/upload/v1763590344/X_idVRwaKp9b_4_vpw8j2.png", "X", 400, 250),
   Mixcloud: createLogoComponent("https://res.cloudinary.com/da5j0zjok/image/upload/v1767368053/6e028600-2341-4632-9e46-78fffdae5809_20260102_183329_0000_araocz.png", "Mixcloud", 400, 125),
   FamilyRadio: createLogoComponent("https://res.cloudinary.com/da5j0zjok/image/upload/v1767881854/c4af9bc6-b80c-4f5a-8774-86f14e02e3ed_20260108_171416_0000_gmbve1.png", "Family Radio", 400, 100),
   TruthFM: createLogoComponent("https://res.cloudinary.com/da5j0zjok/image/upload/v1767881853/6c561a15-e999-47fa-8b12-6b6784dc4697_20260108_171638_0000_jsm0ft.png", "Truth FM", 400, 122),
