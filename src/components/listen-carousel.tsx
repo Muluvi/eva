@@ -1,3 +1,4 @@
+
 "use client";
 
 import React, { useState, useEffect, useCallback } from 'react';
@@ -70,20 +71,8 @@ export function ListenCarousel({ items }: ListenCarouselProps) {
         <div className="flex">
           {items.map((item, index) => {
             const Icon = Icons[item.icon as IconName];
+            const isSelected = index === selectedIndex;
             
-            const scrollSnaps = emblaApi?.scrollSnapList() || [];
-            
-            const createTransform = (outputRange: (number | string)[]) => {
-                if (scrollSnaps.length === 0) return useMotionValue(outputRange[0] ?? 0);
-                return useTransform(scrollProgress, scrollSnaps, outputRange as number[]);
-            };
-            
-            const translateY = createTransform(items.map((_, i) => (i === index ? 0 : 30)));
-            const opacity = createTransform(items.map((_, i) => (i === index ? 1 : 0.3)));
-            const filter = createTransform(items.map((_, i) => (i === index ? 'blur(0px)' : 'blur(4px)')));
-            const scale = createTransform(items.map((_, i) => (i === index ? 1.25 : 0.75)));
-            const rotateY = createTransform(items.map((_, i) => (i === index ? 0 : (i < index ? -15 : 15))));
-
             return (
               <div
                 key={`${item.name}-${index}`}
@@ -95,14 +84,23 @@ export function ListenCarousel({ items }: ListenCarouselProps) {
                   rel="noopener noreferrer"
                   className="relative w-full max-w-[200px] md:max-w-[180px] lg:max-w-[160px] h-auto will-change-transform"
                   aria-label={item.name}
-                  style={{ translateY, opacity, filter }}
+                  animate={{
+                    y: isSelected ? 0 : 30,
+                    opacity: isSelected ? 1 : 0.3,
+                    filter: isSelected ? 'blur(0px)' : 'blur(4px)',
+                  }}
+                  transition={{ duration: 0.5, ease: 'easeOut' }}
                 >
                   <motion.div
                     className={cn(
                       "relative transition-transform duration-300 ease-out",
-                      index === selectedIndex ? "z-10" : "z-0"
+                      isSelected ? "z-10" : "z-0"
                     )}
-                    style={{ scale, rotateY }}
+                     animate={{
+                        scale: isSelected ? 1.25 : 0.75,
+                        rotateY: isSelected ? 0 : (index < selectedIndex ? -15 : 15),
+                     }}
+                     transition={{ duration: 0.5, ease: 'easeOut' }}
                   >
                     <Icon className="w-full h-full object-contain drop-shadow-2xl" quality={100} />
                   </motion.div>
