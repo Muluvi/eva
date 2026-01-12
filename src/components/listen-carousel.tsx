@@ -80,11 +80,14 @@ export function ListenCarousel({ items }: ListenCarouselProps) {
         <div className="flex">
           {items.map((item, index) => {
             const Icon = Icons[item.icon as IconName];
-            const translateY = useTransform(scrollProgress, scrollSnaps, scrollSnaps.map((snap, i) => i === index ? 0 : 30));
-            const opacity = useTransform(scrollProgress, scrollSnaps, scrollSnaps.map((snap, i) => i === index ? 1 : 0.3));
-            const filter = useTransform(scrollProgress, scrollSnaps, scrollSnaps.map((snap, i) => i === index ? 'blur(0px)' : 'blur(4px)'));
-            const scale = useTransform(scrollProgress, scrollSnaps, scrollSnaps.map((snap, i) => i === index ? 1.25 : 0.75));
-            const rotateY = useTransform(scrollProgress, scrollSnaps, scrollSnaps.map((snap, i) => i === index ? 0 : (i < index ? -15 : 15)));
+            
+            const canTransform = scrollSnaps.length > 0;
+
+            const translateY = canTransform ? useTransform(scrollProgress, scrollSnaps, scrollSnaps.map((snap, i) => (i === index ? 0 : 30))) : useMotionValue(0);
+            const opacity = canTransform ? useTransform(scrollProgress, scrollSnaps, scrollSnaps.map((snap, i) => (i === index ? 1 : 0.3))) : useMotionValue(1);
+            const filter = canTransform ? useTransform(scrollProgress, scrollSnaps, scrollSnaps.map((snap, i) => (i === index ? 'blur(0px)' : 'blur(4px)'))) : useMotionValue('blur(0px)');
+            const scale = canTransform ? useTransform(scrollProgress, scrollSnaps, scrollSnaps.map((snap, i) => (i === index ? 1.25 : 0.75))) : useMotionValue(1);
+            const rotateY = canTransform ? useTransform(scrollProgress, scrollSnaps, scrollSnaps.map((snap, i) => (i === index ? 0 : (i < index ? -15 : 15)))) : useMotionValue(0);
 
             return (
               <div
