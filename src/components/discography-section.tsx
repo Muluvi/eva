@@ -84,7 +84,7 @@ export function DiscographySection() {
                                                 style={{ borderRadius: '12px' }}
                                                 src={`https://open.spotify.com/embed/track/${track.id}?utm_source=generator&theme=0`}
                                                 width="100%"
-                                                height="152"
+                                                height="80"
                                                 frameBorder="0"
                                                 allowFullScreen
                                                 allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
@@ -100,7 +100,7 @@ export function DiscographySection() {
                         <div className="w-full pt-8">
                             <div className="mt-4 md:mt-8">
                                 <p className="text-sm text-muted-foreground mb-4 text-center">
-                                    Stream now on all major platforms:
+                                    Stream the album and more on:
                                 </p>
                                 <LogoCarousel items={streamingPlatforms} />
                             </div>
