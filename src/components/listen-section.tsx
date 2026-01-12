@@ -24,7 +24,7 @@ export function ListenSection() {
             </p>
         </motion.div>
         
-        <LogoCarousel items={artistData.streamingPlatforms} />
+        <LogoCarousel items={artistData.streamingPlatforms} size="large" />
       </div>
     </section>
   );

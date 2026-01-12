@@ -14,9 +14,10 @@ type LogoCarouselProps = {
     url: string;
     icon: string;
   }[];
+  size?: 'default' | 'large';
 };
 
-export function LogoCarousel({ items }: LogoCarouselProps) {
+export function LogoCarousel({ items, size = 'default' }: LogoCarouselProps) {
   const [emblaRef, emblaApi] = useEmblaCarousel({ loop: true, align: 'center' }, [Autoplay({ delay: 4000, stopOnInteraction: false })]);
   const [selectedIndex, setSelectedIndex] = useState(0);
 
@@ -31,19 +32,22 @@ export function LogoCarousel({ items }: LogoCarouselProps) {
     emblaApi.on('select', onSelect);
   }, [emblaApi, onSelect]);
 
+  const baseSize = size === 'large' ? 'basis-1/2 md:basis-1/3 lg:basis-1/4' : 'basis-1/2 md:basis-1/4 lg:basis-1/5';
+  const logoWidth = size === 'large' ? 'max-w-[220px]' : 'max-w-[180px]';
+
   return (
-    <div className="overflow-hidden" ref={emblaRef}>
+    <div className="overflow-hidden py-4" ref={emblaRef}>
       <div className="flex">
         {items.map((item, index) => {
           const Icon = Icons[item.icon as IconName];
           const isSelected = index === selectedIndex;
           return (
-            <div key={`${item.name}-${index}`} className="flex flex-col items-center justify-center flex-grow-0 flex-shrink-0 basis-1/2 md:basis-1/4 lg:basis-1/5 min-w-0 px-3">
+            <div key={`${item.name}-${index}`} className={cn("flex flex-col items-center justify-center flex-grow-0 flex-shrink-0 min-w-0 px-4", baseSize)}>
               <a
                 href={item.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center justify-center transition-all duration-500 ease-out w-full max-w-[180px] h-auto"
+                className={cn("flex items-center justify-center transition-all duration-500 ease-out w-full h-auto", logoWidth)}
                 aria-label={item.name}
               >
                 <Icon

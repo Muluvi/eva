@@ -25,7 +25,7 @@ export function ConnectSection() {
             <div className="w-24 h-1 bg-primary mx-auto mt-6" />
         </motion.div>
         
-        <LogoCarousel items={artistData.socialMedia} />
+        <LogoCarousel items={artistData.socialMedia} size="large" />
       </div>
     </section>
   );
