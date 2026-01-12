@@ -2,12 +2,12 @@ import type { Metadata } from 'next';
 import './globals.css';
 import { Toaster } from '@/components/ui/toaster';
 import { ScrollProgress } from '@/components/scroll-progress';
-import { Alegreya, Inter } from 'next/font/google';
+import { Manrope, Inter } from 'next/font/google';
 
-const alegreya = Alegreya({
+const manrope = Manrope({
   subsets: ['latin'],
-  weight: ['400', '700', '800'],
-  variable: '--font-alegreya',
+  weight: ['700', '800'],
+  variable: '--font-manrope',
 });
 
 const inter = Inter({
@@ -33,7 +33,7 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en" className="dark" suppressHydrationWarning>
-      <body className={`antialiased ${alegreya.variable} ${inter.variable}`}>
+      <body className={`antialiased ${manrope.variable} ${inter.variable}`}>
           <ScrollProgress />
           <main>
             {children}

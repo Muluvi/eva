@@ -80,7 +80,7 @@ export function HeroSection() {
               variants={titleVariants}
               initial="hidden"
               animate="visible"
-              className="font-headline text-6xl sm:text-7xl md:text-8xl font-extrabold text-white drop-shadow-[0_10px_25px_rgba(0,0,0,0.9)] tracking-tight relative overflow-hidden"
+              className="font-headline text-6xl sm:text-7xl md:text-8xl font-extrabold text-white drop-shadow-[0_10px_25px_rgba(0,0,0,0.9)] tracking-tighter relative overflow-hidden"
               style={{
                 textShadow:
                   '0 0 8px hsl(var(--primary) / 0.8), 0 0 20px hsl(var(--primary) / 0.5), 2px 2px 4px rgba(0,0,0,0.7)',
@@ -117,7 +117,7 @@ export function HeroSection() {
                 variants={subtitleVariants}
                 initial="hidden"
                 animate="visible"
-                className="mt-4 text-base md:text-xl font-light text-white/80 tracking-wider drop-shadow-[0_5px_15px_rgba(0,0,0,0.8)]"
+                className="mt-4 text-base md:text-lg font-light text-white/80 tracking-wide drop-shadow-[0_5px_15px_rgba(0,0,0,0.8)]"
             >
                 Gospel Artist & Worship Leader
             </motion.p>
