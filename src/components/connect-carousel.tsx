@@ -7,13 +7,6 @@ import { Icons, IconName } from './icons';
 import { cn } from '@/lib/utils';
 import { artistData } from '@/lib/data';
 
-const platformColors: Record<string, string> = {
-    Instagram: '#E1306C',
-    Tiktok: '#FFFFFF',
-    Facebook: '#1877F2',
-    X: '#FFFFFF',
-};
-
 type ConnectCarouselProps = {
   items: (typeof artistData.socialMedia);
 };
@@ -55,9 +48,6 @@ export function ConnectCarousel({ items }: ConnectCarouselProps) {
     >
         {items.map((item, index) => {
             const Icon = Icons[item.icon as IconName];
-            const isPriority = item.name === 'Instagram' || item.name === 'Tiktok';
-            const color = platformColors[item.name] || 'hsl(var(--primary))';
-
             return (
                 <motion.a
                     key={item.name}
@@ -65,45 +55,14 @@ export function ConnectCarousel({ items }: ConnectCarouselProps) {
                     target="_blank"
                     rel="noopener noreferrer"
                     variants={itemVariants}
-                    className="relative group aspect-square flex items-center justify-center p-4"
-                    style={{ '--glow-color': color } as React.CSSProperties}
+                    className="relative group flex items-center justify-center p-4"
                 >
-                    {/* Glass Container */}
-                    <div className="absolute inset-0 bg-white/5 backdrop-blur-md rounded-2xl border border-white/10 transition-all duration-300 group-hover:bg-white/10" />
-
-                    {/* Animated Gradient Border */}
-                    <div className="absolute inset-0 rounded-2xl bg-gradient-to-r from-primary via-purple-500 to-primary bg-[length:200%_200%] animate-gradient-border opacity-50 group-hover:opacity-100 transition-opacity duration-300" />
-                    
                     <motion.div
-                        animate={{
-                            translateY: ['-6px', '6px'],
-                        }}
-                        transition={{
-                            duration: Math.random() * 2 + 3,
-                            ease: 'easeInOut',
-                            repeat: Infinity,
-                            repeatType: 'mirror',
-                            delay: Math.random() * 1,
-                        }}
-                        className="relative z-10"
+                        whileHover={{ scale: 1.1 }}
+                        whileTap={{ scale: 0.95 }}
+                        className="w-full h-auto transition-all duration-300 max-w-[180px]"
                     >
-                        {/* Shimmer Effect */}
-                        <div className="absolute -inset-4 w-[200%] h-full bg-gradient-to-r from-transparent via-white/30 to-transparent animate-shine opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
-
-                        {/* Notification Dot */}
-                        <div className="absolute top-1 right-1 w-2.5 h-2.5 bg-red-500 rounded-full ring-2 ring-background animate-ping-once" />
-                        <div className="absolute top-1 right-1 w-2.5 h-2.5 bg-red-500 rounded-full ring-2 ring-background" />
-                        
-                        <motion.div
-                            whileHover={{ scale: 1.1 }}
-                            whileTap={{ scale: 0.95 }}
-                            className={cn(
-                                "w-full h-auto drop-shadow-[0_0_15px_var(--glow-color)] transition-all duration-300",
-                                isPriority ? 'max-w-[220px]' : 'max-w-[180px]'
-                            )}
-                        >
-                            <Icon className="w-full h-full object-contain" quality={100} />
-                        </motion.div>
+                        <Icon className="w-full h-full object-contain" />
                     </motion.div>
                 </motion.a>
             );

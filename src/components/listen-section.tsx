@@ -7,13 +7,7 @@ import { ListenCarousel } from './listen-carousel';
 
 export function ListenSection() {
   return (
-    <section id="listen" className="relative bg-background overflow-hidden py-12 md:py-20">
-      <div 
-        className="absolute inset-0 bg-secondary/10 backdrop-blur-xl border-y border-border/20"
-        style={{
-            maskImage: 'linear-gradient(to bottom, transparent 0%, black 10%, black 90%, transparent 100%)'
-        }}
-      />
+    <section id="listen" className="relative bg-black overflow-hidden py-12 md:py-20">
       <div className="container mx-auto px-4 md:px-6 relative z-10">
         <motion.div
             initial={{ opacity: 0, y: 20 }}

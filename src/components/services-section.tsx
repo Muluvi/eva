@@ -49,7 +49,7 @@ const ServiceItem = ({ service, index }: { service: typeof artistData.services[0
 
 export function ServicesSection() {
   return (
-    <section id="services" className="bg-background relative overflow-hidden py-12 md:py-20">
+    <section id="services" className="bg-black relative overflow-hidden py-12 md:py-20">
       <div className="container mx-auto px-4 md:px-6 relative z-10">
         <motion.div
           initial={{ opacity: 0, y: 30 }}

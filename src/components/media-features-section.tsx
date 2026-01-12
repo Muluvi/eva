@@ -2,7 +2,7 @@
 "use client";
 
 import { motion } from 'framer-motion';
-import { MediaCarousel } from './media-carousel';
+import { LogoCarousel } from './logo-carousel';
 
 const featuredOn = [
     {
@@ -34,7 +34,7 @@ const featuredOn = [
 
 export function MediaFeaturesSection() {
     return (
-        <section id="media-features" className="bg-background relative py-12 md:py-20">
+        <section id="media-features" className="bg-black relative py-12 md:py-20">
             <div className="container mx-auto px-4 md:px-6">
                 <motion.div
                     initial={{ opacity: 0, y: 20 }}
@@ -53,7 +53,7 @@ export function MediaFeaturesSection() {
                 </motion.div>
             </div>
             
-            <MediaCarousel items={featuredOn} />
+            <LogoCarousel items={featuredOn} />
         </section>
     );
 }

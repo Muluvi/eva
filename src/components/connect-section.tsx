@@ -3,11 +3,11 @@
 
 import { motion } from 'framer-motion';
 import { artistData } from '@/lib/data';
-import { ConnectCarousel } from './connect-carousel';
+import { LogoCarousel } from './logo-carousel';
 
 export function ConnectSection() {
   return (
-    <section id="connect" className="bg-background py-12 md:py-20 overflow-hidden">
+    <section id="connect" className="bg-black py-12 md:py-20 overflow-hidden">
       <div className="container mx-auto px-4 md:px-6">
         <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -25,7 +25,7 @@ export function ConnectSection() {
             <div className="w-24 h-1 bg-primary mx-auto mt-6" />
         </motion.div>
         
-        <ConnectCarousel items={artistData.socialMedia} />
+        <LogoCarousel items={artistData.socialMedia} />
       </div>
     </section>
   );

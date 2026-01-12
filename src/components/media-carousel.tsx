@@ -6,7 +6,6 @@ import useEmblaCarousel from 'embla-carousel-react';
 import Autoplay from 'embla-carousel-autoplay';
 import { Icons, IconName } from './icons';
 import { cn } from '@/lib/utils';
-import { ChevronRight } from 'lucide-react';
 
 type MediaCarouselProps = {
   items: {
@@ -39,12 +38,12 @@ export function MediaCarousel({ items }: MediaCarouselProps) {
             const Icon = Icons[item.icon as IconName];
             const isSelected = index === selectedIndex;
             return (
-              <div key={`${item.name}-${index}`} className="flex flex-col items-center justify-center flex-grow-0 flex-shrink-0 basis-full md:basis-1/2 lg:basis-1/5 min-w-0 px-8">
+              <div key={`${item.name}-${index}`} className="flex flex-col items-center justify-center flex-grow-0 flex-shrink-0 basis-1/2 md:basis-1/4 lg:basis-1/5 min-w-0 px-3">
                 <a
                   href={item.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center justify-center transition-all duration-500 ease-out w-full max-w-[240px] h-auto"
+                  className="flex items-center justify-center transition-all duration-500 ease-out w-full max-w-[180px] h-auto"
                   aria-label={item.name}
                 >
                   <Icon
@@ -58,9 +57,6 @@ export function MediaCarousel({ items }: MediaCarouselProps) {
             );
           })}
         </div>
-      </div>
-      <div className="absolute top-1/2 -translate-y-1/2 right-4 md:hidden text-primary/50 animate-pulse">
-        <ChevronRight className="w-8 h-8" />
       </div>
     </div>
   );

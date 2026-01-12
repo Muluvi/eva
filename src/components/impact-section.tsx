@@ -102,15 +102,6 @@ const StatItem = ({ platform, inView, isSelected }: { platform: typeof artistDat
                 } : {}}
             >
                 <div 
-                    className={cn(
-                        "absolute inset-0 rounded-full bg-gradient-to-r from-primary via-purple-500 to-primary bg-[length:200%_200%] opacity-0 transition-opacity duration-700",
-                        isSelected && "opacity-100 animate-gradient-border"
-                    )}
-                />
-                 <div
-                    className={cn("absolute inset-2 rounded-full", isSelected && "animate-pulse-glow")}
-                />
-                <div 
                     className="relative"
                 >
                     <Icon className="w-full h-auto" />
@@ -155,12 +146,8 @@ export function ImpactSection() {
     const y = useTransform(scrollYProgress, [0, 1], ['-10%', '10%']);
 
     return (
-        <motion.section ref={sectionRef} style={{ y }} id="social-reach" className="bg-background py-12 md:py-20 relative w-full overflow-hidden">
+        <motion.section ref={sectionRef} style={{ y }} id="social-reach" className="bg-black py-12 md:py-20 relative w-full overflow-hidden">
              <div className="absolute inset-0 bg-black" />
-            <div className="absolute inset-0" style={{
-                backgroundImage: `radial-gradient(circle at 50% 50%, ${artistData.socialStats[selectedIndex].color}1A 0%, transparent 50%)`,
-                transition: 'background-image 0.7s ease-out'
-            }} />
 
             <motion.div
                 initial={{ opacity: 0, y: 20 }}
