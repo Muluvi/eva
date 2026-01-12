@@ -77,14 +77,14 @@ const StatItem = ({ platform, inView }: { platform: typeof artistData.socialStat
             className="flex flex-col items-center justify-center text-center w-full flex-shrink-0 group"
         >
             <div 
-                className="relative w-full max-w-[180px] h-auto transition-transform duration-300 group-hover:scale-110 mx-auto" 
+                className="relative w-full max-w-[280px] sm:max-w-[240px] h-auto transition-transform duration-300 group-hover:scale-110 mx-auto" 
                 style={{ filter: `drop-shadow(0 0 25px ${platform.color})` }}
             >
                 <Icon className="w-full h-auto" />
             </div>
             
             <div
-                className="font-black text-white leading-none tracking-tighter text-4xl mt-6"
+                className="font-black text-white leading-none tracking-tighter text-4xl mt-4 sm:mt-6"
                 style={{ textShadow: `0 3px 6px rgba(0,0,0,1), 0 0 60px ${platform.color}` }}
             >
                 {isPlus ? <PlusCounter to={statNumber} inView={inView} /> : <AnimatedCounter to={statNumber} inView={inView} />}
