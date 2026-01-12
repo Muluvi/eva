@@ -138,11 +138,14 @@ export default {
             },
         },
         'pulse-glow': {
-            '0%, 100%': {
-                filter: 'drop-shadow(0 0 10px var(--glow-color))',
+            '0%': {
+                filter: 'drop-shadow(0 0 20px var(--glow-color)) drop-shadow(0 0 40px var(--glow-color))',
             },
             '50%': {
-                filter: 'drop-shadow(0 0 20px var(--glow-color))',
+                filter: 'drop-shadow(0 0 40px var(--glow-color)) drop-shadow(0 0 80px var(--glow-color)) drop-shadow(0 0 120px var(--glow-color))',
+            },
+            '100%': {
+                filter: 'drop-shadow(0 0 20px var(--glow-color)) drop-shadow(0 0 40px var(--glow-color))',
             },
         },
       },
@@ -154,7 +157,7 @@ export default {
         'ping-once': 'ping-once 1s cubic-bezier(0, 0, 0.2, 1)',
         'shine': 'shine 8s linear infinite',
         'gradient-border': 'gradient-border 3s ease-in-out infinite',
-        'pulse-glow': 'pulse-glow 2s ease-in-out infinite',
+        'pulse-glow': 'pulse-glow 4s ease-in-out infinite',
       },
     },
   },
