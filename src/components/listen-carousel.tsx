@@ -1,4 +1,3 @@
-
 "use client";
 
 import React, { useState, useEffect, useCallback } from 'react';
@@ -20,7 +19,6 @@ export function ListenCarousel({ items }: ListenCarouselProps) {
   });
 
   const [selectedIndex, setSelectedIndex] = useState(0);
-  const [scrollSnaps, setScrollSnaps] = useState<number[]>([]);
   const scrollProgress = useMotionValue(0);
 
   const onSelect = useCallback(() => {
@@ -33,23 +31,15 @@ export function ListenCarousel({ items }: ListenCarouselProps) {
     scrollProgress.set(emblaApi.scrollProgress());
   }, [emblaApi, scrollProgress]);
   
-  const onInit = useCallback(() => {
-    if (!emblaApi) return;
-    setScrollSnaps(emblaApi.scrollSnapList());
-  }, [emblaApi]);
-
 
   useEffect(() => {
     if (!emblaApi) return;
-    onInit();
     onSelect();
     onScroll();
-    emblaApi.on('init', onInit);
-    emblaApi.on('reInit', onInit);
     emblaApi.on('select', onSelect);
     emblaApi.on('scroll', onScroll);
     emblaApi.on('resize', onSelect);
-  }, [emblaApi, onSelect, onScroll, onInit]);
+  }, [emblaApi, onSelect, onScroll]);
   
   const platformColors: Record<string, string> = {
     Spotify: '#1DB954',
@@ -81,19 +71,11 @@ export function ListenCarousel({ items }: ListenCarouselProps) {
           {items.map((item, index) => {
             const Icon = Icons[item.icon as IconName];
             
-            const canTransform = scrollSnaps.length > 0;
-            const inputRange = canTransform ? scrollSnaps : [0];
+            const scrollSnaps = emblaApi?.scrollSnapList() || [];
             
             const createTransform = (outputRange: (number | string)[]) => {
-                if (!canTransform) return useMotionValue(outputRange[0] ?? 0);
-                if (inputRange.length !== outputRange.length) {
-                    // Fallback to a valid, even if not perfectly interpolated, range
-                    const correctedOutput = [...outputRange];
-                    while (correctedOutput.length < inputRange.length) correctedOutput.push(correctedOutput[correctedOutput.length - 1]);
-                    while (correctedOutput.length > inputRange.length) correctedOutput.pop();
-                    return useTransform(scrollProgress, inputRange, correctedOutput as number[]);
-                }
-                return useTransform(scrollProgress, inputRange, outputRange as number[]);
+                if (scrollSnaps.length === 0) return useMotionValue(outputRange[0] ?? 0);
+                return useTransform(scrollProgress, scrollSnaps, outputRange as number[]);
             };
             
             const translateY = createTransform(items.map((_, i) => (i === index ? 0 : 30)));
