@@ -7,7 +7,7 @@ import { LogoCarousel } from './logo-carousel';
 
 export function ListenSection() {
   return (
-    <section id="listen" className="relative bg-black overflow-hidden py-12 md:py-20">
+    <section id="listen" className="relative bg-black overflow-hidden py-12 md:py-16">
       <div className="container mx-auto px-4 md:px-6 relative z-10">
         <motion.div
             initial={{ opacity: 0, y: 20 }}

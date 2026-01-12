@@ -23,7 +23,7 @@ export function DiscographySection() {
     const rotateY = useTransform(scrollYProgress, [0, 1], [-15, 15]);
 
     return (
-        <section ref={containerRef} id="sophomore-album" className="bg-black relative overflow-hidden py-12 md:py-20">
+        <section ref={containerRef} id="sophomore-album" className="bg-black relative overflow-hidden py-12 md:py-16">
             <div className="container mx-auto px-4 md:px-6 relative z-10">
                 <motion.div
                     initial={{ opacity: 0, y: 50 }}

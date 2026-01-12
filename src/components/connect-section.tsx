@@ -7,14 +7,14 @@ import { LogoCarousel } from './logo-carousel';
 
 export function ConnectSection() {
   return (
-    <section id="connect" className="bg-black py-12 md:py-20 overflow-hidden">
+    <section id="connect" className="bg-black py-12 md:py-16 overflow-hidden">
       <div className="container mx-auto px-4 md:px-6">
         <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: '-100px' }}
             transition={{ duration: 0.8, ease: 'easeOut' }}
-            className="text-center mb-10 md:mb-12"
+            className="text-center mb-8"
         >
             <h2 className="font-headline text-3xl sm:text-5xl font-bold text-primary mb-4 text-glow">
                 Connect
